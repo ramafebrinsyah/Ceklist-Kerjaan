@@ -1,4 +1,4 @@
-const CACHE='checklist-segmen-v1';
+const CACHE='checklist-soroya-v2';
 const ASSETS=[
   './',
   './index.html',
@@ -20,10 +20,8 @@ self.addEventListener('activate', e=>{
 
 self.addEventListener('fetch', e=>{
   if(e.request.method!=='GET') return;
-  const url = new URL(e.request.url);
-  // Biarkan request ke CDN lewat jaringan biasa
-  if(url.origin !== location.origin) return;
-
+  const u=new URL(e.request.url);
+  if(u.origin!==location.origin) return;
   e.respondWith(
     caches.match(e.request).then(r=>r || fetch(e.request).then(res=>{
       const clone=res.clone();
