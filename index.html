@@ -1295,7 +1295,7 @@ async function exportPDF(){
     doc.text(`Total: ${totalDone}/${items.length} item selesai (${pct}%) · Volume ${doneVol.toFixed(2)}/${totalVol.toFixed(2)} ${p.satuan||'M3'}`, margin, y);
     y+=3.5; doc.setDrawColor(205,210,220); doc.line(margin,y,pageW-margin,y); y+=5;
     doc.setTextColor(35,37,46);
-    const gap=5, colW=(pageW-margin*2-gap)/2, imgBoxH=44, capH=29, cardH=imgBoxH+capH;
+    const gap=5, colW=(pageW-margin*2-gap)/2, imgBoxH=42, capH=40, cardH=imgBoxH+capH;
     let col=0;
     function newPageIfNeeded(needed){ if(y+needed > pageH-margin){ doc.addPage(); page++; drawHeader(); y=24; } }
     for(const b of blocks){
@@ -1323,29 +1323,62 @@ async function exportPDF(){
         doc.setFillColor(235,238,243); doc.rect(boxX,boxY,boxW,boxH,'F');
         doc.setFontSize(7.5); doc.setTextColor(140,146,158); doc.text('Tanpa foto', boxX+boxW/2, boxY+boxH/2, { align:'center' }); doc.setTextColor(35,37,46);
       }
-      let cy=y+imgBoxH+1.5;
-      doc.setFontSize(8); doc.setFont(undefined,'bold');
-      const title=`${it.no?it.no+'. ':''}${it.title}`;
-      const titleLines=doc.splitTextToSize(title, colW-5);
-      doc.text(titleLines.slice(0,2), x+2.5, cy);
-      cy+=titleLines.length>1?7:3.8;
-      doc.setFontSize(7); doc.setFont(undefined,'normal'); doc.setTextColor(80,84,96);
-      if(sta){ doc.text(`STA ${sta}`, x+2.5, cy); cy+=3.2; }
-      const volTxt=it.vol!=null?`Vol ${it.vol} ${p.satuan||'M3'}`:'';
-      const dimTxt=(it.panjang!=null?`P:${it.panjang}m `:'')+(it.la!=null||it.lb!=null?`L:${it.la??'-'}/${it.lb??'-'} `:'')+(it.tinggi!=null?`T:${it.tinggi}m`:'');
-      if(volTxt||dimTxt){ doc.text([volTxt,dimTxt].filter(Boolean).join(' · '), x+2.5, cy); cy+=3.4; }
-      if(it.done){
-        doc.setFillColor(220,252,231); doc.roundedRect(x+2.5, cy-2.6, 22, 4.6, 1.2, 1.2, 'F');
-        doc.setTextColor(21,128,61); doc.setFont(undefined,'bold'); doc.text('SELESAI', x+4, cy+0.8);
-      } else {
-        doc.setFillColor(254,226,226); doc.roundedRect(x+2.5, cy-2.6, 31, 4.6, 1.2, 1.2, 'F');
-        doc.setTextColor(185,28,28); doc.setFont(undefined,'bold'); doc.text('BELUM DIKERJAKAN', x+4, cy+0.8);
+            /* ---- KETERANGAN GAYA TABEL BQ ---- */
+      let cy=y+imgBoxH+1.8;
+      const padL=x+2.5;
+      const valX=x+colW*0.48;      // kolom nilai sejajar
+      const rowH=3.3;
+
+      // Judul: 1. Segmen 1 (1 baris, potong kalau kepanjangan)
+      doc.setFontSize(7.8); doc.setFont(undefined,'bold');
+      doc.setTextColor(30,33,40);
+      let titleStr=`${it.no?it.no+'. ':''}${it.title}`;
+      titleStr=doc.splitTextToSize(titleStr, colW-5)[0];
+      doc.text(titleStr, padL, cy);
+      cy+=4.2;
+
+      // Helper baris label : nilai
+      doc.setFontSize(6.6);
+      doc.setTextColor(95,100,112); doc.setFont(undefined,'normal');
+      function row(label, val){
+        if(val==null || val==='') return;
+        doc.setTextColor(95,100,112); doc.setFont(undefined,'normal');
+        doc.text(label, padL, cy);
+        doc.setTextColor(30,33,40); doc.setFont(undefined,'bold');
+        doc.text(String(val), valX, cy);
+        cy+=rowH;
       }
-      doc.setTextColor(35,37,46); doc.setFont(undefined,'normal');
+
+      row('STA', sta || '-');
+      row('Panjang', it.panjang!=null ? `${it.panjang} m` : null);
+      row('Lebar Atas', it.la!=null ? `${it.la} m` : null);
+      row('Lebar Bawah', it.lb!=null ? `${it.lb} m` : null);
+      row('Tinggi', it.tinggi!=null ? `${it.tinggi} m` : null);
+      row('Volume', it.vol!=null ? `${it.vol} ${p.satuan||'M3'}` : null);
+
+      // Status badge
+      cy+=0.8;
+      if(it.done){
+        doc.setFillColor(220,252,231);
+        doc.roundedRect(padL, cy-2.4, 19, 4.4, 1.1, 1.1, 'F');
+        doc.setTextColor(21,128,61); doc.setFont(undefined,'bold'); doc.setFontSize(6.5);
+        doc.text('SELESAI', padL+2, cy+0.7);
+      } else {
+        doc.setFillColor(254,226,226);
+        doc.roundedRect(padL, cy-2.4, 27, 4.4, 1.1, 1.1, 'F');
+        doc.setTextColor(185,28,28); doc.setFont(undefined,'bold'); doc.setFontSize(6.5);
+        doc.text('BELUM', padL+2, cy+0.7);
+      }
+      doc.setTextColor(30,33,40); doc.setFont(undefined,'normal');
+      cy+=4.2;
+
+      // Catatan (kalau ada)
       if(it.note){
-        cy+=5; doc.setFontSize(6.5); doc.setTextColor(105,110,124);
+        doc.setFontSize(6.2);
+        doc.setTextColor(105,110,124);
         const noteLines=doc.splitTextToSize('Catatan: '+it.note, colW-5);
-        doc.text(noteLines.slice(0,2), x+2.5, cy); doc.setTextColor(35,37,46);
+        doc.text(noteLines.slice(0,2), padL, cy);
+        doc.setTextColor(30,33,40);
       }
       col++; if(col>=2){ col=0; y+=cardH+gap; }
     }
