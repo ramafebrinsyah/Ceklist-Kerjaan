@@ -381,6 +381,22 @@ textarea{resize:vertical;min-height:60px}
   margin:0 auto 8px;animation:spin .8s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Kunci ukuran semua ikon di dalam tombol & badge */
+svg{max-width:100%;max-height:100%}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:36px;
+  padding:9px 13px;
+  font-size:12.5px;
+}
+.btn svg{width:15px;height:15px;flex:0 0 auto}
+.folder-badge svg{width:12px;height:12px}
+.plus-circle svg{width:18px;height:18px}
+.empty-icon svg{width:26px;height:26px}
 </style>
 </head>
 <body>
@@ -956,11 +972,20 @@ async function saveProject(id){
 function openProjectMenu(id){
   const p=PRJ.find(x=>x.id===id); const items=projItems(id);
   const bg=$('#modal-bg'), mc=$('#modal-content'); bg.classList.add('show');
-  mc.innerHTML=`<div class="modal-title">${E(p.name)}</div><div class="stack">
-    <button class="btn" onclick="closeModal();openProjectModal('${id}')">${I.edit} Edit Info</button>
-    <button class="btn" onclick="duplicateProject('${id}')">Duplikat (${items.length} item)</button>
-    <button class="btn danger" onclick="deleteProject('${id}')">${I.trash} Hapus Pekerjaan</button>
-    <button class="btn ghost" onclick="closeModal()">Cancel</button></div>`;
+  mc.innerHTML=`
+    <div class="modal-title">${E(p.name)}</div>
+    <div class="stack" style="gap:8px">
+      <button class="btn" style="justify-content:flex-start;min-height:40px" onclick="closeModal();openProjectModal('${id}')">
+        ${I.edit}<span>Edit Info</span>
+      </button>
+      <button class="btn" style="justify-content:flex-start;min-height:40px" onclick="duplicateProject('${id}')">
+        ${I.list}<span>Duplikat (${items.length} item)</span>
+      </button>
+      <button class="btn danger" style="justify-content:flex-start;min-height:40px" onclick="deleteProject('${id}')">
+        ${I.trash}<span>Hapus Pekerjaan</span>
+      </button>
+      <button class="btn ghost" style="min-height:38px" onclick="closeModal()">Cancel</button>
+    </div>`;
 }
 async function duplicateProject(id){
   const p=PRJ.find(x=>x.id===id); const items=projItems(id);
