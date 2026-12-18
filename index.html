@@ -3,127 +3,475 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E0EAFC">
+<meta name="theme-color" content="#EEF4FF">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Checklist Pasangan Batu Gunung Kembali</title>
+<title>Checklist Pekerjaan</title>
 <style>
 :root{
-  --bg-base:#E0EAFC;
-  --glass-bg:rgba(255,255,255,0.45);
-  --glass-border:rgba(255,255,255,0.6);
-  --glass-highlight:inset 0 1px 2px rgba(255,255,255,0.8);
-  --glass-blur:blur(24px) saturate(140%);
-  --text:#1C1C1E;
-  --muted:#636366;
-  --accent:#007AFF;
-  --accent-bg:rgba(0,122,255,0.15);
-  --danger:#FF3B30;
-  --success:#34C759;
-  --nav-bg:rgba(255,255,255,0.65);
+  --text:#23252E;
+  --muted:#7A7F90;
+  --accent:#FF6FA5;
+  --accent-deep:#F0478A;
+  --accent-soft:rgba(255,111,165,0.16);
+  --blue:#3B82F6;
+  --blue-soft:rgba(59,130,246,0.14);
+  --success:#2AC769;
+  --danger:#FF453A;
+  --glass:rgba(255,255,255,0.44);
+  --glass-strong:rgba(255,255,255,0.68);
+  --glass-border:rgba(255,255,255,0.78);
+  --glass-shadow:0 14px 36px rgba(105,118,168,0.14), inset 0 1px 1px rgba(255,255,255,0.92);
+  --blur:blur(24px) saturate(170%);
   color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg-base)}
+html,body{min-height:100%}
 body{
   margin:0;
-  background:linear-gradient(135deg,#E0EAFC 0%,#CFDEF3 50%,#E8D5F5 100%);
-  background-attachment:fixed;
+  font:15px/1.42 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,sans-serif;
   color:var(--text);
-  font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
-  max-width:560px;margin:0 auto;min-height:100vh;
-  padding-bottom:calc(120px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(900px 620px at 8% 12%, #DFF1FF 0%, rgba(223,241,255,0) 62%),
+    radial-gradient(760px 560px at 94% 18%, #FFE0EE 0%, rgba(255,224,238,0) 62%),
+    radial-gradient(820px 680px at 85% 88%, #FFE7D6 0%, rgba(255,231,214,0) 60%),
+    radial-gradient(760px 620px at 12% 86%, #E6DAFF 0%, rgba(230,218,255,0) 62%),
+    linear-gradient(135deg,#F4F8FF 0%,#FCEFF7 48%,#F2F4FF 100%);
+  background-attachment:fixed;
   -webkit-font-smoothing:antialiased;
+  display:flex;justify-content:center;
 }
 button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
-h1,h2,p{margin:0}
+h1,h2,h3,p{margin:0}
 
-.appbar{display:flex;align-items:center;gap:12px;padding:calc(20px + env(safe-area-inset-top)) 20px 12px}
-.title-wrap{flex:1;min-width:0}
-.title-wrap h1{font-size:28px;line-height:1.1;letter-spacing:-.04em;font-weight:800}
-.title-wrap p{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.icon-btn{width:42px;height:42px;border-radius:50%;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:0 4px 12px rgba(0,0,0,0.05),var(--glass-highlight);display:grid;place-items:center;color:var(--text);transition:transform .2s}
-.icon-btn:active{transform:scale(.95)}
-.icon-btn svg{width:20px;height:20px}
+/* Phone shell (desktop frame, full screen on mobile) */
+.phone{
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  position:relative;
+  padding:calc(16px + env(safe-area-inset-top)) 16px calc(118px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+@media (min-width:520px){
+  body{padding:24px 12px;align-items:flex-start}
+  .phone{
+    min-height:calc(100vh - 48px);
+    border-radius:44px;
+    background:linear-gradient(160deg,rgba(255,255,255,0.32),rgba(255,255,255,0.08));
+    border:1px solid rgba(255,255,255,0.85);
+    box-shadow:0 30px 90px rgba(92,104,150,0.22), inset 0 1px 0 rgba(255,255,255,0.9);
+    backdrop-filter:blur(18px);
+  }
+}
 
-.card{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:0 8px 32px rgba(0,0,0,0.06),var(--glass-highlight);border-radius:24px;padding:18px;margin:0 20px 14px}
+/* Top bar */
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.avatar{
+  width:44px;height:44px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(135deg,#8CCBFF,#FF9DC4);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;
+  border:2px solid rgba(255,255,255,0.9);
+  box-shadow:0 8px 20px rgba(255,111,165,0.25);
+}
+.hello{flex:1;min-width:0}
+.hello .sub{font-size:12px;color:var(--muted);font-weight:600}
+.hello h1{font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.glass-btn{
+  width:42px;height:42px;border-radius:50%;flex:0 0 auto;
+  background:var(--glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  display:grid;place-items:center;color:var(--text);
+  transition:transform .18s ease,background .2s;
+}
+.glass-btn:active{transform:scale(.93);background:var(--glass-strong)}
+.glass-btn svg{width:19px;height:19px}
+
+/* Search row */
+.search-row{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.search-pill{
+  flex:1;display:flex;align-items:center;gap:10px;
+  background:var(--glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  border-radius:999px;padding:0 16px;height:46px;
+}
+.search-pill svg{width:18px;height:18px;color:var(--muted);flex:0 0 auto}
+.search-pill input{
+  border:0;background:transparent;box-shadow:none;padding:0;height:100%;
+  font-size:13.5px;font-weight:600;outline:none;width:100%;
+}
+.search-pill input::placeholder{color:#9AA0B2;font-weight:500}
+
+/* Glass cards */
+.card{
+  background:var(--glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  border-radius:24px;padding:16px;
+  margin-bottom:14px;
+}
 .stack{display:flex;flex-direction:column;gap:12px}
-.field-label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px;display:block}
-input,select,textarea{width:100%;background:rgba(255,255,255,0.6);border:1px solid rgba(0,0,0,0.05);border-radius:14px;padding:12px 14px;color:var(--text);outline:none;font-weight:600;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:all .2s}
-input:focus,select:focus,textarea:focus{background:#FFF;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
-textarea{resize:vertical;min-height:70px}
+.field-label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px;display:block}
+input,select,textarea{
+  width:100%;background:rgba(255,255,255,0.58);
+  border:1px solid rgba(255,255,255,0.85);
+  border-radius:16px;padding:12px 14px;outline:none;
+  font-weight:600;font-size:14px;
+  box-shadow:inset 0 1px 2px rgba(120,130,170,0.06);
+  transition:all .2s;
+}
+input:focus,select:focus,textarea:focus{
+  background:#fff;border-color:rgba(255,111,165,0.65);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+textarea{resize:vertical;min-height:66px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-.btn{background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:0 4px 12px rgba(0,0,0,0.05),var(--glass-highlight);color:var(--text);border-radius:16px;padding:14px 16px;font-weight:700;width:100%;transition:transform .15s ease,background .2s;backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
-.btn:active{transform:scale(.97);background:rgba(255,255,255,0.7)}
-.btn.primary{background:var(--accent);border-color:var(--accent);box-shadow:0 4px 15px var(--accent-bg);color:#FFF}
-.btn.danger{background:rgba(255,59,48,0.15);border-color:rgba(255,59,48,0.3);color:var(--danger)}
-.btn:disabled{opacity:.6}
+/* Buttons */
+.btn{
+  width:100%;padding:13px 16px;border-radius:16px;font-weight:800;font-size:14px;
+  background:var(--glass-strong);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  color:var(--text);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  transition:transform .15s ease,opacity .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{
+  background:linear-gradient(135deg,#FF7EB3 0%,#F0478A 100%);
+  border-color:rgba(255,255,255,0.55);
+  color:#fff;
+  box-shadow:0 10px 24px rgba(240,71,138,0.35);
+}
+.btn.blue{
+  background:linear-gradient(135deg,#67B2FF 0%,#3B82F6 100%);
+  border-color:rgba(255,255,255,0.55);color:#fff;
+  box-shadow:0 10px 24px rgba(59,130,246,0.3);
+}
+.btn.danger{
+  background:rgba(255,69,58,0.14);
+  border-color:rgba(255,69,58,0.3);color:var(--danger);
+}
+.btn.ghost{
+  background:rgba(255,255,255,0.35);
+  border-color:rgba(255,255,255,0.75);
+  color:var(--text);
+}
+.btn:disabled{opacity:.55}
 
-.segmented{display:flex;background:rgba(255,255,255,0.4);border:1px solid var(--glass-border);border-radius:16px;padding:4px;margin:0 20px 16px;backdrop-filter:blur(10px)}
-.segmented button{flex:1;padding:10px 8px;border-radius:12px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;transition:all .2s}
-.segmented button.on{background:#FFF;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+/* Top 2-col summary cards */
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.sum-card{
+  background:var(--glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  border-radius:24px;padding:14px;
+  min-height:128px;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.sum-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(140px 90px at 100% 0%,rgba(255,255,255,0.55),transparent 70%);
+  pointer-events:none;
+}
+.sum-head{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.sum-icon{
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,0.65);
+  display:grid;place-items:center;color:var(--text);
+  border:1px solid rgba(255,255,255,0.85);
+}
+.sum-icon svg{width:15px;height:15px}
+.sum-head span{font-size:12.5px;font-weight:700;color:#444958}
+.sum-val{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin-top:10px;position:relative;z-index:1}
+.sum-sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;position:relative;z-index:1}
 
-.seg-card{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:0 8px 32px rgba(0,0,0,0.06),var(--glass-highlight);border-radius:24px;padding:14px 16px;margin:0 20px 12px;display:flex;gap:14px;align-items:flex-start;transition:transform .15s}
-.seg-card:active{transform:scale(.99)}
-.seg-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;flex:0 0 auto;margin-top:2px;transition:all .2s;background:transparent}
-.seg-check svg{width:16px;height:16px;color:#FFF;opacity:0;transition:opacity .2s}
-.seg-card.done .seg-check{background:var(--success);border-color:var(--success)}
-.seg-card.done .seg-check svg{opacity:1}
-.seg-card.done .seg-title{text-decoration:line-through;color:var(--muted)}
-.seg-body{flex:1;min-width:0}
-.seg-title{font-size:15px;font-weight:700;line-height:1.3;margin-bottom:4px;word-break:break-word}
-.seg-meta{font-size:12px;color:var(--muted);font-weight:600;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.seg-meta .badge{background:var(--accent-bg);color:var(--accent);padding:2px 8px;border-radius:8px}
-.seg-meta .badge.vol{background:rgba(52,199,89,0.15);color:var(--success)}
-.seg-photos{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.seg-photos .mini{width:44px;height:44px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.6);background:rgba(0,0,0,0.05)}
-.seg-photos .mini img{width:100%;height:100%;object-fit:cover;display:block}
-.seg-more{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.4);display:grid;place-items:center;color:var(--text);flex:0 0 auto;align-self:center}
+/* Pink hero card */
+.hero{
+  position:relative;overflow:hidden;
+  border-radius:28px;padding:18px 18px;
+  margin-bottom:16px;
+  background:
+    radial-gradient(220px 160px at 86% 22%,rgba(255,255,255,0.45),transparent 68%),
+    linear-gradient(135deg,#FFB3D1 0%,#F58BBB 46%,#E7B8FF 100%);
+  border:1px solid rgba(255,255,255,0.75);
+  box-shadow:0 18px 38px rgba(236,116,172,0.3), inset 0 1px 1px rgba(255,255,255,0.8);
+  color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:150px;
+}
+.hero::before{
+  content:'';position:absolute;left:-30%;top:-60%;width:80%;height:200%;
+  background:radial-gradient(circle,rgba(255,255,255,0.28),transparent 65%);
+  transform:rotate(18deg);pointer-events:none;
+}
+.hero-left{position:relative;z-index:1;flex:1;min-width:0}
+.hero-eyebrow{font-size:11.5px;font-weight:700;opacity:.9;margin-bottom:6px}
+.hero-title{font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;margin-bottom:14px}
+.hero-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,0.28);
+  border:1px solid rgba(255,255,255,0.65);
+  color:#fff;font-size:12px;font-weight:700;
+  backdrop-filter:blur(8px);
+}
+.hero-btn:active{transform:scale(.96)}
 
-.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 20px;margin-bottom:16px}
-.photo{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:rgba(0,0,0,0.05);border:1px solid rgba(255,255,255,0.6)}
+/* Circular ring */
+.ring-wrap{position:relative;width:104px;height:104px;flex:0 0 auto;z-index:1;display:grid;place-items:center}
+.ring-dots{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(255,255,255,0.55)}
+.ring-svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,0.28);stroke-width:6}
+.ring-fg{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.ring-center{
+  position:absolute;width:60px;height:60px;border-radius:50%;
+  background:rgba(255,255,255,0.92);
+  color:#3A2B45;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 18px rgba(170,70,125,0.25);
+}
+.ring-center b{font-size:14px;font-weight:800;line-height:1.1}
+.ring-center span{font-size:9.5px;font-weight:700;color:#8A7696}
+
+/* Section header */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}
+.sec-head h2{font-size:15px;font-weight:800;letter-spacing:-0.01em}
+.sec-head .mini-link{font-size:12px;font-weight:700;color:var(--accent-deep)}
+
+/* Project tiles grid */
+.tiles-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+.tile{
+  position:relative;
+  background:var(--glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  border-radius:24px;
+  padding:14px;
+  min-height:126px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  text-align:left;
+  transition:transform .15s ease,background .2s;
+}
+.tile:active{transform:scale(.97);background:var(--glass-strong)}
+.tile-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tile-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.68);
+  border:1px solid rgba(255,255,255,0.9);
+  display:grid;place-items:center;color:var(--text);
+  box-shadow:0 4px 12px rgba(120,130,170,0.1);
+}
+.tile-icon svg{width:17px;height:17px}
+.tile-more{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,0.45);
+  display:grid;place-items:center;color:var(--muted);
+}
+.tile-more svg{width:15px;height:15px}
+.tile-name{font-size:13.5px;font-weight:800;line-height:1.25;margin-top:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile-sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tile-pill{
+  display:inline-block;padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,0.72);font-size:10.5px;font-weight:700;color:#464B5B;
+}
+.tile.add{
+  align-items:center;justify-content:center;text-align:center;
+  border-style:dashed;border-color:rgba(255,111,165,0.55);
+  background:rgba(255,255,255,0.28);
+}
+.tile.add .tile-icon{background:rgba(255,111,165,0.18);color:var(--accent-deep);margin:0 auto 8px}
+
+/* Segmented filter pills */
+.segmented{
+  display:flex;gap:6px;padding:5px;
+  background:rgba(255,255,255,0.38);
+  border:1px solid var(--glass-border);
+  border-radius:999px;
+  backdrop-filter:blur(14px);
+  margin-bottom:14px;
+}
+.segmented button{
+  flex:1;padding:9px 10px;border-radius:999px;
+  font-size:12px;font-weight:700;color:var(--muted);
+  white-space:nowrap;transition:all .2s;
+}
+.segmented button.on{
+  background:#fff;color:var(--text);
+  box-shadow:0 4px 12px rgba(110,120,160,0.14);
+}
+
+/* Checklist item cards */
+.item-card{
+  background:var(--glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  border-radius:24px;padding:14px;
+  margin-bottom:12px;
+  display:flex;gap:12px;align-items:flex-start;
+  transition:transform .15s ease;
+}
+.item-card:active{transform:scale(.99)}
+.item-check{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--accent);flex:0 0 auto;margin-top:1px;
+  display:grid;place-items:center;background:rgba(255,255,255,0.55);
+  transition:all .2s;
+}
+.item-check svg{width:15px;height:15px;color:#fff;opacity:0}
+.item-card.done .item-check{background:var(--success);border-color:var(--success)}
+.item-card.done .item-check svg{opacity:1}
+.item-card.done .item-title{text-decoration:line-through;color:var(--muted)}
+.item-body{flex:1;min-width:0}
+.item-title{font-size:14px;font-weight:800;line-height:1.3;margin-bottom:5px;word-break:break-word}
+.item-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--muted);font-weight:600}
+.badge{
+  background:var(--accent-soft);color:var(--accent-deep);
+  padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;
+}
+.badge.vol{background:rgba(42,199,105,0.15);color:#1F9D52}
+.badge.blue{background:var(--blue-soft);color:var(--blue)}
+.item-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
+.item-photos{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.item-photos .mini{
+  width:44px;height:44px;border-radius:13px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.85);background:rgba(0,0,0,0.05);
+}
+.item-photos .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.item-more{
+  width:32px;height:32px;border-radius:50%;flex:0 0 auto;align-self:center;
+  background:rgba(255,255,255,0.5);display:grid;place-items:center;color:var(--muted);
+}
+
+/* Photo grid */
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.photo{
+  position:relative;display:block;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;
+  background:rgba(255,255,255,0.35);border:1px solid rgba(255,255,255,0.8);
+  box-shadow:0 6px 16px rgba(110,120,160,0.1);
+}
 .photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.photo .check{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:2px solid #FFF;background:rgba(0,0,0,0.2);display:grid;place-items:center;z-index:2}
+.photo .check{
+  position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;
+  border:2px solid #fff;background:rgba(0,0,0,0.22);display:grid;place-items:center;z-index:2;
+}
 .photo.selected .check{background:var(--accent);border-color:var(--accent)}
-.photo.selected .check::after{content:'✓';color:#FFF;font-size:12px;font-weight:bold}
-.photo.selected img{opacity:0.7}
+.photo.selected .check::after{content:'✓';color:#fff;font-size:12px;font-weight:800}
+.photo.selected img{opacity:.72}
 
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:8px;background:var(--nav-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,0.1),var(--glass-highlight);z-index:8}
-.nav button{width:60px;height:48px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:10px;font-weight:700;transition:all .2s}
-.nav button.on{background:#FFF;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,0.05)}
-.nav svg{width:22px;height:22px}
+/* Bottom floating dock */
+.dock{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  width:calc(100% - 32px);max-width:398px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 10px;border-radius:999px;
+  background:rgba(255,255,255,0.62);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(255,255,255,0.9);
+  box-shadow:0 16px 40px rgba(105,118,168,0.22), inset 0 1px 1px rgba(255,255,255,0.9);
+  z-index:20;
+}
+.dock-btn{
+  flex:1;height:46px;border-radius:999px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--muted);font-size:10px;font-weight:700;
+  transition:all .2s;position:relative;
+}
+.dock-btn svg{width:20px;height:20px}
+.dock-btn.on{
+  color:#fff;
+  background:radial-gradient(circle at 50% 55%,#FF79B0 0%,#F0478A 62%,rgba(240,71,138,0.25) 100%);
+  box-shadow:0 8px 20px rgba(240,71,138,0.4);
+}
+.dock-fab{
+  width:48px;height:48px;border-radius:50%;flex:0 0 auto;margin:0 4px;
+  background:linear-gradient(135deg,#FF82B6,#F0478A);
+  color:#fff;display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(240,71,138,0.42);
+}
+.dock-fab svg{width:22px;height:22px}
+.dock-fab:active{transform:scale(.94)}
 
-.viewer{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column}
-.viewer-bar{display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;background:linear-gradient(180deg,rgba(0,0,0,0.8),transparent);color:#FFF;position:absolute;top:0;left:0;right:0;z-index:2}
-.viewer-bar b{display:block;font-size:16px}
-.viewer-bar span{display:block;color:rgba(255,255,255,0.7);font-size:12px}
+/* Viewer */
+.viewer{position:fixed;inset:0;background:rgba(10,10,14,0.94);z-index:40;display:none;flex-direction:column;backdrop-filter:blur(10px)}
+.viewer-bar{
+  display:flex;align-items:center;gap:10px;
+  padding:calc(14px + env(safe-area-inset-top)) 14px 14px;
+  color:#fff;position:absolute;top:0;left:0;right:0;z-index:2;
+  background:linear-gradient(180deg,rgba(0,0,0,0.72),transparent);
+}
+.viewer-bar b{display:block;font-size:15px}
+.viewer-bar span{display:block;color:rgba(255,255,255,0.72);font-size:12px}
 .viewer img{width:100%;height:100%;object-fit:contain}
 
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:30;display:none;align-items:flex-end;justify-content:center;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(10px)}
-.modal{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:0 -10px 40px rgba(0,0,0,0.1),var(--glass-highlight);width:100%;max-width:560px;border-radius:32px 32px 0 0;padding:24px;transform:translateY(100%);transition:transform .3s cubic-bezier(0.2,0.8,0.2,1);max-height:90vh;overflow-y:auto}
+/* Modal bottom sheet */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(45,40,65,0.28);z-index:50;
+  display:none;align-items:flex-end;justify-content:center;
+  padding-bottom:env(safe-area-inset-bottom);
+  backdrop-filter:blur(8px);
+}
+.modal{
+  width:100%;max-width:430px;
+  border-radius:32px 32px 0 0;
+  padding:20px 18px 24px;
+  max-height:90vh;overflow-y:auto;
+  background:linear-gradient(160deg,rgba(255,255,255,0.86),rgba(255,255,255,0.68));
+  border:1px solid rgba(255,255,255,0.95);
+  border-bottom:0;
+  box-shadow:0 -16px 44px rgba(85,75,120,0.22);
+  transform:translateY(100%);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
 .modal-bg.show{display:flex}
 .modal-bg.show .modal{transform:translateY(0)}
-.modal-title{font-size:20px;font-weight:800;margin-bottom:20px;text-align:center}
+.modal-title{font-size:18px;font-weight:800;margin-bottom:14px;text-align:center;letter-spacing:-0.01em}
 
-.warn{display:none;background:var(--danger);color:#FFF;padding:12px 16px;font-size:13px;text-align:center;font-weight:600}
-
+/* Upload buttons */
 .upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.upload-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px;border-radius:16px;background:#FFF;color:var(--text);font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.05);border:1px solid rgba(0,0,0,0.05);transition:transform .2s}
+.upload-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  padding:14px 10px;border-radius:18px;
+  background:rgba(255,255,255,0.72);font-weight:700;font-size:13px;
+  border:1px solid rgba(255,255,255,0.9);
+  box-shadow:0 6px 16px rgba(110,120,160,0.1);
+}
 .upload-btn:active{transform:scale(.96)}
-.upload-btn svg{width:24px;height:24px;color:var(--accent)}
+.upload-btn svg{width:22px;height:22px;color:var(--accent-deep)}
 
-.empty{text-align:center;padding:40px 20px;color:var(--muted)}
-.empty-icon{width:64px;height:64px;border-radius:20px;background:var(--glass-bg);display:grid;place-items:center;margin:0 auto 16px;color:var(--accent);box-shadow:var(--glass-highlight)}
-.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:6px}
-
-.progress{height:6px;border-radius:3px;background:rgba(0,0,0,0.05);overflow:hidden;margin-top:8px}
-.progress > div{height:100%;background:linear-gradient(90deg,var(--accent),var(--success));transition:width .3s}
+/* Empty state & progress */
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.empty-icon{
+  width:64px;height:64px;border-radius:22px;margin:0 auto 14px;
+  background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.9);
+  display:grid;place-items:center;color:var(--accent-deep);
+  box-shadow:var(--glass-shadow);
+}
+.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:5px}
+.progress{height:8px;border-radius:999px;background:rgba(255,255,255,0.55);overflow:hidden;margin-top:10px;border:1px solid rgba(255,255,255,0.8)}
+.progress > div{height:100%;border-radius:999px;background:linear-gradient(90deg,#FF7EB3,#E7B8FF);transition:width .35s}
+.warn{display:none;background:var(--danger);color:#fff;padding:10px 14px;font-size:13px;text-align:center;font-weight:700;border-radius:16px;margin-bottom:12px}
+.detail-box{background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.85);border-radius:20px;padding:14px}
 </style>
 </head>
 <body>
-<div id="warn" class="warn"></div>
-<main id="app"></main>
+<div class="phone" id="phone">
+  <div id="warn" class="warn"></div>
+  <main id="app"></main>
+</div>
 <div id="vw" class="viewer"></div>
 <div id="modal-bg" class="modal-bg" onclick="closeModal(event)">
   <div class="modal" id="modal-content"></div>
@@ -134,6 +482,8 @@ const $=s=>document.querySelector(s);
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const I={
+  back:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
+  plus:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
   camera:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L8 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3l-1.5-2Z"/><circle cx="12" cy="13" r="3.5"/></svg>`,
   image:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>`,
   check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>`,
@@ -143,57 +493,57 @@ const I={
   trash:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>`,
   more:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg>`,
   download:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>`,
-  edit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>`
+  upload:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg>`,
+  folder:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>`,
+  edit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>`,
+  search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+  filter:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>`,
+  bell:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>`,
+  heart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.2-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.2 12C19 16.4 12 21 12 21Z"/></svg>`,
+  chart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 3 4-6"/></svg>`,
+  home:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>`
 };
 
-const QUALITY_PRESETS = {
-  hemat:    { max: 1600, q: 0.78, label: 'Hemat' },
-  balanced: { max: 2048, q: 0.82, label: 'Seimbang' },
-  high:     { max: 2560, q: 0.88, label: 'Tinggi' }
+const QUALITY_PRESETS={
+  hemat:{max:1600,q:0.78,label:'Hemat'},
+  balanced:{max:2048,q:0.82,label:'Seimbang'},
+  high:{max:2560,q:0.88,label:'Tinggi'}
 };
 
-/* ========== DATA SEGMEN (dari PDF) ========== */
-const PROJECT_INFO = {
-  nama: 'Pengadaan dan Pemasangan Pipa JDU Ji Perjuangan - Jl Abdurrahman Kelurahan Mugirejo (BANKEU PROV 2026)',
-  lokasi: 'Kota Samarinda',
-  sub: 'PEKERJAAN REKONDISI DAN UTILITAS',
-  item: 'Pekerjaan Pasangan Batu Gunung Kembali',
-  satuan: 'M3'
-};
-
-const SEGMEN = [
-  { id:'s1',  no:1,  sta1:'0+157.60', sta2:'0+165.40', panjang:7.80,  la:0.30, lb:0.40, t:0.10, vol:0.41 },
-  { id:'s2',  no:2,  sta1:'0+222.30', sta2:'0+231.70', panjang:9.40,  la:0.30, lb:0.40, t:0.50, vol:1.56 },
-  { id:'s3',  no:3,  sta1:'0+237.60', sta2:'0+247.60', panjang:10.00, la:0.30, lb:0.40, t:0.40, vol:1.40 },
-  { id:'s4',  no:4,  sta1:'0+249.00', sta2:'0+249.00', panjang:1.40,  la:0.30, lb:0.40, t:0.40, vol:0.20 },
-  { id:'s5',  no:5,  sta1:'0+379.20', sta2:'0+385.00', panjang:5.80,  la:0.30, lb:0.40, t:0.35, vol:0.71 },
-  { id:'s6',  no:6,  sta1:'0+405.30', sta2:'0+410.30', panjang:5.00,  la:0.30, lb:0.40, t:0.50, vol:0.88 },
-  { id:'s7',  no:7,  sta1:'0+410.30', sta2:'0+419.00', panjang:8.70,  la:0.30, lb:0.40, t:0.50, vol:1.52 },
-  { id:'s8',  no:8,  sta1:'0+513.50', sta2:'0+523.50', panjang:10.00, la:0.30, lb:0.40, t:0.45, vol:1.58 },
-  { id:'s9',  no:9,  sta1:'0+523.50', sta2:'0+527.50', panjang:4.00,  la:0.30, lb:0.40, t:0.45, vol:0.63 },
-  { id:'s10', no:10, sta1:'0+613.40', sta2:'0+617.20', panjang:3.80,  la:0.30, lb:0.40, t:0.50, vol:0.67 },
-  { id:'s11', no:11, sta1:'0+634.00', sta2:'0+640.40', panjang:6.40,  la:0.30, lb:0.40, t:0.35, vol:0.78 },
-  { id:'s12', no:12, sta1:'0+768.10', sta2:'0+778.10', panjang:10.00, la:0.30, lb:0.40, t:0.55, vol:1.58 },
-  { id:'s13', no:13, sta1:'0+788.10', sta2:'0+798.10', panjang:10.00, la:0.30, lb:0.40, t:0.55, vol:1.93 },
-  { id:'s14', no:14, sta1:'0+808.10', sta2:'0+811.60', panjang:3.50,  la:0.30, lb:0.40, t:0.55, vol:0.67 },
-  { id:'s15', no:15, sta1:'0+965.50', sta2:'0+978.00', panjang:12.50, la:0.30, lb:0.40, t:0.30, vol:1.31 },
-  { id:'s16', no:16, sta1:'3+885.80', sta2:'3+901.50', panjang:15.70, la:0.30, lb:0.40, t:0.35, vol:1.93 },
+const DEFAULT_SEGMEN=[
+  { no:1,  sta1:'0+157.60', sta2:'0+165.40', panjang:7.80,  la:0.30, lb:0.40, tinggi:0.10, vol:0.41 },
+  { no:2,  sta1:'0+222.30', sta2:'0+231.70', panjang:9.40,  la:0.30, lb:0.40, tinggi:0.50, vol:1.56 },
+  { no:3,  sta1:'0+237.60', sta2:'0+247.60', panjang:10.00, la:0.30, lb:0.40, tinggi:0.40, vol:1.40 },
+  { no:4,  sta1:'0+249.00', sta2:'0+249.00', panjang:1.40,  la:0.30, lb:0.40, tinggi:0.40, vol:0.20 },
+  { no:5,  sta1:'0+379.20', sta2:'0+385.00', panjang:5.80,  la:0.30, lb:0.40, tinggi:0.35, vol:0.71 },
+  { no:6,  sta1:'0+405.30', sta2:'0+410.30', panjang:5.00,  la:0.30, lb:0.40, tinggi:0.50, vol:0.88 },
+  { no:7,  sta1:'0+410.30', sta2:'0+419.00', panjang:8.70,  la:0.30, lb:0.40, tinggi:0.50, vol:1.52 },
+  { no:8,  sta1:'0+513.50', sta2:'0+523.50', panjang:10.00, la:0.30, lb:0.40, tinggi:0.45, vol:1.58 },
+  { no:9,  sta1:'0+523.50', sta2:'0+527.50', panjang:4.00,  la:0.30, lb:0.40, tinggi:0.45, vol:0.63 },
+  { no:10, sta1:'0+613.40', sta2:'0+617.20', panjang:3.80,  la:0.30, lb:0.40, tinggi:0.50, vol:0.67 },
+  { no:11, sta1:'0+634.00', sta2:'0+640.40', panjang:6.40,  la:0.30, lb:0.40, tinggi:0.35, vol:0.78 },
+  { no:12, sta1:'0+768.10', sta2:'0+778.10', panjang:10.00, la:0.30, lb:0.40, tinggi:0.55, vol:1.58 },
+  { no:13, sta1:'0+788.10', sta2:'0+798.10', panjang:10.00, la:0.30, lb:0.40, tinggi:0.55, vol:1.93 },
+  { no:14, sta1:'0+808.10', sta2:'0+811.60', panjang:3.50,  la:0.30, lb:0.40, tinggi:0.55, vol:0.67 },
+  { no:15, sta1:'0+965.50', sta2:'0+978.00', panjang:12.50, la:0.30, lb:0.40, tinggi:0.30, vol:1.31 },
+  { no:16, sta1:'3+885.80', sta2:'3+901.50', panjang:15.70, la:0.30, lb:0.40, tinggi:0.35, vol:1.93 }
 ];
-const TOTAL_VOL = 31.68;
 
-let db, ST=[], PH=[], S={
-  tab:'list', q:'', flt:null,
+let db, PRJ=[], ITM=[], PH=[], URLS={}, S={
+  pid:null, tab:'list', q:'', flt:null,
   selMode:false, selected:new Set(),
-  upQ:'balanced'
-}, URLS={};
+  upQ:'balanced', editId:null, editPhotos:[]
+};
 
-/* ---------- DB ---------- */
-function open(){
+/* ---------- DB (tetap kompatibel dengan checklist_multi_v1) ---------- */
+function openDB(){
   return new Promise((ok,no)=>{
-    const r=indexedDB.open('checklist_segmen',1);
+    const r=indexedDB.open('checklist_multi_v1',1);
     r.onupgradeneeded=()=>{
-      r.result.createObjectStore('st',{keyPath:'id'});
-      r.result.createObjectStore('f',{keyPath:'id'});
+      const d=r.result;
+      if(!d.objectStoreNames.contains('projects')) d.createObjectStore('projects',{keyPath:'id'});
+      if(!d.objectStoreNames.contains('items')) d.createObjectStore('items',{keyPath:'id'});
+      if(!d.objectStoreNames.contains('photos')) d.createObjectStore('photos',{keyPath:'id'});
     };
     r.onsuccess=()=>{db=r.result;ok()};
     r.onerror=no;
@@ -210,23 +560,56 @@ const del=(st,k)=>tx(st,'readwrite',s=>s.delete(k));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const url=f=>URLS[f.id]||(URLS[f.id]=URL.createObjectURL(f.blob));
 const iso=d=>{ if(!(d instanceof Date)) d=new Date(d); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
-const segById = id => SEGMEN.find(x=>x.id===id);
-const photosOf = id => PH.filter(f=>f.sid===id);
+const curProj=()=>PRJ.find(p=>p.id===S.pid);
+const projItems=pid=>ITM.filter(x=>x.pid===pid).sort((a,b)=>(a.no||0)-(b.no||0));
+const itemPhotos=id=>PH.filter(f=>f.tid===id);
 
-function ensureState(){
-  SEGMEN.forEach(s=>{
-    let st = ST.find(x=>x.id===s.id);
-    if(!st){ st={ id:s.id, done:false, note:'', updatedAt:0 }; ST.push(st); }
-  });
+async function seedIfEmpty(){
+  if(PRJ.length) return;
+  const p={
+    id:uid(),
+    name:'Pasangan Batu Gunung Kembali',
+    lokasi:'Kota Samarinda',
+    sub:'PEKERJAAN REKONDISI DAN UTILITAS',
+    info:'Pengadaan dan Pemasangan Pipa JDU Ji Perjuangan - Jl Abdurrahman Kelurahan Mugirejo (BANKEU PROV 2026)',
+    satuan:'M3',
+    createdAt:Date.now()
+  };
+  await put('projects',p);
+  PRJ.push(p);
+  for(const s of DEFAULT_SEGMEN){
+    const it={
+      id:uid(), pid:p.id, no:s.no,
+      title:`Segmen ${s.no}`,
+      sta1:s.sta1, sta2:s.sta2,
+      panjang:s.panjang, la:s.la, lb:s.lb, tinggi:s.tinggi, vol:s.vol,
+      done:false, note:'', updatedAt:Date.now()
+    };
+    await put('items',it);
+    ITM.push(it);
+  }
 }
-function stat(){
-  const done = ST.filter(s=>s.done).length;
-  const total = SEGMEN.length;
-  const volDone = SEGMEN.filter(s=>{const st=ST.find(x=>x.id===s.id);return st&&st.done;}).reduce((a,s)=>a+s.vol,0);
-  return { done, total, pct: total?Math.round(done/total*100):0, volDone:+volDone.toFixed(2) };
-}
+
 function empty(icon,title,text){
   return `<div class="empty"><div class="empty-icon">${icon}</div><b>${title}</b><p>${text}</p></div>`;
+}
+
+function ringSvg(pct){
+  const r=34, c=2*Math.PI*r;
+  const off=c-(Math.max(0,Math.min(100,pct))/100)*c;
+  return `
+    <div class="ring-wrap">
+      <div class="ring-dots"></div>
+      <svg class="ring-svg" viewBox="0 0 84 84">
+        <circle class="ring-bg" cx="42" cy="42" r="${r}"/>
+        <circle class="ring-fg" cx="42" cy="42" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+      </svg>
+      <div class="ring-center">
+        <b>${pct}%</b>
+        <span>PROGRES</span>
+      </div>
+    </div>
+  `;
 }
 
 /* ---------- Hash & kompres ---------- */
@@ -257,131 +640,553 @@ async function shrink(file, preset){
   });
 }
 
-/* ---------- Render ---------- */
+/* ---------- Render utama ---------- */
 function render(){
   const a=$('#app');
-  let actions='';
-  if(S.tab==='list'){
-    actions=`<button class="icon-btn" onclick="openExport()">${I.download}</button>`;
+  if(!S.pid){ renderHome(a); return; }
+  const p=curProj();
+  if(!p){ S.pid=null; render(); return; }
+  renderProject(a,p);
+}
+
+/* ---------- DASHBOARD / HOME ---------- */
+function renderHome(a){
+  const totalItems=ITM.length;
+  const doneItems=ITM.filter(x=>x.done).length;
+  const pct=totalItems?Math.round(doneItems/totalItems*100):0;
+  const totalPhoto=PH.length;
+
+  const q=S.q.toLowerCase();
+  const filteredPrj=PRJ.filter(p=>!q || (p.name||'').toLowerCase().includes(q) || (p.lokasi||'').toLowerCase().includes(q));
+  const activePrj = PRJ.find(p=>p.id===S.pid) || PRJ[0];
+
+  let activeDone=0, activeTotal=0, activePct=0;
+  if(activePrj){
+    const its=projItems(activePrj.id);
+    activeTotal=its.length;
+    activeDone=its.filter(x=>x.done).length;
+    activePct=activeTotal?Math.round(activeDone/activeTotal*100):0;
   }
-  if(S.tab==='photos'){
-    actions=`<button class="icon-btn" onclick="toggleSelect()" style="${S.selMode?'background:var(--accent-bg);color:var(--accent)':''}">${S.selMode?I.close:I.check}</button>`;
-  }
-  const st=stat();
 
   a.innerHTML=`
-    <header class="appbar">
-      <div class="title-wrap">
-        <h1>${S.tab==='list'?'Checklist':S.tab==='photos'?'Foto':'Progres'}</h1>
-        <p>Pasangan Batu Gunung Kembali · ${st.done}/${st.total} selesai</p>
+    <header class="topbar">
+      <div class="avatar">RM</div>
+      <div class="hello">
+        <div class="sub">Selamat datang,</div>
+        <h1>Checklist Pekerjaan</h1>
       </div>
-      <div class="row">${actions}</div>
+      <button class="glass-btn" onclick="$('#import-zip').click()" title="Import ZIP">${I.upload}</button>
+      <button class="glass-btn" onclick="openProjectModal()" title="Tambah Pekerjaan">${I.plus}</button>
     </header>
+    <input type="file" id="import-zip" accept=".zip" hidden onchange="importZIP(this)">
+
+    <div class="search-row">
+      <div class="search-pill">
+        ${I.search}
+        <input id="home-q" placeholder="Cari pekerjaan atau lokasi..." value="${E(S.q)}" oninput="S.q=this.value;renderHome(document.getElementById('app'))" autocomplete="off">
+      </div>
+      <button class="glass-btn" onclick="openProjectModal()" title="Tambah">${I.filter}</button>
+    </div>
+
+    <div class="sum-grid">
+      <div class="sum-card">
+        <div class="sum-head">
+          <div class="sum-icon">${I.folder}</div>
+          <span>Pekerjaan</span>
+        </div>
+        <div>
+          <div class="sum-val">${PRJ.length} Proyek</div>
+          <div class="sum-sub">${totalPhoto} foto terlampir</div>
+        </div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-head">
+          <div class="sum-icon">${I.check}</div>
+          <span>Checklist</span>
+        </div>
+        <div>
+          <div class="sum-val">${doneItems}/${totalItems}</div>
+          <div class="sum-sub">${pct}% selesai</div>
+        </div>
+      </div>
+    </div>
+
+    ${activePrj?`
+    <div class="hero" onclick="S.pid='${activePrj.id}';S.tab='list';S.q='';render()" style="cursor:pointer">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Pekerjaan aktif</div>
+        <div class="hero-title">${E(activePrj.name)}</div>
+        <button class="hero-btn" onclick="event.stopPropagation();S.pid='${activePrj.id}';S.tab='list';S.q='';render()">Buka Checklist →</button>
+      </div>
+      ${ringSvg(activePct)}
+    </div>`:''}
+
+    <div class="sec-head">
+      <h2>Daftar Pekerjaan</h2>
+      <button class="mini-link" onclick="openProjectModal()">+ Baru</button>
+    </div>
+
+    <div class="tiles-grid">
+      ${filteredPrj.map((p,idx)=>{
+        const its=projItems(p.id);
+        const d=its.filter(x=>x.done).length;
+        const icons=[I.folder,I.heart,I.chart,I.list];
+        return `
+          <div class="tile" onclick="S.pid='${p.id}';S.tab='list';S.q='';render()">
+            <div class="tile-top">
+              <div class="tile-icon">${icons[idx%icons.length]}</div>
+              <button class="tile-more" onclick="event.stopPropagation();openProjectMenu('${p.id}')">${I.more}</button>
+            </div>
+            <div>
+              <div class="tile-name">${E(p.name)}</div>
+              <div class="tile-sub">
+                <span class="tile-pill">${d}/${its.length} selesai</span>
+                ${p.lokasi?`<span>${E(p.lokasi)}</span>`:''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+      <button class="tile add" onclick="openProjectModal()">
+        <div>
+          <div class="tile-icon">${I.plus}</div>
+          <div class="tile-name" style="margin-top:0">Tambah Pekerjaan</div>
+          <div class="tile-sub" style="justify-content:center">Buat checklist baru</div>
+        </div>
+      </button>
+    </div>
+
+    <nav class="dock">
+      <button class="dock-btn on" onclick="render()">${I.home}<span>Home</span></button>
+      <button class="dock-btn" onclick="if(PRJ[0]){S.pid=PRJ[0].id;S.tab='list';render()}">${I.list}<span>Checklist</span></button>
+      <button class="dock-fab" onclick="openProjectModal()">${I.plus}</button>
+      <button class="dock-btn" onclick="if(PRJ[0]){S.pid=PRJ[0].id;S.tab='photos';render()}">${I.image}<span>Foto</span></button>
+      <button class="dock-btn" onclick="if(PRJ[0]){S.pid=PRJ[0].id;S.tab='progress';render()}">${I.chart}<span>Progres</span></button>
+    </nav>
+  `;
+}
+
+/* ---------- PROJECT DETAIL ---------- */
+function renderProject(a,p){
+  const items=projItems(S.pid);
+  const done=items.filter(x=>x.done).length;
+  const pct=items.length?Math.round(done/items.length*100):0;
+
+  let actions='';
+  if(S.tab==='list'){
+    actions=`<button class="glass-btn" onclick="openExport()" title="Export">${I.download}</button>`;
+  } else if(S.tab==='photos'){
+    actions=`<button class="glass-btn" onclick="toggleSelect()" style="${S.selMode?'background:rgba(255,111,165,0.22);color:#F0478A':''}">${S.selMode?I.close:I.check}</button>`;
+  }
+
+  a.innerHTML=`
+    <header class="topbar">
+      <button class="glass-btn" onclick="S.pid=null;S.selMode=false;S.selected.clear();S.flt=null;S.q='';render()">${I.back}</button>
+      <div class="hello">
+        <div class="sub">${S.tab==='list'?'Checklist':S.tab==='photos'?'Galeri Foto':'Progres'}</div>
+        <h1>${E(p.name)}</h1>
+      </div>
+      ${actions}
+    </header>
+
     <div id="c"></div>
+
     ${S.selMode ? `
-      <div style="position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:15;width:calc(100% - 40px);max-width:520px">
-        <button class="btn primary" onclick="deleteSelectedPhotos()" style="background:var(--danger);box-shadow:0 4px 15px rgba(255,69,58,0.4)" id="del-btn">Hapus ${S.selected.size} Foto</button>
+      <div style="position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:25;width:calc(100% - 32px);max-width:398px">
+        <button class="btn danger" onclick="deleteSelectedPhotos()" id="del-btn" style="background:linear-gradient(135deg,#FF6B62,#FF453A);color:#fff;border-color:rgba(255,255,255,0.5)">Hapus ${S.selected.size} Foto</button>
       </div>
     ` : `
-    <nav class="nav">
-      <button class="${S.tab==='list'?'on':''}" onclick="S.tab='list';render()">${I.list}<span>Checklist</span></button>
-      <button class="${S.tab==='photos'?'on':''}" onclick="S.tab='photos';render()">${I.image}<span>Foto</span></button>
-      <button class="${S.tab==='progress'?'on':''}" onclick="S.tab='progress';render()">${I.grid}<span>Progres</span></button>
+    <nav class="dock">
+      <button class="dock-btn ${S.tab==='list'?'on':''}" onclick="S.tab='list';render()">${I.list}<span>Checklist</span></button>
+      <button class="dock-btn ${S.tab==='photos'?'on':''}" onclick="S.tab='photos';render()">${I.image}<span>Foto</span></button>
+      <button class="dock-fab" onclick="openItemModal()">${I.plus}</button>
+      <button class="dock-btn ${S.tab==='progress'?'on':''}" onclick="S.tab='progress';render()">${I.chart}<span>Progres</span></button>
+      <button class="dock-btn" onclick="openExport()">${I.download}<span>Export</span></button>
     </nav>
     `}
   `;
+
   if(S.tab==='list') renderList($('#c'));
   if(S.tab==='photos') renderPhotos($('#c'));
-  if(S.tab==='progress') renderProgress($('#c'));
-  setTimeout(initLazyLoad, 60);
+  if(S.tab==='progress') renderProgress($('#c'),p,pct,done,items);
+
+  setTimeout(initLazyLoad,60);
 }
 
-/* ---------- LIST ---------- */
-function renderList(c){
-  let list = SEGMEN.slice();
-  if(S.flt==='done') list=list.filter(s=>ST.find(x=>x.id===s.id)?.done);
-  if(S.flt==='todo') list=list.filter(s=>!ST.find(x=>x.id===s.id)?.done);
-  if(S.q){
-    const q=S.q.toLowerCase();
-    list=list.filter(s=>s.sta1.toLowerCase().includes(q)||s.sta2.toLowerCase().includes(q)||String(s.no).includes(q));
-  }
-  const st=stat();
-
-  c.innerHTML=`
-    <div class="card stack" style="padding:12px 14px">
-      <input id="q" placeholder="Cari STA / nomor segmen..." value="${E(S.q)}" oninput="S.q=this.value;renderList(document.getElementById('c'))" autocomplete="off">
-    </div>
-
-    <div class="segmented">
-      <button class="${!S.flt?'on':''}" onclick="S.flt=null;render()">Semua (${st.total})</button>
-      <button class="${S.flt==='todo'?'on':''}" onclick="S.flt='todo';render()">Belum (${st.total-st.done})</button>
-      <button class="${S.flt==='done'?'on':''}" onclick="S.flt='done';render()">Selesai (${st.done})</button>
-    </div>
-
-    ${list.length?list.map(s=>renderSegCard(s)).join(''):empty(I.list,'Tidak ada segmen','Ubah filter atau kata pencarian.')}
-  `;
-}
-
-function renderSegCard(s){
-  const st = ST.find(x=>x.id===s.id) || {done:false};
-  const fs = photosOf(s.id);
-  const thumb = fs.length ? `
-    <div class="seg-photos">
-      ${fs.slice(0,4).map(f=>`<div class="mini"><img data-src="${url(f)}" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="lazy-img" loading="lazy"></div>`).join('')}
-      ${fs.length>4?`<div class="mini" style="display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">+${fs.length-4}</div>`:''}
-    </div>` : '';
-  const sta = s.sta1===s.sta2 ? s.sta1 : `${s.sta1} – ${s.sta2}`;
-  return `
-    <div class="seg-card ${st.done?'done':''}">
-      <button class="seg-check" onclick="toggleSeg('${s.id}')" title="Toggle selesai">${I.check}</button>
-      <div class="seg-body" onclick="openSegDetail('${s.id}')">
-        <div class="seg-title">Segmen ${s.no} · STA ${sta}</div>
-        <div class="seg-meta">
-          <span class="badge">Panjang ${s.panjang} m</span>
-          <span class="badge vol">Vol ${s.vol} M3</span>
-          <span>L atas ${s.la} · L bawah ${s.lb} · T ${s.t}</span>
-        </div>
-        ${thumb}
-      </div>
-      <button class="seg-more" onclick="event.stopPropagation();openSegEdit('${s.id}')">${I.more}</button>
-    </div>
-  `;
-}
-
-async function toggleSeg(id){
-  let st=ST.find(x=>x.id===id);
-  if(!st){ st={id,done:false,note:'',updatedAt:0}; ST.push(st); }
-  st.done=!st.done; st.updatedAt=Date.now();
-  await put('st',st);
-  render();
-}
-
-/* ---------- Detail segmen ---------- */
-function openSegDetail(id){
-  const s=segById(id); const st=ST.find(x=>x.id===id)||{done:false,note:''};
-  const fs=photosOf(id);
-  const sta = s.sta1===s.sta2 ? s.sta1 : `${s.sta1} – ${s.sta2}`;
+/* ---------- Project Modal ---------- */
+function openProjectModal(id){
+  const p=id?PRJ.find(x=>x.id===id):null;
   const bg=$('#modal-bg'), mc=$('#modal-content');
   bg.classList.add('show');
   mc.innerHTML=`
-    <div class="modal-title">Segmen ${s.no}</div>
+    <div class="modal-title">${p?'Edit Pekerjaan':'Pekerjaan Baru'}</div>
     <div class="stack">
-      <div class="card" style="margin:0">
-        <div style="font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px">STA</div>
-        <div style="font-size:18px;font-weight:800;margin-bottom:10px">${sta}</div>
-        <div class="seg-meta" style="margin-bottom:10px">
-          <span class="badge">Panjang ${s.panjang} m</span>
-          <span class="badge vol">Vol ${s.vol} M3</span>
+      <div>
+        <label class="field-label">Nama Pekerjaan *</label>
+        <input id="p-name" placeholder="Contoh: Galian Pipa" value="${E(p?.name||'')}">
+      </div>
+      <div>
+        <label class="field-label">Lokasi (opsional)</label>
+        <input id="p-lokasi" placeholder="Contoh: Kota Samarinda" value="${E(p?.lokasi||'')}">
+      </div>
+      <div class="grid2">
+        <div>
+          <label class="field-label">Sub Pekerjaan</label>
+          <input id="p-sub" placeholder="Opsional" value="${E(p?.sub||'')}">
         </div>
-        <div style="font-size:12px;color:var(--muted);font-weight:600;line-height:1.6">
-          Lebar atas: ${s.la} m<br>
-          Lebar bawah: ${s.lb} m<br>
-          Tinggi: ${s.t} m
+        <div>
+          <label class="field-label">Satuan</label>
+          <input id="p-satuan" placeholder="M3" value="${E(p?.satuan||'M3')}">
         </div>
       </div>
       <div>
+        <label class="field-label">Info / Uraian Proyek (opsional)</label>
+        <textarea id="p-info" placeholder="Nama proyek lengkap...">${E(p?.info||'')}</textarea>
+      </div>
+      <button class="btn primary" onclick="saveProject('${id||''}')">${p?'Simpan Perubahan':'Buat Pekerjaan'}</button>
+      <button class="btn ghost" onclick="closeModal()">Batal</button>
+    </div>
+  `;
+  setTimeout(()=>$('#p-name')?.focus(),100);
+}
+
+async function saveProject(id){
+  const name=$('#p-name').value.trim();
+  if(!name){ alert('Nama pekerjaan wajib diisi'); return; }
+  const data={
+    name,
+    lokasi:$('#p-lokasi').value.trim(),
+    sub:$('#p-sub').value.trim(),
+    satuan:$('#p-satuan').value.trim()||'M3',
+    info:$('#p-info').value.trim(),
+    updatedAt:Date.now()
+  };
+  if(id){
+    const p=PRJ.find(x=>x.id===id);
+    Object.assign(p,data);
+    await put('projects',p);
+  } else {
+    const p={id:uid(), ...data, createdAt:Date.now()};
+    PRJ.push(p);
+    await put('projects',p);
+  }
+  closeModal(); render();
+}
+
+function openProjectMenu(id){
+  const p=PRJ.find(x=>x.id===id);
+  const items=projItems(id);
+  const bg=$('#modal-bg'), mc=$('#modal-content');
+  bg.classList.add('show');
+  mc.innerHTML=`
+    <div class="modal-title">${E(p.name)}</div>
+    <div class="stack">
+      <button class="btn" onclick="closeModal();openProjectModal('${id}')">${I.edit} Edit Info Pekerjaan</button>
+      <button class="btn" onclick="duplicateProject('${id}')">Duplikat Pekerjaan (${items.length} item)</button>
+      <button class="btn danger" onclick="deleteProject('${id}')">${I.trash} Hapus Pekerjaan</button>
+      <button class="btn ghost" onclick="closeModal()">Batal</button>
+    </div>
+  `;
+}
+
+async function duplicateProject(id){
+  const p=PRJ.find(x=>x.id===id);
+  const items=projItems(id);
+  if(!confirm(`Duplikat "${p.name}" beserta ${items.length} item? (foto tidak ikut disalin)`)) return;
+  const np={...p, id:uid(), name:p.name+' (Copy)', createdAt:Date.now()};
+  PRJ.push(np); await put('projects',np);
+  for(const it of items){
+    const ni={...it, id:uid(), pid:np.id};
+    ITM.push(ni); await put('items',ni);
+  }
+  closeModal(); render();
+}
+
+async function deleteProject(id){
+  const p=PRJ.find(x=>x.id===id);
+  if(!confirm(`Hapus pekerjaan "${p.name}" beserta semua item & fotonya?`)) return;
+  const items=projItems(id);
+  const tids=items.map(x=>x.id);
+  const photos=PH.filter(f=>tids.includes(f.tid));
+  for(const f of photos){ try{ await del('photos',f.id); }catch(e){} }
+  for(const it of items){ try{ await del('items',it.id); }catch(e){} }
+  try{ await del('projects',id); }catch(e){}
+  PRJ=PRJ.filter(x=>x.id!==id);
+  ITM=ITM.filter(x=>x.pid!==id);
+  PH=PH.filter(f=>!tids.includes(f.tid));
+  closeModal(); render();
+}
+
+/* ---------- ITEM MODAL ---------- */
+function openItemModal(id){
+  const it=id?ITM.find(x=>x.id===id):null;
+  const p=curProj();
+  S.editId=id||null;
+  S.editPhotos=it?itemPhotos(it.id).slice():[];
+  const nextNo=it?it.no:(projItems(S.pid).reduce((m,x)=>Math.max(m,x.no||0),0)+1);
+
+  const bg=$('#modal-bg'), mc=$('#modal-content');
+  bg.classList.add('show');
+
+  mc.innerHTML=`
+    <div class="modal-title">${it?'Edit Item':'Tambah Item Checklist'}</div>
+    <div class="stack">
+      <div class="grid2">
+        <div>
+          <label class="field-label">No. Urut</label>
+          <input type="number" id="i-no" value="${nextNo}" min="1">
+        </div>
+        <div>
+          <label class="field-label">Volume (${E(p?.satuan||'M3')})</label>
+          <input type="number" step="0.01" id="i-vol" value="${it?.vol??''}" placeholder="0.00">
+        </div>
+      </div>
+      <div>
+        <label class="field-label">Uraian / Judul *</label>
+        <input id="i-title" placeholder="Contoh: Segmen 1 / Galian Tanah" value="${E(it?.title||'')}">
+      </div>
+
+      <details style="background:rgba(255,255,255,0.5);border-radius:18px;padding:12px 14px;border:1px solid rgba(255,255,255,0.85)">
+        <summary style="font-weight:700;font-size:13px;color:var(--muted);cursor:pointer">Detail Segmen / Dimensi (opsional)</summary>
+        <div class="stack" style="margin-top:12px">
+          <div class="grid2">
+            <div>
+              <label class="field-label">STA Awal</label>
+              <input id="i-sta1" placeholder="0+157.60" value="${E(it?.sta1||'')}">
+            </div>
+            <div>
+              <label class="field-label">STA Akhir</label>
+              <input id="i-sta2" placeholder="0+165.40" value="${E(it?.sta2||'')}">
+            </div>
+          </div>
+          <div class="grid2">
+            <div>
+              <label class="field-label">Panjang (m)</label>
+              <input type="number" step="0.01" id="i-panjang" value="${it?.panjang??''}" placeholder="0.00">
+            </div>
+            <div>
+              <label class="field-label">Tinggi (m)</label>
+              <input type="number" step="0.01" id="i-tinggi" value="${it?.tinggi??''}" placeholder="0.00">
+            </div>
+          </div>
+          <div class="grid2">
+            <div>
+              <label class="field-label">Lebar Atas (m)</label>
+              <input type="number" step="0.01" id="i-la" value="${it?.la??''}" placeholder="0.00">
+            </div>
+            <div>
+              <label class="field-label">Lebar Bawah (m)</label>
+              <input type="number" step="0.01" id="i-lb" value="${it?.lb??''}" placeholder="0.00">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div>
         <label class="field-label">Catatan (opsional)</label>
-        <textarea id="seg-note" placeholder="Kondisi lapangan, kendala, dsb...">${E(st.note||'')}</textarea>
+        <textarea id="i-note" placeholder="Kondisi lapangan, kendala, dsb...">${E(it?.note||'')}</textarea>
+      </div>
+
+      <div>
+        <label class="field-label">Lampiran Foto (${S.editPhotos.length})</label>
+        <div class="segmented" style="margin-bottom:10px">
+          ${Object.entries(QUALITY_PRESETS).map(([k,v])=>`
+            <button type="button" class="${S.upQ===k?'on':''}" onclick="S.upQ='${k}';$('#edit-photos').innerHTML=renderEditPhotos()">${v.label}</button>
+          `).join('')}
+        </div>
+        <div class="upload-grid">
+          <button type="button" class="upload-btn" onclick="pickEditPhotos('galeri')">${I.image}<span>Galeri</span></button>
+          <button type="button" class="upload-btn" onclick="pickEditPhotos('kamera')">${I.camera}<span>Kamera</span></button>
+        </div>
+        <div id="edit-photos" style="margin-top:10px">${renderEditPhotos()}</div>
+      </div>
+
+      <button class="btn primary" onclick="saveItem()">${it?'Simpan Perubahan':'Tambah Item'}</button>
+      ${it?`<button class="btn danger" onclick="deleteItem('${it.id}')">Hapus Item</button>`:''}
+      <button class="btn ghost" onclick="closeModal()">Batal</button>
+    </div>
+  `;
+  setTimeout(()=>$('#i-title')?.focus(),100);
+}
+
+function renderEditPhotos(){
+  if(!S.editPhotos.length) return `<p style="font-size:12px;color:var(--muted);text-align:center;padding:8px">Belum ada foto.</p>`;
+  return `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+    ${S.editPhotos.map(f=>`
+      <div style="position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.9);background:rgba(0,0,0,0.05)">
+        <img src="${url(f)}" style="width:100%;height:100%;object-fit:cover;display:block">
+        <button type="button" onclick="removeEditPhoto('${f.id}')" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,0.6);color:#FFF;display:grid;place-items:center;font-size:12px">✕</button>
+      </div>
+    `).join('')}
+  </div>`;
+}
+function pickEditPhotos(mode){
+  const inp=document.createElement('input');
+  inp.type='file'; inp.accept='image/*'; inp.multiple=true;
+  if(mode==='kamera') inp.capture='environment';
+  inp.onchange=async ()=>{
+    const files=[...inp.files]; if(!files.length) return;
+    const preset=QUALITY_PRESETS[S.upQ]||QUALITY_PRESETS.balanced;
+    for(const f of files){
+      try{
+        const blob=await shrink(f,preset);
+        const hash=await sha256Blob(blob);
+        if(S.editPhotos.find(x=>x.hash===hash)) continue;
+        S.editPhotos.push({ id:uid(), tid:S.editId||'tmp', blob, hash, ts:Date.now(), _new:true });
+      }catch(e){ console.warn(e); }
+    }
+    $('#edit-photos').innerHTML=renderEditPhotos();
+  };
+  inp.click();
+}
+function removeEditPhoto(id){
+  S.editPhotos=S.editPhotos.filter(f=>f.id!==id);
+  $('#edit-photos').innerHTML=renderEditPhotos();
+}
+function numOrNull(v){ if(v===''||v==null) return null; const n=parseFloat(v); return isNaN(n)?null:n; }
+
+async function saveItem(){
+  const title=$('#i-title').value.trim();
+  if(!title){ alert('Uraian / judul wajib diisi'); return; }
+  const data={
+    pid:S.pid,
+    no:parseInt($('#i-no').value)||1,
+    title,
+    vol:numOrNull($('#i-vol').value),
+    sta1:$('#i-sta1').value.trim(),
+    sta2:$('#i-sta2').value.trim(),
+    panjang:numOrNull($('#i-panjang').value),
+    tinggi:numOrNull($('#i-tinggi').value),
+    la:numOrNull($('#i-la').value),
+    lb:numOrNull($('#i-lb').value),
+    note:$('#i-note').value.trim(),
+    updatedAt:Date.now()
+  };
+
+  let it;
+  if(S.editId){
+    it=ITM.find(x=>x.id===S.editId);
+    Object.assign(it,data);
+  } else {
+    it={id:uid(), ...data, done:false};
+    ITM.push(it);
+  }
+  await put('items',it);
+
+  for(const f of S.editPhotos){
+    if(f._new){
+      delete f._new; f.tid=it.id;
+      PH.push(f); await put('photos',f);
+    }
+  }
+  const keepIds=new Set(S.editPhotos.map(f=>f.id));
+  const oldPhotos=PH.filter(f=>f.tid===it.id && !keepIds.has(f.id));
+  for(const f of oldPhotos){ try{ await del('photos',f.id); }catch(e){} }
+  PH=PH.filter(f=>!oldPhotos.some(o=>o.id===f.id));
+
+  closeModal(); render();
+}
+
+async function deleteItem(id){
+  if(!confirm('Hapus item ini beserta fotonya?')) return;
+  const fs=itemPhotos(id);
+  for(const f of fs){ try{ await del('photos',f.id); }catch(e){} }
+  PH=PH.filter(f=>f.tid!==id);
+  ITM=ITM.filter(x=>x.id!==id);
+  try{ await del('items',id); }catch(e){}
+  closeModal(); render();
+}
+
+async function toggleItem(id){
+  const it=ITM.find(x=>x.id===id); if(!it) return;
+  it.done=!it.done; it.updatedAt=Date.now();
+  await put('items',it);
+  render();
+}
+
+/* ---------- LIST TAB ---------- */
+function renderList(c){
+  let items=projItems(S.pid);
+  if(S.flt==='done') items=items.filter(x=>x.done);
+  if(S.flt==='todo') items=items.filter(x=>!x.done);
+  if(S.q){
+    const q=S.q.toLowerCase();
+    items=items.filter(x=>
+      (x.title||'').toLowerCase().includes(q) ||
+      (x.sta1||'').toLowerCase().includes(q) ||
+      (x.sta2||'').toLowerCase().includes(q) ||
+      String(x.no).includes(q)
+    );
+  }
+  const allItems=projItems(S.pid);
+  const doneCount=allItems.filter(x=>x.done).length;
+
+  c.innerHTML=`
+    <div class="search-row">
+      <div class="search-pill">
+        ${I.search}
+        <input id="q" placeholder="Cari item / STA..." value="${E(S.q)}" oninput="S.q=this.value;renderList(document.getElementById('c'))" autocomplete="off">
+      </div>
+    </div>
+    <div class="segmented">
+      <button class="${!S.flt?'on':''}" onclick="S.flt=null;render()">Semua (${allItems.length})</button>
+      <button class="${S.flt==='todo'?'on':''}" onclick="S.flt='todo';render()">Belum (${allItems.length-doneCount})</button>
+      <button class="${S.flt==='done'?'on':''}" onclick="S.flt='done';render()">Selesai (${doneCount})</button>
+    </div>
+    ${items.length?items.map(it=>renderItemCard(it)).join(''):empty(I.list,'Belum ada item','Ketuk tombol + di bawah untuk menambah item checklist.')}
+  `;
+}
+
+function renderItemCard(it){
+  const fs=itemPhotos(it.id);
+  const sta=it.sta1?(it.sta2&&it.sta2!==it.sta1?`${it.sta1} – ${it.sta2}`:it.sta1):'';
+  const dims=[];
+  if(it.panjang!=null) dims.push(`P ${it.panjang}m`);
+  if(it.la!=null||it.lb!=null) dims.push(`L ${it.la??'-'}/${it.lb??'-'}`);
+  if(it.tinggi!=null) dims.push(`T ${it.tinggi}m`);
+
+  const thumb=fs.length?`
+    <div class="item-photos">
+      ${fs.slice(0,4).map(f=>`<div class="mini"><img data-src="${url(f)}" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="lazy-img" loading="lazy"></div>`).join('')}
+      ${fs.length>4?`<div class="mini" style="display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">+${fs.length-4}</div>`:''}
+    </div>`:'';
+
+  return `
+    <div class="item-card ${it.done?'done':''}">
+      <button class="item-check" onclick="toggleItem('${it.id}')" title="Toggle selesai">${I.check}</button>
+      <div class="item-body" onclick="openItemDetail('${it.id}')">
+        <div class="item-title">${it.no?`#${it.no} · `:''}${E(it.title)}${sta?` <span style="color:var(--muted);font-weight:600">(${E(sta)})</span>`:''}</div>
+        <div class="item-meta">
+          ${it.vol!=null?`<span class="badge vol">${it.vol} ${E(curProj()?.satuan||'M3')}</span>`:''}
+          ${dims.length?`<span class="badge">${E(dims.join(' · '))}</span>`:''}
+        </div>
+        ${it.note?`<p class="item-note">${E(it.note)}</p>`:''}
+        ${thumb}
+      </div>
+      <button class="item-more" onclick="event.stopPropagation();openItemModal('${it.id}')">${I.more}</button>
+    </div>
+  `;
+}
+
+function openItemDetail(id){
+  const it=ITM.find(x=>x.id===id); if(!it) return;
+  const fs=itemPhotos(id);
+  const sta=it.sta1?(it.sta2&&it.sta2!==it.sta1?`${it.sta1} – ${it.sta2}`:it.sta1):'';
+  const bg=$('#modal-bg'), mc=$('#modal-content');
+  bg.classList.add('show');
+  mc.innerHTML=`
+    <div class="modal-title">${E(it.title)}</div>
+    <div class="stack">
+      <div class="detail-box">
+        ${sta?`<div style="font-size:12px;color:var(--muted);font-weight:700">STA</div><div style="font-size:18px;font-weight:800;margin-bottom:8px">${E(sta)}</div>`:''}
+        <div class="item-meta">
+          ${it.vol!=null?`<span class="badge vol">Vol ${it.vol} ${E(curProj()?.satuan||'M3')}</span>`:''}
+          ${it.panjang!=null?`<span class="badge">Panjang ${it.panjang} m</span>`:''}
+          ${it.la!=null?`<span class="badge">L atas ${it.la} m</span>`:''}
+          ${it.lb!=null?`<span class="badge">L bawah ${it.lb} m</span>`:''}
+          ${it.tinggi!=null?`<span class="badge">Tinggi ${it.tinggi} m</span>`:''}
+        </div>
+        ${it.note?`<p style="font-size:13px;color:var(--muted);margin-top:10px">${E(it.note)}</p>`:''}
       </div>
       ${fs.length?`
         <div>
@@ -393,138 +1198,35 @@ function openSegDetail(id){
               </button>
             `).join('')}
           </div>
-        </div>
-      `:''}
-      <button class="btn primary" onclick="saveNote('${id}')">Simpan Catatan</button>
-      <button class="btn" onclick="closeModal();openSegEdit('${id}')">${I.edit} Edit & Foto</button>
-      <button class="btn" onclick="closeModal()">Tutup</button>
+        </div>`:''}
+      <button class="btn primary" onclick="closeModal();openItemModal('${id}')">${I.edit} Edit Item & Foto</button>
+      <button class="btn ghost" onclick="closeModal()">Tutup</button>
     </div>
   `;
-  setTimeout(initLazyLoad, 60);
-}
-
-async function saveNote(id){
-  let st=ST.find(x=>x.id===id);
-  if(!st){ st={id,done:false,note:'',updatedAt:0}; ST.push(st); }
-  st.note=$('#seg-note').value.trim();
-  st.updatedAt=Date.now();
-  await put('st',st);
-  closeModal();
-  render();
-}
-
-/* ---------- Edit segmen: tambah foto ---------- */
-let EDIT_PHOTOS=null, EDIT_ID=null;
-function openSegEdit(id){
-  EDIT_ID=id;
-  EDIT_PHOTOS = photosOf(id).slice();
-  const s=segById(id);
-  const bg=$('#modal-bg'), mc=$('#modal-content');
-  bg.classList.add('show');
-  mc.innerHTML=`
-    <div class="modal-title">Foto Segmen ${s.no}</div>
-    <div class="stack">
-      <p style="text-align:center;font-size:13px;color:var(--muted);font-weight:600">STA ${s.sta1}${s.sta1!==s.sta2?' – '+s.sta2:''}</p>
-
-      <div>
-        <label class="field-label">Kualitas foto</label>
-        <div class="segmented" style="margin:0">
-          ${Object.entries(QUALITY_PRESETS).map(([k,v])=>`
-            <button type="button" class="${S.upQ===k?'on':''}" onclick="S.upQ='${k}';openSegEdit('${id}')">${v.label}</button>
-          `).join('')}
-        </div>
-      </div>
-
-      <div class="upload-grid">
-        <button type="button" class="upload-btn" onclick="pickPhotos('galeri')">${I.image}<span>Galeri</span></button>
-        <button type="button" class="upload-btn" onclick="pickPhotos('kamera')">${I.camera}<span>Kamera</span></button>
-      </div>
-
-      <div id="edit-photos">${renderEditPhotos()}</div>
-
-      <button class="btn primary" onclick="saveEditPhotos()">Simpan Foto</button>
-      <button class="btn" onclick="closeModal()">Batal</button>
-    </div>
-  `;
-}
-
-function renderEditPhotos(){
-  if(!EDIT_PHOTOS.length) return `<p style="font-size:12px;color:var(--muted);text-align:center;padding:8px">Belum ada foto.</p>`;
-  return `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
-    ${EDIT_PHOTOS.map(f=>`
-      <div style="position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.6);background:rgba(0,0,0,0.05)">
-        <img src="${url(f)}" style="width:100%;height:100%;object-fit:cover;display:block">
-        <button type="button" onclick="removeEditPhoto('${f.id}')" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,0.6);color:#FFF;display:grid;place-items:center;font-size:12px">✕</button>
-      </div>
-    `).join('')}
-  </div>`;
-}
-
-function pickPhotos(mode){
-  const inp=document.createElement('input');
-  inp.type='file'; inp.accept='image/*'; inp.multiple=true;
-  if(mode==='kamera') inp.capture='environment';
-  inp.onchange=async ()=>{
-    const files=[...inp.files];
-    if(!files.length) return;
-    const preset=QUALITY_PRESETS[S.upQ]||QUALITY_PRESETS.balanced;
-    for(const f of files){
-      try{
-        const blob=await shrink(f,preset);
-        const hash=await sha256Blob(blob);
-        const dup=EDIT_PHOTOS.find(x=>x.hash===hash);
-        if(dup) continue;
-        EDIT_PHOTOS.push({ id:uid(), sid:EDIT_ID, blob, hash, ts:Date.now(), _new:true });
-      }catch(e){ console.warn(e); }
-    }
-    $('#edit-photos').innerHTML = renderEditPhotos();
-  };
-  inp.click();
-}
-function removeEditPhoto(id){
-  EDIT_PHOTOS = EDIT_PHOTOS.filter(f=>f.id!==id);
-  $('#edit-photos').innerHTML = renderEditPhotos();
-}
-async function saveEditPhotos(){
-  const keepIds = new Set(EDIT_PHOTOS.map(f=>f.id));
-  // hapus foto lama yang dibuang
-  const old = photosOf(EDIT_ID);
-  for(const f of old){
-    if(!keepIds.has(f.id)){
-      await del('f',f.id);
-    }
-  }
-  PH = PH.filter(f=>f.sid!==EDIT_ID || keepIds.has(f.id));
-  // simpan yang baru
-  for(const f of EDIT_PHOTOS){
-    if(f._new){
-      delete f._new;
-      PH.push(f);
-      await put('f',f);
-    }
-  }
-  closeModal();
-  render();
+  setTimeout(initLazyLoad,60);
 }
 
 /* ---------- FOTO TAB ---------- */
 function renderPhotos(c){
-  const pfs = PH.filter(f=>SEGMEN.some(s=>s.id===f.sid));
-  const bySeg={};
-  pfs.forEach(f=>{ (bySeg[f.sid]=bySeg[f.sid]||[]).push(f); });
-  const ids = Object.keys(bySeg).sort((a,b)=>{
-    const sa=segById(a), sb=segById(b);
-    return (sa?.no||0)-(sb?.no||0);
+  const items=projItems(S.pid);
+  const tids=new Set(items.map(x=>x.id));
+  const pfs=PH.filter(f=>tids.has(f.tid));
+
+  const byItem={};
+  pfs.forEach(f=>{ (byItem[f.tid]=byItem[f.tid]||[]).push(f); });
+
+  const ids=Object.keys(byItem).sort((a,b)=>{
+    const ia=ITM.find(x=>x.id===a), ib=ITM.find(x=>x.id===b);
+    return (ia?.no||0)-(ib?.no||0);
   });
 
   c.innerHTML=`
-    ${ids.map(id=>{
-      const s=segById(id);
-      const sta = s.sta1===s.sta2 ? s.sta1 : `${s.sta1} – ${s.sta2}`;
+    ${ids.map(tid=>{
+      const it=ITM.find(x=>x.id===tid);
       return `
-        <h2 style="font-size:16px;font-weight:800;margin:20px 20px 10px">Segmen ${s.no} · ${sta}</h2>
+        <div class="sec-head"><h2>#${it.no} ${E(it.title)}</h2></div>
         <div class="photo-grid">
-          ${bySeg[id].map(f=>`
+          ${byItem[tid].map(f=>`
             <button class="photo ${S.selMode?'sel-mode':''} ${S.selected.has(f.id)?'selected':''}"
                     data-id="${f.id}"
                     onclick="handlePhotoClick('${f.id}')">
@@ -532,10 +1234,9 @@ function renderPhotos(c){
               ${S.selMode?`<div class="check"></div>`:''}
             </button>
           `).join('')}
-        </div>
-      `;
+        </div>`;
     }).join('')}
-    ${!pfs.length?empty(I.image,'Belum ada foto','Tambahkan foto lewat tombol edit di tiap segmen.'):''}
+    ${!pfs.length?empty(I.image,'Belum ada foto','Tambahkan foto lewat menu Edit pada tiap item checklist.'):''}
   `;
 }
 
@@ -551,16 +1252,16 @@ function handlePhotoClick(id){
 }
 function viewPhoto(id){
   const f=PH.find(x=>x.id===id); if(!f) return;
-  const s=segById(f.sid);
+  const it=ITM.find(x=>x.id===f.tid);
   const v=$('#vw'); v.style.display='flex';
   v.innerHTML=`
     <div class="viewer-bar">
       <div style="flex:1">
-        <b>Segmen ${s?.no||''}</b>
-        <span>${s?.sta1||''}${s&&s.sta1!==s.sta2?' – '+s.sta2:''}</span>
+        <b>#${it?.no||''} ${E(it?.title||'Foto')}</b>
+        <span>${E(curProj()?.name||'')}</span>
       </div>
-      <button class="icon-btn" onclick="deletePhoto('${id}')" style="background:rgba(255,255,255,0.2);color:#FFF">${I.trash}</button>
-      <button class="icon-btn" onclick="$('#vw').style.display='none'" style="background:rgba(255,255,255,0.2);color:#FFF">${I.close}</button>
+      <button class="glass-btn" onclick="deletePhoto('${id}')" style="background:rgba(255,255,255,0.2);color:#FFF">${I.trash}</button>
+      <button class="glass-btn" onclick="$('#vw').style.display='none'" style="background:rgba(255,255,255,0.2);color:#FFF">${I.close}</button>
     </div>
     <img src="${url(f)}">
   `;
@@ -568,84 +1269,82 @@ function viewPhoto(id){
 async function deletePhoto(id){
   if(!confirm('Hapus foto ini?')) return;
   PH=PH.filter(f=>f.id!==id);
-  try{ await del('f',id); }catch(e){}
-  $('#vw').style.display='none';
-  render();
+  try{ await del('photos',id); }catch(e){}
+  $('#vw').style.display='none'; render();
 }
 async function deleteSelectedPhotos(){
   if(!S.selected.size) return;
   if(!confirm(`Hapus ${S.selected.size} foto?`)) return;
   for(const id of S.selected){
     PH=PH.filter(f=>f.id!==id);
-    try{ await del('f',id); }catch(e){}
+    try{ await del('photos',id); }catch(e){}
   }
-  S.selMode=false; S.selected.clear();
-  render();
+  S.selMode=false; S.selected.clear(); render();
 }
 
-/* ---------- PROGRES ---------- */
-function renderProgress(c){
-  const st=stat();
+/* ---------- PROGRES TAB ---------- */
+function renderProgress(c,p,pct,done,items){
+  const totalVol=items.reduce((a,x)=>a+(x.vol||0),0);
+  const doneVol=items.filter(x=>x.done).reduce((a,x)=>a+(x.vol||0),0);
+
   c.innerHTML=`
-    <div class="card stack">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div style="font-size:13px;color:var(--muted);font-weight:700">Progres keseluruhan</div>
-          <div style="font-size:32px;font-weight:800">${st.pct}%</div>
-        </div>
-        <div style="text-align:right">
-          <div style="font-size:13px;color:var(--muted);font-weight:700">${st.done}/${st.total} segmen</div>
-          <div style="font-size:12px;color:var(--muted)">${st.volDone} / ${TOTAL_VOL} M3</div>
-        </div>
+    <div class="hero" style="min-height:136px">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Progres pekerjaan</div>
+        <div class="hero-title">${done}/${items.length} Item Selesai</div>
+        <div style="font-size:12px;font-weight:700;opacity:.92">${doneVol.toFixed(2)} / ${totalVol.toFixed(2)} ${E(p.satuan||'M3')}</div>
       </div>
-      <div class="progress"><div style="width:${st.pct}%"></div></div>
+      ${ringSvg(pct)}
     </div>
 
     <div class="card">
-      <div style="font-size:13px;color:var(--muted);font-weight:700;margin-bottom:10px">Info Proyek</div>
-      <div style="font-size:13px;font-weight:600;line-height:1.7">
-        <b>Pekerjaan:</b> ${E(PROJECT_INFO.item)}<br>
-        <b>Lokasi:</b> ${E(PROJECT_INFO.lokasi)}<br>
-        <b>Sub:</b> ${E(PROJECT_INFO.sub)}<br>
-        <b>Satuan:</b> ${E(PROJECT_INFO.satuan)}
+      <div class="field-label">Info Pekerjaan</div>
+      <div style="font-size:13.5px;font-weight:700;line-height:1.7">
+        <b>Nama:</b> ${E(p.name)}<br>
+        ${p.lokasi?`<b>Lokasi:</b> ${E(p.lokasi)}<br>`:''}
+        ${p.sub?`<b>Sub:</b> ${E(p.sub)}<br>`:''}
+        <b>Satuan:</b> ${E(p.satuan||'M3')}
       </div>
+      <div class="progress"><div style="width:${pct}%"></div></div>
     </div>
 
-    <h2 style="font-size:16px;font-weight:800;margin:20px 20px 10px">Rincian per Segmen</h2>
+    <div class="sec-head"><h2>Rincian Item</h2></div>
     <div class="card" style="padding:14px">
-      ${SEGMEN.map(s=>{
-        const stt=ST.find(x=>x.id===s.id)||{done:false};
+      ${items.length?items.map(it=>{
+        const sta=it.sta1?(it.sta2&&it.sta2!==it.sta1?`${it.sta1} – ${it.sta2}`:it.sta1):'';
         return `
-          <div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,0.04)">
-            <span style="width:22px;height:22px;border-radius:50%;background:${stt.done?'var(--success)':'rgba(0,0,0,0.08)'};color:#FFF;display:grid;place-items:center;font-size:11px;font-weight:800">${stt.done?'✓':s.no}</span>
-            <span style="flex:1;font-size:13px;font-weight:700">STA ${s.sta1}${s.sta1!==s.sta2?' – '+s.sta2:''}</span>
-            <span style="font-size:12px;color:var(--muted);font-weight:600">${s.vol} M3</span>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(120,130,170,0.1)">
+            <span style="width:24px;height:24px;border-radius:50%;background:${it.done?'var(--success)':'rgba(255,255,255,0.75)'};color:${it.done?'#fff':'var(--muted)'};display:grid;place-items:center;font-size:11px;font-weight:800;box-shadow:0 2px 6px rgba(100,110,150,0.12)">${it.done?'✓':it.no}</span>
+            <span style="flex:1;font-size:13px;font-weight:700">${E(it.title)}${sta?` · ${E(sta)}`:''}</span>
+            ${it.vol!=null?`<span style="font-size:12px;color:var(--muted);font-weight:700">${it.vol} ${E(p.satuan||'M3')}</span>`:''}
           </div>
         `;
-      }).join('')}
+      }).join(''):'<p style="text-align:center;color:var(--muted);font-size:13px">Belum ada item.</p>'}
     </div>
   `;
 }
 
-/* ---------- EXPORT PDF ---------- */
+/* ---------- EXPORT / IMPORT ---------- */
 function openExport(){
-  const st=stat();
+  const p=curProj();
+  const items=projItems(S.pid);
+  const done=items.filter(x=>x.done).length;
   const bg=$('#modal-bg'), mc=$('#modal-content');
   bg.classList.add('show');
   mc.innerHTML=`
-    <div class="modal-title">Export Laporan</div>
+    <div class="modal-title">Export Pekerjaan</div>
     <div class="stack">
       <p style="text-align:center;font-size:13px;color:var(--muted);font-weight:600">
-        ${st.done}/${st.total} segmen selesai · ${st.volDone}/${TOTAL_VOL} M3
+        ${E(p.name)} · ${done}/${items.length} item selesai
       </p>
       <button class="btn primary" onclick="exportPDF()">${I.download} Export PDF Laporan</button>
-      <button class="btn" onclick="exportZIP()">Export ZIP (Foto + Data)</button>
-      <button class="btn" onclick="closeModal()">Batal</button>
+      <button class="btn blue" onclick="exportZIP()">Export ZIP (Foto + Data)</button>
+      <button class="btn ghost" onclick="closeModal()">Batal</button>
     </div>
   `;
 }
 
-async function loadScript(src){
+function loadScript(src){
   return new Promise((ok,no)=>{
     const s=document.createElement('script');
     s.src=src; s.onload=ok; s.onerror=no;
@@ -654,80 +1353,84 @@ async function loadScript(src){
 }
 
 async function exportPDF(){
+  const p=curProj();
+  const items=projItems(S.pid);
   const mc=$('#modal-content');
-  mc.innerHTML=`<div class="modal-title">Menyiapkan PDF...</div><p style="text-align:center;color:var(--muted)">Mohon tunggu, jangan tutup halaman.</p>`;
+  mc.innerHTML=`<div class="modal-title">Menyiapkan PDF...</div><p style="text-align:center;color:var(--muted)">Mohon tunggu.</p>`;
   await new Promise(r=>setTimeout(r,60));
 
   try{
-    // Muat jsPDF + autoTable
     if(!window.jspdf){
       await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
       await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
     }
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit:'mm', format:'a4' });
-    const st=stat();
 
-    // Header
+    const done=items.filter(x=>x.done).length;
+    const pct=items.length?Math.round(done/items.length*100):0;
+    const totalVol=items.reduce((a,x)=>a+(x.vol||0),0);
+    const doneVol=items.filter(x=>x.done).reduce((a,x)=>a+(x.vol||0),0);
+
     doc.setFontSize(14); doc.setFont(undefined,'bold');
     doc.text('LAPORAN CHECKLIST PEKERJAAN', 14, 16);
     doc.setFontSize(10); doc.setFont(undefined,'normal');
-    doc.text('Pekerjaan: '+PROJECT_INFO.item, 14, 23);
-    doc.text('Lokasi: '+PROJECT_INFO.lokasi, 14, 28);
-    doc.text('Sub: '+PROJECT_INFO.sub, 14, 33);
-    doc.text('Tanggal Cetak: '+new Date().toLocaleString('id-ID'), 14, 38);
+    doc.text('Pekerjaan : '+p.name, 14, 23);
+    if(p.lokasi) doc.text('Lokasi : '+p.lokasi, 14, 28);
+    if(p.sub) doc.text('Sub : '+p.sub, 14, 33);
+    if(p.info) doc.text('Info : '+p.info, 14, 38, { maxWidth: 180 });
+    doc.text('Tanggal Cetak : '+new Date().toLocaleString('id-ID'), 14, 48);
 
-    // Ringkasan
     doc.setFontSize(11); doc.setFont(undefined,'bold');
-    doc.text('Ringkasan', 14, 46);
+    doc.text('Ringkasan', 14, 56);
     doc.setFontSize(10); doc.setFont(undefined,'normal');
-    doc.text(`Progress: ${st.done}/${st.total} segmen (${st.pct}%)`, 14, 52);
-    doc.text(`Volume selesai: ${st.volDone} / ${TOTAL_VOL} M3`, 14, 57);
+    doc.text(`Progress : ${done}/${items.length} item (${pct}%)`, 14, 62);
+    doc.text(`Volume Selesai : ${doneVol.toFixed(2)} / ${totalVol.toFixed(2)} ${p.satuan||'M3'}`, 14, 67);
 
-    // Tabel
-    const rows = SEGMEN.map(s=>{
-      const stt=ST.find(x=>x.id===s.id)||{done:false,note:''};
-      const sta = s.sta1===s.sta2 ? s.sta1 : `${s.sta1} – ${s.sta2}`;
+    const rows=items.map(it=>{
+      const sta=it.sta1?(it.sta2&&it.sta2!==it.sta1?`${it.sta1} – ${it.sta2}`:it.sta1):'';
+      const dims=[];
+      if(it.panjang!=null) dims.push(`P:${it.panjang}`);
+      if(it.la!=null||it.lb!=null) dims.push(`L:${it.la??'-'}/${it.lb??'-'}`);
+      if(it.tinggi!=null) dims.push(`T:${it.tinggi}`);
+      const uraian=`${it.title}${sta?`\nSTA ${sta}`:''}`;
       return [
-        String(s.no),
-        sta,
-        String(s.panjang),
-        `${s.la}/${s.lb}/${s.t}`,
-        String(s.vol),
-        stt.done?'SELESAI':'BELUM',
-        stt.note||''
+        String(it.no||''),
+        uraian,
+        dims.join(' '),
+        it.vol!=null?`${it.vol} ${p.satuan||'M3'}`:'',
+        it.done?'SELESAI':'BELUM',
+        it.note||''
       ];
     });
 
     doc.autoTable({
-      startY: 64,
-      head: [['No','STA','Panjang (m)','L a/b/t','Vol (M3)','Status','Catatan']],
+      startY: 73,
+      head: [['No','Uraian / STA','Dimensi','Volume','Status','Catatan']],
       body: rows,
-      styles: { fontSize:8, cellPadding:2 },
-      headStyles: { fillColor:[0,122,255], textColor:255 },
-      alternateRowStyles: { fillColor:[245,247,250] },
-      columnStyles: {
-        0: { cellWidth:10 },
-        1: { cellWidth:35 },
-        2: { cellWidth:20 },
-        3: { cellWidth:22 },
-        4: { cellWidth:18 },
-        5: { cellWidth:22 },
-        6: { cellWidth:'auto' }
+      styles:{ fontSize:8, cellPadding:2 },
+      headStyles:{ fillColor:[240,71,138], textColor:255 },
+      alternateRowStyles:{ fillColor:[250,245,249] },
+      columnStyles:{
+        0:{cellWidth:10},
+        1:{cellWidth:52},
+        2:{cellWidth:28},
+        3:{cellWidth:20},
+        4:{cellWidth:20},
+        5:{cellWidth:'auto'}
       },
       didParseCell: (data)=>{
-        if(data.section==='body' && data.column.index===5){
-          if(data.cell.raw==='SELESAI') data.cell.styles.textColor=[52,199,89];
-          else data.cell.styles.textColor=[255,59,48];
+        if(data.section==='body' && data.column.index===4){
+          if(data.cell.raw==='SELESAI') data.cell.styles.textColor=[42,199,105];
+          else data.cell.styles.textColor=[255,69,58];
         }
       }
     });
 
-    // Footer tanda tangan
-    const finalY = doc.lastAutoTable?.finalY || 200;
-    let y = finalY + 15;
-    if(y > 250){ doc.addPage(); y = 20; }
-    doc.setFontSize(9); doc.setFont(undefined,'normal');
+    const finalY=doc.lastAutoTable?.finalY||200;
+    let y=finalY+15;
+    if(y>250){ doc.addPage(); y=20; }
+    doc.setFontSize(9);
     doc.text('Dibuat oleh,', 14, y);
     doc.text('______________________', 14, y+22);
     doc.text('Petugas Lapangan', 14, y+28);
@@ -736,15 +1439,13 @@ async function exportPDF(){
     doc.text('______________________', 110, y+22);
     doc.text('Site Engineer', 110, y+28);
 
-    const nm = `Laporan_Checklist_${iso(new Date())}.pdf`;
-    const blob = doc.output('blob');
-    const file = new File([blob], nm, {type:'application/pdf'});
+    const nm=`Laporan_${p.name.replace(/[^a-z0-9]/gi,'_')}_${iso(new Date())}.pdf`;
+    const blob=doc.output('blob');
+    const file=new File([blob],nm,{type:'application/pdf'});
 
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      try{
-        await navigator.share({files:[file], title:'Laporan Checklist'});
-        closeModal(); return;
-      }catch(e){ if(e.name==='AbortError') return; }
+      try{ await navigator.share({files:[file], title:'Laporan Checklist'}); closeModal(); return; }
+      catch(e){ if(e.name==='AbortError') return; }
     }
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
@@ -752,47 +1453,40 @@ async function exportPDF(){
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),1500);
     closeModal();
-
   }catch(e){
     alert('Gagal membuat PDF: '+e.message);
     closeModal();
   }
 }
 
-/* ---------- EXPORT ZIP ---------- */
 async function exportZIP(){
+  const p=curProj();
+  const items=projItems(S.pid);
   const mc=$('#modal-content');
   mc.innerHTML=`<div class="modal-title">Menyiapkan ZIP...</div><p style="text-align:center;color:var(--muted)">Mohon tunggu.</p>`;
   await new Promise(r=>setTimeout(r,60));
 
   try{
     if(!window.JSZip) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
-
-    const zip = new JSZip();
-    const data = {
-      project: PROJECT_INFO,
-      totalVolume: TOTAL_VOL,
-      exportedAt: new Date().toISOString(),
-      segmen: SEGMEN.map(s=>{
-        const stt=ST.find(x=>x.id===s.id)||{done:false,note:''};
-        return { ...s, done:!!stt.done, note:stt.note||'' };
-      })
+    const zip=new JSZip();
+    const data={
+      project:p,
+      exportedAt:new Date().toISOString(),
+      items:items.map(it=>({ ...it, photos:itemPhotos(it.id).map(f=>({ id:f.id, hash:f.hash })) }))
     };
     zip.file('data.json', JSON.stringify(data,null,2));
 
-    const fotoFolder = zip.folder('foto');
-    let n=0;
-    for(const f of PH){
-      const s=segById(f.sid);
-      if(!s) continue;
-      const dir = fotoFolder.folder(`segmen_${String(s.no).padStart(2,'0')}_${s.sta1.replace(/[^0-9+]/g,'_')}`);
-      dir.file(`${f.id}.jpg`, f.blob);
-      n++;
+    const fotoFolder=zip.folder('foto');
+    for(const it of items){
+      const fs=itemPhotos(it.id);
+      if(!fs.length) continue;
+      const dir=fotoFolder.folder(`item_${String(it.no||0).padStart(2,'0')}_${(it.title||'item').replace(/[^a-z0-9]/gi,'_')}`);
+      for(const f of fs) dir.file(`${f.id}.jpg`, f.blob);
     }
 
-    const blob = await zip.generateAsync({type:'blob', compression:'STORE'});
-    const nm = `Checklist_Segmen_${iso(new Date())}.zip`;
-    const file = new File([blob], nm, {type:'application/zip'});
+    const blob=await zip.generateAsync({type:'blob', compression:'STORE'});
+    const nm=`Checklist_${p.name.replace(/[^a-z0-9]/gi,'_')}_${iso(new Date())}.zip`;
+    const file=new File([blob],nm,{type:'application/zip'});
 
     if(navigator.canShare && navigator.canShare({files:[file]})){
       try{ await navigator.share({files:[file], title:'Checklist ZIP'}); closeModal(); return; }
@@ -807,6 +1501,55 @@ async function exportZIP(){
   }catch(e){
     alert('Gagal membuat ZIP: '+e.message);
     closeModal();
+  }
+}
+
+async function importZIP(input){
+  const file=input.files[0];
+  input.value='';
+  if(!file) return;
+  try{
+    if(!window.JSZip) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+    const zip=await JSZip.loadAsync(file);
+    const dataFile=zip.file('data.json');
+    if(!dataFile) throw new Error('data.json tidak ditemukan di ZIP');
+    const data=JSON.parse(await dataFile.async('string'));
+    const oldP=data.project || {};
+    const newP={
+      id:uid(),
+      name:(oldP.name||'Import')+' (Import)',
+      lokasi:oldP.lokasi||'',
+      sub:oldP.sub||'',
+      info:oldP.info||'',
+      satuan:oldP.satuan||'M3',
+      createdAt:Date.now()
+    };
+    PRJ.push(newP); await put('projects',newP);
+
+    for(const it of (data.items||[])){
+      const newId=uid();
+      const ni={ ...it, id:newId, pid:newP.id };
+      delete ni.photos;
+      ITM.push(ni); await put('items',ni);
+
+      for(const phMeta of (it.photos||[])){
+        let found=zip.file(`foto/item_${String(it.no||0).padStart(2,'0')}_${(it.title||'item').replace(/[^a-z0-9]/gi,'_')}/${phMeta.id}.jpg`);
+        if(!found){
+          zip.forEach((rel,entry)=>{
+            if(rel.endsWith(`/${phMeta.id}.jpg`)) found=entry;
+          });
+        }
+        if(found){
+          const blob=await found.async('blob');
+          const rec={ id:uid(), tid:newId, blob, hash:phMeta.hash||'', ts:Date.now() };
+          PH.push(rec); await put('photos',rec);
+        }
+      }
+    }
+    alert(`Berhasil import: ${newP.name}`);
+    render();
+  }catch(e){
+    alert('Gagal import ZIP: '+e.message);
   }
 }
 
@@ -829,11 +1572,11 @@ function closeModal(e){ if(e && e.target.id!=='modal-bg') return; $('#modal-bg')
 /* ---------- Init ---------- */
 (async()=>{
   try{
-    await open();
-    ST=await all('st');
-    PH=await all('f');
-    ensureState();
-    for(const s of ST) await put('st',s);
+    await openDB();
+    PRJ=await all('projects');
+    ITM=await all('items');
+    PH=await all('photos');
+    await seedIfEmpty();
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
   }catch(e){
     db=null;
