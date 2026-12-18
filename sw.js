@@ -1,4 +1,4 @@
-const CACHE='checklist-soroya-v3';
+const CACHE='checklist-glass-v6';
 const ASSETS=[
   './',
   './index.html',
