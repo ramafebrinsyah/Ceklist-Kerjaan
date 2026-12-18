@@ -3,41 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EEF4FF">
+<meta name="theme-color" content="#F2F1ED">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Checklist Pekerjaan</title>
 <style>
 :root{
-  --text:#23252E;
-  --muted:#7A7F90;
-  --accent:#FF6FA5;
-  --accent-deep:#F0478A;
-  --accent-soft:rgba(255,111,165,0.16);
-  --blue:#3B82F6;
-  --blue-soft:rgba(59,130,246,0.14);
-  --success:#2AC769;
-  --danger:#FF453A;
-  --glass:rgba(255,255,255,0.44);
-  --glass-strong:rgba(255,255,255,0.68);
-  --glass-border:rgba(255,255,255,0.78);
-  --glass-shadow:0 14px 36px rgba(105,118,168,0.14), inset 0 1px 1px rgba(255,255,255,0.92);
-  --blur:blur(24px) saturate(170%);
+  --bg:#F2F1ED;
+  --text:#141518;
+  --muted:#6E737D;
+  --glass:rgba(255,255,255,0.62);
+  --glass-strong:rgba(255,255,255,0.84);
+  --glass-border:rgba(255,255,255,0.88);
+  --glass-shadow:0 10px 28px rgba(20,25,35,0.07), inset 0 1px 0 rgba(255,255,255,0.95);
+  --blur:blur(24px) saturate(180%);
+  --blue:#6FA3FF;
+  --blue-deep:#3D72DB;
+  --yellow:#FFE45C;
+  --lime:#B8F26D;
+  --green:#22A861;
+  --danger:#E5484D;
   color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
 body{
   margin:0;
-  font:15px/1.42 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,sans-serif;
-  color:var(--text);
-  background:
-    radial-gradient(900px 620px at 8% 12%, #DFF1FF 0%, rgba(223,241,255,0) 62%),
-    radial-gradient(760px 560px at 94% 18%, #FFE0EE 0%, rgba(255,224,238,0) 62%),
-    radial-gradient(820px 680px at 85% 88%, #FFE7D6 0%, rgba(255,231,214,0) 60%),
-    radial-gradient(760px 620px at 12% 86%, #E6DAFF 0%, rgba(230,218,255,0) 62%),
-    linear-gradient(135deg,#F4F8FF 0%,#FCEFF7 48%,#F2F4FF 100%);
+  font-family:Helvetica,"Helvetica Neue",Arial,-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:14.5px;line-height:1.4;color:var(--text);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(420px 320px at 10% 6%, rgba(111,163,255,0.16), transparent 65%),
+    radial-gradient(360px 280px at 92% 22%, rgba(184,242,109,0.20), transparent 65%),
+    radial-gradient(380px 300px at 80% 88%, rgba(255,228,92,0.18), transparent 65%),
+    linear-gradient(rgba(20,25,35,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,25,35,0.035) 1px, transparent 1px);
+  background-size:auto, auto, auto, 28px 28px, 28px 28px;
   background-attachment:fixed;
   -webkit-font-smoothing:antialiased;
   display:flex;justify-content:center;
@@ -48,336 +50,335 @@ h1,h2,h3,p{margin:0}
 
 .phone{
   width:100%;max-width:430px;min-height:100vh;position:relative;
-  padding:calc(16px + env(safe-area-inset-top)) 16px calc(118px + env(safe-area-inset-bottom));
-  overflow-x:hidden;
+  padding:calc(18px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom));
 }
 @media (min-width:520px){
-  body{padding:24px 12px;align-items:flex-start}
+  body{padding:20px 12px;align-items:flex-start}
   .phone{
-    min-height:calc(100vh - 48px);border-radius:44px;
-    background:linear-gradient(160deg,rgba(255,255,255,0.32),rgba(255,255,255,0.08));
-    border:1px solid rgba(255,255,255,0.85);
-    box-shadow:0 30px 90px rgba(92,104,150,0.22), inset 0 1px 0 rgba(255,255,255,0.9);
+    min-height:calc(100vh - 40px);
+    border-radius:42px;
+    background:rgba(255,255,255,0.28);
+    border:1.5px solid rgba(255,255,255,0.85);
+    box-shadow:0 24px 64px rgba(20,25,35,0.12), inset 0 1px 0 rgba(255,255,255,0.9);
     backdrop-filter:blur(18px);
   }
 }
 
-.topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.avatar{
-  width:44px;height:44px;border-radius:50%;flex:0 0 auto;
-  background:linear-gradient(135deg,#8CCBFF,#FF9DC4);
-  display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;
-  border:2px solid rgba(255,255,255,0.9);
-  box-shadow:0 8px 20px rgba(255,111,165,0.25);
-}
-.hello{flex:1;min-width:0}
-.hello .sub{font-size:12px;color:var(--muted);font-weight:600}
-.hello h1{font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Header */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.hello{min-width:0;flex:1}
+.hello .sub{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.hello h1{font-size:28px;line-height:1.05;letter-spacing:-0.04em;font-weight:700}
+.top-actions{display:flex;align-items:center;gap:8px}
+.folder-count{font-size:12px;font-weight:600;color:var(--muted);margin-right:2px}
 
 .glass-btn{
-  width:42px;height:42px;border-radius:50%;flex:0 0 auto;
+  width:36px;height:36px;border-radius:50%;flex:0 0 auto;
   background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
   display:grid;place-items:center;color:var(--text);
-  transition:transform .18s ease,background .2s;
+  transition:transform .15s ease,background .2s;
 }
-.glass-btn:active{transform:scale(.93);background:var(--glass-strong)}
-.glass-btn svg{width:19px;height:19px}
+.glass-btn:active{transform:scale(.92);background:var(--glass-strong)}
+.glass-btn svg{width:17px;height:17px}
+.glass-btn.dark{background:#18181B;color:#fff;border-color:#18181B}
 
-.search-row{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+/* Search */
 .search-pill{
-  flex:1;display:flex;align-items:center;gap:10px;
+  display:flex;align-items:center;gap:9px;
   background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  border-radius:999px;padding:0 16px;height:46px;
+  border-radius:999px;padding:0 14px;height:42px;margin-bottom:14px;
 }
-.search-pill svg{width:18px;height:18px;color:var(--muted);flex:0 0 auto}
-.search-pill input{border:0;background:transparent;box-shadow:none;padding:0;height:100%;font-size:13.5px;font-weight:600;outline:none;width:100%}
-.search-pill input::placeholder{color:#9AA0B2;font-weight:500}
+.search-pill svg{width:16px;height:16px;color:var(--muted);flex:0 0 auto}
+.search-pill input{
+  border:0;background:transparent;box-shadow:none;padding:0;height:100%;
+  font-size:13.5px;font-weight:500;outline:none;width:100%;
+}
+.search-pill input::placeholder{color:#8E939E}
 
+/* Bento row */
+.bento-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;margin-bottom:18px}
+.bento{
+  border-radius:22px;padding:12px 13px;min-height:84px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.75);
+  box-shadow:0 8px 20px rgba(20,25,35,0.06);
+}
+.bento.glass{background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+.bento.yellow{background:#FFE45C;color:#18181B}
+.bento.lime{background:#B8F26D;color:#14240A}
+.bento-label{font-size:11px;font-weight:700;opacity:.72}
+.bento-val{font-size:24px;font-weight:700;letter-spacing:-0.03em;line-height:1}
+.bento-sub{font-size:10.5px;font-weight:600;opacity:.65}
+
+/* Section title */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
+.sec-head h2{font-size:16px;font-weight:700;letter-spacing:-0.02em}
+.sec-head .mini-link{font-size:12px;font-weight:700;color:var(--muted)}
+
+/* Folder Cards Grid (Saved style) */
+.folders-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.folder-card{
+  position:relative;height:156px;border-radius:24px;padding:0;text-align:left;
+  transition:transform .16s ease;overflow:visible;
+}
+.folder-card:active{transform:scale(.96)}
+.folder-shell{
+  position:absolute;inset:0;border-radius:24px;overflow:hidden;
+  background:var(--col);
+  box-shadow:0 10px 22px rgba(20,25,35,0.10), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.peeks{
+  position:absolute;top:8px;left:12px;right:12px;height:52px;
+  display:flex;align-items:flex-end;justify-content:center;gap:4px;z-index:2;
+}
+.peek{
+  width:38px;height:46px;border-radius:9px;object-fit:cover;
+  border:2px solid rgba(255,255,255,0.88);
+  box-shadow:0 3px 8px rgba(0,0,0,0.16);
+  background:rgba(255,255,255,0.55);
+  display:grid;place-items:center;font-size:11px;font-weight:700;color:rgba(0,0,0,0.4);
+}
+.peek:nth-child(1){transform:rotate(-7deg) translateY(2px)}
+.peek:nth-child(2){transform:translateY(-4px);z-index:3}
+.peek:nth-child(3){transform:rotate(7deg) translateY(2px)}
+.folder-front{
+  position:absolute;left:0;right:0;bottom:0;height:100px;
+  background:var(--col);
+  border-radius:18px 18px 24px 24px;
+  z-index:3;padding:11px 13px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 -4px 10px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.32);
+  color:var(--fg);
+}
+.folder-title{font-size:14px;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.folder-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.folder-sub{font-size:11px;font-weight:600;color:var(--sub)}
+.folder-badge{
+  width:22px;height:22px;border-radius:50%;
+  background:rgba(255,255,255,0.35);display:grid;place-items:center;
+  font-size:10px;font-weight:700;color:var(--fg);
+}
+.folder-add{
+  height:156px;border-radius:24px;border:1.5px dashed rgba(20,25,35,0.22);
+  background:rgba(255,255,255,0.35);backdrop-filter:blur(12px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:var(--muted);font-size:12.5px;font-weight:700;
+}
+.folder-add .plus-circle{
+  width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.85);
+  display:grid;place-items:center;color:#141518;box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Cards / Lists */
 .card{
   background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  border-radius:24px;padding:16px;margin-bottom:14px;
+  border-radius:22px;padding:14px;margin-bottom:12px;
 }
-.stack{display:flex;flex-direction:column;gap:12px}
-.field-label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px;display:block}
+.stack{display:flex;flex-direction:column;gap:10px}
+.field-label{font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:4px;display:block}
 input,select,textarea{
-  width:100%;background:rgba(255,255,255,0.58);
-  border:1px solid rgba(255,255,255,0.85);
-  border-radius:16px;padding:12px 14px;outline:none;
-  font-weight:600;font-size:14px;
-  box-shadow:inset 0 1px 2px rgba(120,130,170,0.06);
+  width:100%;background:rgba(255,255,255,0.72);
+  border:1px solid rgba(255,255,255,0.9);
+  border-radius:14px;padding:10px 12px;outline:none;
+  font-weight:500;font-size:13.5px;
+  box-shadow:inset 0 1px 2px rgba(20,25,35,0.06);
   transition:all .2s;
 }
 input:focus,select:focus,textarea:focus{
-  background:#fff;border-color:rgba(255,111,165,0.65);
-  box-shadow:0 0 0 3px var(--accent-soft);
+  background:#fff;border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(111,163,255,0.22);
 }
-textarea{resize:vertical;min-height:66px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+textarea{resize:vertical;min-height:60px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
+/* Buttons */
 .btn{
-  width:100%;padding:13px 16px;border-radius:16px;font-weight:800;font-size:14px;
-  background:var(--glass-strong);border:1px solid var(--glass-border);
+  width:100%;padding:11px 14px;border-radius:999px;font-weight:700;font-size:13px;
+  background:rgba(255,255,255,0.75);border:1px solid var(--glass-border);
   box-shadow:var(--glass-shadow);color:var(--text);
-  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-  transition:transform .15s ease,opacity .2s;
+  transition:transform .14s ease,filter .2s;
 }
 .btn:active{transform:scale(.97)}
-.btn.primary{
-  background:linear-gradient(135deg,#FF7EB3 0%,#F0478A 100%);
-  border-color:rgba(255,255,255,0.55);color:#fff;
-  box-shadow:0 10px 24px rgba(240,71,138,0.35);
-}
-.btn.blue{
-  background:linear-gradient(135deg,#67B2FF 0%,#3B82F6 100%);
-  border-color:rgba(255,255,255,0.55);color:#fff;
-  box-shadow:0 10px 24px rgba(59,130,246,0.3);
-}
-.btn.danger{background:rgba(255,69,58,0.14);border-color:rgba(255,69,58,0.3);color:var(--danger)}
-.btn.ghost{background:rgba(255,255,255,0.35);border-color:rgba(255,255,255,0.75);color:var(--text)}
+.btn.primary{background:#18181B;color:#fff;border-color:#18181B}
+.btn.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.green{background:#B8F26D;color:#14240A;border-color:#B8F26D}
+.btn.danger{background:rgba(229,72,77,0.14);color:var(--danger);border-color:rgba(229,72,77,0.25)}
+.btn.ghost{background:rgba(255,255,255,0.55)}
 .btn:disabled{opacity:.55}
 
-.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.sum-card{
-  background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-  border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  border-radius:24px;padding:14px;min-height:128px;
-  display:flex;flex-direction:column;justify-content:space-between;
-  position:relative;overflow:hidden;
-}
-.sum-card::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(140px 90px at 100% 0%,rgba(255,255,255,0.55),transparent 70%);
-  pointer-events:none;
-}
-.sum-head{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
-.sum-icon{
-  width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.65);
-  display:grid;place-items:center;color:var(--text);border:1px solid rgba(255,255,255,0.85);
-}
-.sum-icon svg{width:15px;height:15px}
-.sum-head span{font-size:12.5px;font-weight:700;color:#444958}
-.sum-val{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin-top:10px;position:relative;z-index:1}
-.sum-sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;position:relative;z-index:1}
-
-.hero{
-  position:relative;overflow:hidden;border-radius:28px;padding:18px;
-  margin-bottom:16px;
-  background:
-    radial-gradient(220px 160px at 86% 22%,rgba(255,255,255,0.45),transparent 68%),
-    linear-gradient(135deg,#FFB3D1 0%,#F58BBB 46%,#E7B8FF 100%);
-  border:1px solid rgba(255,255,255,0.75);
-  box-shadow:0 18px 38px rgba(236,116,172,0.3), inset 0 1px 1px rgba(255,255,255,0.8);
-  color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  min-height:150px;
-}
-.hero::before{
-  content:'';position:absolute;left:-30%;top:-60%;width:80%;height:200%;
-  background:radial-gradient(circle,rgba(255,255,255,0.28),transparent 65%);
-  transform:rotate(18deg);pointer-events:none;
-}
-.hero-left{position:relative;z-index:1;flex:1;min-width:0}
-.hero-eyebrow{font-size:11.5px;font-weight:700;opacity:.9;margin-bottom:6px}
-.hero-title{font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;margin-bottom:14px}
-.hero-btn{
-  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
-  background:rgba(255,255,255,0.28);border:1px solid rgba(255,255,255,0.65);
-  color:#fff;font-size:12px;font-weight:700;backdrop-filter:blur(8px);
-}
-.hero-btn:active{transform:scale(.96)}
-
-.ring-wrap{position:relative;width:104px;height:104px;flex:0 0 auto;z-index:1;display:grid;place-items:center}
-.ring-dots{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(255,255,255,0.55)}
-.ring-svg{width:84px;height:84px;transform:rotate(-90deg)}
-.ring-bg{fill:none;stroke:rgba(255,255,255,0.28);stroke-width:6}
-.ring-fg{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
-.ring-center{
-  position:absolute;width:60px;height:60px;border-radius:50%;
-  background:rgba(255,255,255,0.92);color:#3A2B45;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  box-shadow:0 8px 18px rgba(170,70,125,0.25);
-}
-.ring-center b{font-size:14px;font-weight:800;line-height:1.1}
-.ring-center span{font-size:9.5px;font-weight:700;color:#8A7696}
-
-.sec-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}
-.sec-head h2{font-size:15px;font-weight:800;letter-spacing:-0.01em}
-.sec-head .mini-link{font-size:12px;font-weight:700;color:var(--accent-deep)}
-
-.tiles-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
-.tile{
-  position:relative;background:var(--glass);
-  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-  border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  border-radius:24px;padding:14px;min-height:126px;
-  display:flex;flex-direction:column;justify-content:space-between;text-align:left;
-  transition:transform .15s ease,background .2s;
-}
-.tile:active{transform:scale(.97);background:var(--glass-strong)}
-.tile-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.tile-icon{
-  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.68);
-  border:1px solid rgba(255,255,255,0.9);display:grid;place-items:center;color:var(--text);
-  box-shadow:0 4px 12px rgba(120,130,170,0.1);
-}
-.tile-icon svg{width:17px;height:17px}
-.tile-more{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.45);display:grid;place-items:center;color:var(--muted)}
-.tile-more svg{width:15px;height:15px}
-.tile-name{font-size:13.5px;font-weight:800;line-height:1.25;margin-top:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tile-sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tile-pill{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.72);font-size:10.5px;font-weight:700;color:#464B5B}
-.tile.add{align-items:center;justify-content:center;text-align:center;border-style:dashed;border-color:rgba(255,111,165,0.55);background:rgba(255,255,255,0.28)}
-.tile.add .tile-icon{background:rgba(255,111,165,0.18);color:var(--accent-deep);margin:0 auto 8px}
-
+/* Segmented minimal */
 .segmented{
-  display:flex;gap:6px;padding:5px;background:rgba(255,255,255,0.38);
-  border:1px solid var(--glass-border);border-radius:999px;
-  backdrop-filter:blur(14px);margin-bottom:14px;
+  display:flex;gap:4px;padding:4px;background:rgba(255,255,255,0.55);
+  border:1px solid var(--glass-border);border-radius:999px;margin-bottom:12px;
+  backdrop-filter:blur(14px);
 }
-.segmented button{flex:1;padding:9px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;transition:all .2s}
-.segmented button.on{background:#fff;color:var(--text);box-shadow:0 4px 12px rgba(110,120,160,0.14)}
+.segmented button{
+  flex:1;padding:8px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);
+  transition:all .18s;
+}
+.segmented button.on{background:#18181B;color:#fff}
 
+/* Item cards */
 .item-card{
   background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
-  border-radius:24px;padding:14px;margin-bottom:12px;
-  display:flex;gap:12px;align-items:flex-start;transition:transform .15s ease;
+  border-radius:22px;padding:13px;margin-bottom:10px;
+  display:flex;gap:11px;align-items:flex-start;
+  transition:transform .15s ease;
 }
 .item-card:active{transform:scale(.99)}
 .item-check{
-  width:28px;height:28px;border-radius:50%;border:2px solid var(--accent);
-  flex:0 0 auto;margin-top:1px;display:grid;place-items:center;
-  background:rgba(255,255,255,0.55);transition:all .2s;
+  width:25px;height:25px;border-radius:50%;
+  border:1.5px solid rgba(20,25,35,0.25);flex:0 0 auto;margin-top:1px;
+  display:grid;place-items:center;background:rgba(255,255,255,0.65);
+  transition:all .18s;
 }
-.item-check svg{width:15px;height:15px;color:#fff;opacity:0}
-.item-card.done .item-check{background:var(--success);border-color:var(--success)}
+.item-check svg{width:13px;height:13px;color:#fff;opacity:0}
+.item-card.done .item-check{background:#18181B;border-color:#18181B}
 .item-card.done .item-check svg{opacity:1}
 .item-card.done .item-title{text-decoration:line-through;color:var(--muted)}
 .item-body{flex:1;min-width:0}
-.item-title{font-size:14px;font-weight:800;line-height:1.3;margin-bottom:5px;word-break:break-word}
-.item-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--muted);font-weight:600}
-.badge{background:var(--accent-soft);color:var(--accent-deep);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
-.badge.vol{background:rgba(42,199,105,0.15);color:#1F9D52}
-.badge.blue{background:var(--blue-soft);color:var(--blue)}
-.item-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
-.item-photos{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.item-photos .mini{width:44px;height:44px;border-radius:13px;overflow:hidden;border:1px solid rgba(255,255,255,0.85);background:rgba(0,0,0,0.05)}
+.item-title{font-size:14px;font-weight:700;line-height:1.25;margin-bottom:4px;word-break:break-word}
+.item-meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--muted);font-weight:600}
+.badge{background:rgba(20,25,35,0.06);color:#2F3640;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700}
+.badge.vol{background:rgba(34,168,97,0.14);color:#166B3E}
+.badge.blue{background:rgba(111,163,255,0.2);color:#2A55A3}
+.item-note{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.35}
+.item-photos{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.item-photos .mini{
+  width:36px;height:36px;border-radius:10px;overflow:hidden;
+  border:1.5px solid #fff;background:rgba(255,255,255,0.5);
+  box-shadow:0 2px 6px rgba(20,25,35,0.08);
+}
 .item-photos .mini img{width:100%;height:100%;object-fit:cover;display:block}
-.item-more{width:32px;height:32px;border-radius:50%;flex:0 0 auto;align-self:center;background:rgba(255,255,255,0.5);display:grid;place-items:center;color:var(--muted)}
+.item-more{
+  width:28px;height:28px;border-radius:50%;flex:0 0 auto;align-self:center;
+  background:rgba(255,255,255,0.6);display:grid;place-items:center;color:var(--muted);
+  border:1px solid rgba(255,255,255,0.85);
+}
+.item-more svg{width:14px;height:14px}
 
-.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+/* Photo grid */
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
 .photo{
-  position:relative;display:block;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;
-  background:rgba(255,255,255,0.35);border:1px solid rgba(255,255,255,0.8);
-  box-shadow:0 6px 16px rgba(110,120,160,0.1);
+  position:relative;display:block;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;
+  background:rgba(255,255,255,0.5);border:1px solid #fff;
+  box-shadow:0 4px 10px rgba(20,25,35,0.08);
 }
 .photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .photo .check{
-  position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;
-  border:2px solid #fff;background:rgba(0,0,0,0.22);display:grid;place-items:center;z-index:2;
+  position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;
+  border:2px solid #fff;background:rgba(0,0,0,0.25);display:grid;place-items:center;z-index:2;
 }
-.photo.selected .check{background:var(--accent);border-color:var(--accent)}
-.photo.selected .check::after{content:'✓';color:#fff;font-size:12px;font-weight:800}
+.photo.selected .check{background:#18181B;border-color:#fff}
+.photo.selected .check::after{content:'✓';color:#fff;font-size:11px;font-weight:700}
 .photo.selected img{opacity:.72}
 
+/* Floating Liquid Glass Icon Dock (Alternatif menu bawah) */
 .dock{
   position:fixed;left:50%;transform:translateX(-50%);
-  bottom:calc(18px + env(safe-area-inset-bottom));
-  width:calc(100% - 32px);max-width:398px;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:8px 10px;border-radius:999px;
-  background:rgba(255,255,255,0.62);
-  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-  border:1px solid rgba(255,255,255,0.9);
-  box-shadow:0 16px 40px rgba(105,118,168,0.22), inset 0 1px 1px rgba(255,255,255,0.9);
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  height:56px;padding:6px 8px;
+  display:flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,0.68);
+  backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
+  border:1.5px solid rgba(255,255,255,0.92);
+  border-radius:999px;
+  box-shadow:0 14px 34px rgba(20,25,35,0.14), inset 0 1.5px 0 #fff;
   z-index:20;
 }
 .dock-btn{
-  flex:1;height:46px;border-radius:999px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  color:var(--muted);font-size:10px;font-weight:700;transition:all .2s;position:relative;
+  width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;color:#555B66;
+  transition:all .2s;position:relative;
 }
 .dock-btn svg{width:20px;height:20px}
 .dock-btn.on{
-  color:#fff;
-  background:radial-gradient(circle at 50% 55%,#FF79B0 0%,#F0478A 62%,rgba(240,71,138,0.25) 100%);
-  box-shadow:0 8px 20px rgba(240,71,138,0.4);
+  background:#18181B;color:#fff;
+  box-shadow:0 4px 12px rgba(24,24,27,0.32);
 }
 .dock-fab{
-  width:48px;height:48px;border-radius:50%;flex:0 0 auto;margin:0 4px;
-  background:linear-gradient(135deg,#FF82B6,#F0478A);color:#fff;display:grid;place-items:center;
-  box-shadow:0 8px 22px rgba(240,71,138,0.42);
+  width:44px;height:44px;border-radius:50%;
+  background:#18181B;color:#fff;display:grid;place-items:center;
+  box-shadow:0 6px 16px rgba(24,24,27,0.35);
+  margin:0 2px;
 }
-.dock-fab svg{width:22px;height:22px}
-.dock-fab:active{transform:scale(.94)}
+.dock-fab svg{width:20px;height:20px}
+.dock-fab:active{transform:scale(.93)}
 
-.viewer{position:fixed;inset:0;background:rgba(10,10,14,0.94);z-index:40;display:none;flex-direction:column;backdrop-filter:blur(10px)}
+/* Viewer */
+.viewer{position:fixed;inset:0;background:rgba(12,14,18,0.94);z-index:40;display:none;flex-direction:column;backdrop-filter:blur(10px)}
 .viewer-bar{
   display:flex;align-items:center;gap:10px;
   padding:calc(14px + env(safe-area-inset-top)) 14px 14px;
   color:#fff;position:absolute;top:0;left:0;right:0;z-index:2;
   background:linear-gradient(180deg,rgba(0,0,0,0.72),transparent);
 }
-.viewer-bar b{display:block;font-size:15px}
+.viewer-bar b{display:block;font-size:14.5px}
 .viewer-bar span{display:block;color:rgba(255,255,255,0.72);font-size:12px}
 .viewer img{width:100%;height:100%;object-fit:contain}
 
+/* Modal */
 .modal-bg{
-  position:fixed;inset:0;background:rgba(45,40,65,0.28);z-index:50;
+  position:fixed;inset:0;background:rgba(20,25,35,0.32);z-index:50;
   display:none;align-items:flex-end;justify-content:center;
   padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px);
 }
 .modal{
-  width:100%;max-width:430px;border-radius:32px 32px 0 0;padding:20px 18px 24px;
+  width:100%;max-width:430px;border-radius:30px 30px 0 0;padding:20px 18px 24px;
   max-height:90vh;overflow-y:auto;
-  background:linear-gradient(160deg,rgba(255,255,255,0.86),rgba(255,255,255,0.68));
+  background:rgba(250,250,248,0.92);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
   border:1px solid rgba(255,255,255,0.95);border-bottom:0;
-  box-shadow:0 -16px 44px rgba(85,75,120,0.22);
+  box-shadow:0 -16px 44px rgba(20,25,35,0.18);
   transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
 }
 .modal-bg.show{display:flex}
 .modal-bg.show .modal{transform:translateY(0)}
-.modal-title{font-size:18px;font-weight:800;margin-bottom:14px;text-align:center;letter-spacing:-0.01em}
+.modal-title{font-size:18px;font-weight:700;margin-bottom:14px;text-align:center;letter-spacing:-0.02em}
 
-.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* Upload buttons */
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .upload-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  padding:14px 10px;border-radius:18px;background:rgba(255,255,255,0.72);
-  font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,0.9);
-  box-shadow:0 6px 16px rgba(110,120,160,0.1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:12px 8px;border-radius:16px;
+  background:rgba(255,255,255,0.78);font-weight:700;font-size:12.5px;
+  border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
 }
 .upload-btn:active{transform:scale(.96)}
-.upload-btn svg{width:22px;height:22px;color:var(--accent-deep)}
+.upload-btn svg{width:20px;height:20px;color:#18181B}
 
-.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+/* Empty & misc */
+.empty{text-align:center;padding:34px 16px;color:var(--muted)}
 .empty-icon{
-  width:64px;height:64px;border-radius:22px;margin:0 auto 14px;
-  background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.9);
-  display:grid;place-items:center;color:var(--accent-deep);box-shadow:var(--glass-shadow);
+  width:56px;height:56px;border-radius:20px;margin:0 auto 12px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  display:grid;place-items:center;color:var(--text);box-shadow:var(--glass-shadow);
 }
-.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:5px}
-.progress{height:8px;border-radius:999px;background:rgba(255,255,255,0.55);overflow:hidden;margin-top:10px;border:1px solid rgba(255,255,255,0.8)}
-.progress > div{height:100%;border-radius:999px;background:linear-gradient(90deg,#FF7EB3,#E7B8FF);transition:width .35s}
-.warn{display:none;background:var(--danger);color:#fff;padding:10px 14px;font-size:13px;text-align:center;font-weight:700;border-radius:16px;margin-bottom:12px}
-.detail-box{background:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.85);border-radius:20px;padding:14px}
-
-/* Preview PDF import */
+.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+.progress{height:7px;border-radius:999px;background:rgba(20,25,35,0.07);overflow:hidden;margin-top:8px}
+.progress > div{height:100%;border-radius:999px;background:#18181B;transition:width .35s}
+.warn{display:none;background:var(--danger);color:#fff;padding:10px 12px;font-size:12.5px;text-align:center;font-weight:700;border-radius:14px;margin-bottom:10px}
+.detail-box{
+  background:rgba(255,255,255,0.72);border:1px solid var(--glass-border);
+  border-radius:18px;padding:13px;box-shadow:var(--glass-shadow);
+}
 .pdf-preview{
-  background:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.9);
-  border-radius:18px;padding:10px;max-height:220px;overflow-y:auto;
-  font-size:12px;font-weight:600;
+  background:rgba(255,255,255,0.72);border:1px solid var(--glass-border);
+  border-radius:14px;padding:8px;max-height:200px;overflow-y:auto;font-size:11.5px;
 }
 .pdf-preview table{width:100%;border-collapse:collapse}
-.pdf-preview th,.pdf-preview td{padding:5px 6px;border-bottom:1px solid rgba(120,130,170,0.12);text-align:left;white-space:nowrap}
-.pdf-preview th{font-size:10.5px;color:var(--muted);text-transform:uppercase}
-.pdf-preview td.title{white-space:normal;min-width:110px}
-.pdf-status{font-size:12px;font-weight:700;text-align:center;color:var(--muted)}
+.pdf-preview th,.pdf-preview td{padding:4px 5px;border-bottom:1px solid rgba(20,25,35,0.07);text-align:left;white-space:nowrap}
+.pdf-preview th{font-size:10px;color:var(--muted);text-transform:uppercase}
+.pdf-status{font-size:11.5px;font-weight:700;text-align:center;color:var(--muted)}
 .spinner{
-  width:22px;height:22px;border-radius:50%;
-  border:3px solid rgba(240,71,138,0.2);border-top-color:#F0478A;
-  margin:0 auto 10px;animation:spin .8s linear infinite;
+  width:20px;height:20px;border-radius:50%;
+  border:3px solid rgba(20,25,35,0.15);border-top-color:#18181B;
+  margin:0 auto 8px;animation:spin .8s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
@@ -403,21 +404,26 @@ const I={
   image:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>`,
   check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>`,
   list:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>`,
-  grid:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>`,
   close:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
   trash:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>`,
   more:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg>`,
   download:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>`,
   upload:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg>`,
-  folder:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>`,
   edit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>`,
   search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
-  filter:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>`,
   home:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>`,
   chart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 3 4-6"/></svg>`,
-  heart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.2-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.2 12C19 16.4 12 21 12 21Z"/></svg>`,
   pdf:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/></svg>`
 };
+
+const FOLDER_COLORS=[
+  {col:'#FFD600',fg:'#18181B',sub:'rgba(0,0,0,0.62)'},
+  {col:'#4B8BFF',fg:'#FFFFFF',sub:'rgba(255,255,255,0.82)'},
+  {col:'#FF9F1C',fg:'#18181B',sub:'rgba(0,0,0,0.62)'},
+  {col:'#D7B5F8',fg:'#18181B',sub:'rgba(0,0,0,0.62)'},
+  {col:'#FF6B6B',fg:'#18181B',sub:'rgba(0,0,0,0.62)'},
+  {col:'#56D68B',fg:'#14240A',sub:'rgba(0,0,0,0.62)'}
+];
 
 const QUALITY_PRESETS={
   hemat:{max:1600,q:0.78,label:'Hemat'},
@@ -425,27 +431,8 @@ const QUALITY_PRESETS={
   high:{max:2560,q:0.88,label:'Tinggi'}
 };
 
-const DEFAULT_SEGMEN=[
-  { no:1,  sta1:'0+157.60', sta2:'0+165.40', panjang:7.80,  la:0.30, lb:0.40, tinggi:0.10, vol:0.41 },
-  { no:2,  sta1:'0+222.30', sta2:'0+231.70', panjang:9.40,  la:0.30, lb:0.40, tinggi:0.50, vol:1.56 },
-  { no:3,  sta1:'0+237.60', sta2:'0+247.60', panjang:10.00, la:0.30, lb:0.40, tinggi:0.40, vol:1.40 },
-  { no:4,  sta1:'0+249.00', sta2:'0+249.00', panjang:1.40,  la:0.30, lb:0.40, tinggi:0.40, vol:0.20 },
-  { no:5,  sta1:'0+379.20', sta2:'0+385.00', panjang:5.80,  la:0.30, lb:0.40, tinggi:0.35, vol:0.71 },
-  { no:6,  sta1:'0+405.30', sta2:'0+410.30', panjang:5.00,  la:0.30, lb:0.40, tinggi:0.50, vol:0.88 },
-  { no:7,  sta1:'0+410.30', sta2:'0+419.00', panjang:8.70,  la:0.30, lb:0.40, tinggi:0.50, vol:1.52 },
-  { no:8,  sta1:'0+513.50', sta2:'0+523.50', panjang:10.00, la:0.30, lb:0.40, tinggi:0.45, vol:1.58 },
-  { no:9,  sta1:'0+523.50', sta2:'0+527.50', panjang:4.00,  la:0.30, lb:0.40, tinggi:0.45, vol:0.63 },
-  { no:10, sta1:'0+613.40', sta2:'0+617.20', panjang:3.80,  la:0.30, lb:0.40, tinggi:0.50, vol:0.67 },
-  { no:11, sta1:'0+634.00', sta2:'0+640.40', panjang:6.40,  la:0.30, lb:0.40, tinggi:0.35, vol:0.78 },
-  { no:12, sta1:'0+768.10', sta2:'0+778.10', panjang:10.00, la:0.30, lb:0.40, tinggi:0.55, vol:1.58 },
-  { no:13, sta1:'0+788.10', sta2:'0+798.10', panjang:10.00, la:0.30, lb:0.40, tinggi:0.55, vol:1.93 },
-  { no:14, sta1:'0+808.10', sta2:'0+811.60', panjang:3.50,  la:0.30, lb:0.40, tinggi:0.55, vol:0.67 },
-  { no:15, sta1:'0+965.50', sta2:'0+978.00', panjang:12.50, la:0.30, lb:0.40, tinggi:0.30, vol:1.31 },
-  { no:16, sta1:'3+885.80', sta2:'3+901.50', panjang:15.70, la:0.30, lb:0.40, tinggi:0.35, vol:1.93 }
-];
-
 let db, PRJ=[], ITM=[], PH=[], URLS={}, S={
-  pid:null, tab:'list', q:'', flt:null,
+  view:'home', pid:null, tab:'list', q:'', flt:null,
   selMode:false, selected:new Set(),
   upQ:'balanced', editId:null, editPhotos:[],
   pdfPreviewItems:null
@@ -480,40 +467,17 @@ const curProj=()=>PRJ.find(p=>p.id===S.pid);
 const projItems=pid=>ITM.filter(x=>x.pid===pid).sort((a,b)=>(a.no||0)-(b.no||0));
 const itemPhotos=id=>PH.filter(f=>f.tid===id);
 
-async function seedIfEmpty(){
-  if(PRJ.length) return;
-  const p={
-    id:uid(), name:'Pasangan Batu Gunung Kembali',
-    lokasi:'Kota Samarinda', sub:'PEKERJAAN REKONDISI DAN UTILITAS',
-    info:'Pengadaan dan Pemasangan Pipa JDU Ji Perjuangan - Jl Abdurrahman Kelurahan Mugirejo (BANKEU PROV 2026)',
-    satuan:'M3', createdAt:Date.now()
-  };
-  await put('projects',p); PRJ.push(p);
-  for(const s of DEFAULT_SEGMEN){
-    const it={ id:uid(), pid:p.id, no:s.no, title:`Segmen ${s.no}`, sta1:s.sta1, sta2:s.sta2,
-      panjang:s.panjang, la:s.la, lb:s.lb, tinggi:s.tinggi, vol:s.vol, done:false, note:'', updatedAt:Date.now() };
-    await put('items',it); ITM.push(it);
-  }
-}
-
 function empty(icon,title,text){
   return `<div class="empty"><div class="empty-icon">${icon}</div><b>${title}</b><p>${text}</p></div>`;
 }
-function ringSvg(pct){
-  const r=34, c=2*Math.PI*r;
-  const off=c-(Math.max(0,Math.min(100,pct))/100)*c;
-  return `
-    <div class="ring-wrap">
-      <div class="ring-dots"></div>
-      <svg class="ring-svg" viewBox="0 0 84 84">
-        <circle class="ring-bg" cx="42" cy="42" r="${r}"/>
-        <circle class="ring-fg" cx="42" cy="42" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
-      </svg>
-      <div class="ring-center"><b>${pct}%</b><span>PROGRES</span></div>
-    </div>`;
+function loadScript(src){
+  return new Promise((ok,no)=>{
+    if(document.querySelector(`script[src="${src}"]`)) return ok();
+    const s=document.createElement('script');
+    s.src=src; s.onload=ok; s.onerror=no;
+    document.head.appendChild(s);
+  });
 }
-
-/* ---------- Hash & kompres ---------- */
 async function sha256Blob(blob){
   try{
     const buf=await blob.arrayBuffer();
@@ -541,116 +505,257 @@ async function shrink(file, preset){
   });
 }
 
-/* ---------- Render utama ---------- */
+/* ---------- Render ---------- */
 function render(){
   const a=$('#app');
-  if(!S.pid){ renderHome(a); return; }
-  const p=curProj();
-  if(!p){ S.pid=null; render(); return; }
-  renderProject(a,p);
+  if(S.view==='home'){ renderHome(a); return; }
+  if(S.view==='all-checklist'){ renderAllChecklist(a); return; }
+  if(S.view==='all-photos'){ renderAllPhotos(a); return; }
+  if(S.view==='all-progress'){ renderAllProgress(a); return; }
+  if(S.view==='project'){
+    const p=curProj();
+    if(!p){ S.view='home'; render(); return; }
+    renderProject(a,p); return;
+  }
+  renderHome(a);
+}
+
+/* ---------- Dock Icon-Only ---------- */
+function dockHtml(active){
+  return `
+    <nav class="dock">
+      <button class="dock-btn ${active==='home'?'on':''}" title="Home" onclick="S.view='home';S.pid=null;render()">${I.home}</button>
+      <button class="dock-btn ${active==='checklist'?'on':''}" title="Checklist" onclick="S.view='all-checklist';render()">${I.list}</button>
+      <button class="dock-fab" title="Tambah" onclick="openProjectModal()">${I.plus}</button>
+      <button class="dock-btn ${active==='photos'?'on':''}" title="Foto" onclick="S.view='all-photos';render()">${I.image}</button>
+      <button class="dock-btn ${active==='progress'?'on':''}" title="Progres" onclick="S.view='all-progress';render()">${I.chart}</button>
+    </nav>`;
 }
 
 /* ---------- HOME ---------- */
 function renderHome(a){
   const totalItems=ITM.length;
   const doneItems=ITM.filter(x=>x.done).length;
-  const pct=totalItems?Math.round(doneItems/totalItems*100):0;
-  const totalPhoto=PH.length;
+  const todoItems=totalItems-doneItems;
 
   const q=(S.q||'').toLowerCase();
   const filteredPrj=PRJ.filter(p=>!q || (p.name||'').toLowerCase().includes(q) || (p.lokasi||'').toLowerCase().includes(q));
-  const activePrj=PRJ[0];
-
-  let activeDone=0,activeTotal=0,activePct=0;
-  if(activePrj){
-    const its=projItems(activePrj.id);
-    activeTotal=its.length;
-    activeDone=its.filter(x=>x.done).length;
-    activePct=activeTotal?Math.round(activeDone/activeTotal*100):0;
-  }
 
   a.innerHTML=`
     <header class="topbar">
-      <div class="avatar">RM</div>
       <div class="hello">
-        <div class="sub">Selamat datang,</div>
-        <h1>Checklist Pekerjaan</h1>
+        <div class="sub">Checklist Pekerjaan</div>
+        <h1>Saved</h1>
       </div>
-      <button class="glass-btn" onclick="$('#import-zip').click()" title="Import ZIP">${I.upload}</button>
-      <button class="glass-btn" onclick="openProjectModal()" title="Tambah Pekerjaan">${I.plus}</button>
+      <div class="top-actions">
+        <span class="folder-count">${PRJ.length} folders</span>
+        <button class="glass-btn" title="Import PDF Volume" onclick="openProjectModal()">${I.pdf}</button>
+        <button class="glass-btn dark" title="Tambah Pekerjaan" onclick="openProjectModal()">${I.plus}</button>
+      </div>
     </header>
     <input type="file" id="import-zip" accept=".zip" hidden onchange="importZIP(this)">
 
-    <div class="search-row">
-      <div class="search-pill">
-        ${I.search}
-        <input id="home-q" placeholder="Cari pekerjaan atau lokasi..." value="${E(S.q)}" oninput="S.q=this.value;renderHome(document.getElementById('app'))" autocomplete="off">
-      </div>
-      <button class="glass-btn" onclick="openProjectModal()" title="Import PDF Volume">${I.pdf}</button>
+    <div class="search-pill">
+      ${I.search}
+      <input id="home-q" placeholder="Cari pekerjaan..." value="${E(S.q)}" oninput="S.q=this.value;renderHome(document.getElementById('app'))" autocomplete="off">
     </div>
 
-    <div class="sum-grid">
-      <div class="sum-card">
-        <div class="sum-head"><div class="sum-icon">${I.folder}</div><span>Pekerjaan</span></div>
-        <div><div class="sum-val">${PRJ.length} Proyek</div><div class="sum-sub">${totalPhoto} foto terlampir</div></div>
+    <div class="bento-row">
+      <div class="bento glass">
+        <div class="bento-label">Proyek</div>
+        <div class="bento-val">${PRJ.length}</div>
+        <div class="bento-sub">${PH.length} foto</div>
       </div>
-      <div class="sum-card">
-        <div class="sum-head"><div class="sum-icon">${I.check}</div><span>Checklist</span></div>
-        <div><div class="sum-val">${doneItems}/${totalItems}</div><div class="sum-sub">${pct}% selesai</div></div>
+      <div class="bento yellow">
+        <div class="bento-label">Belum</div>
+        <div class="bento-val">${todoItems}</div>
+        <div class="bento-sub">item</div>
+      </div>
+      <div class="bento lime">
+        <div class="bento-label">Selesai</div>
+        <div class="bento-val">${doneItems}</div>
+        <div class="bento-sub">item</div>
       </div>
     </div>
-
-    ${activePrj?`
-    <div class="hero" onclick="S.pid='${activePrj.id}';S.tab='list';S.q='';render()" style="cursor:pointer">
-      <div class="hero-left">
-        <div class="hero-eyebrow">Pekerjaan aktif</div>
-        <div class="hero-title">${E(activePrj.name)}</div>
-        <button class="hero-btn" onclick="event.stopPropagation();S.pid='${activePrj.id}';S.tab='list';S.q='';render()">Buka Checklist →</button>
-      </div>
-      ${ringSvg(activePct)}
-    </div>`:''}
 
     <div class="sec-head">
-      <h2>Daftar Pekerjaan</h2>
-      <button class="mini-link" onclick="openProjectModal()">+ Baru</button>
+      <h2>Folders</h2>
+      <button class="mini-link" onclick="$('#import-zip').click()">Import ZIP</button>
     </div>
 
-    <div class="tiles-grid">
+    <div class="folders-grid">
       ${filteredPrj.map((p,idx)=>{
+        const c=FOLDER_COLORS[idx%FOLDER_COLORS.length];
         const its=projItems(p.id);
         const d=its.filter(x=>x.done).length;
-        const icons=[I.folder,I.heart,I.chart,I.list];
+        const tids=new Set(its.map(x=>x.id));
+        const fs=PH.filter(f=>tids.has(f.tid));
+        const peeks=[0,1,2].map(i=>{
+          if(fs[i]) return `<img class="peek" src="${url(fs[i])}">`;
+          return `<div class="peek">${i===1?p.name.slice(0,1).toUpperCase():''}</div>`;
+        }).join('');
         return `
-          <div class="tile" onclick="S.pid='${p.id}';S.tab='list';S.q='';render()">
-            <div class="tile-top">
-              <div class="tile-icon">${icons[idx%icons.length]}</div>
-              <button class="tile-more" onclick="event.stopPropagation();openProjectMenu('${p.id}')">${I.more}</button>
-            </div>
-            <div>
-              <div class="tile-name">${E(p.name)}</div>
-              <div class="tile-sub">
-                <span class="tile-pill">${d}/${its.length} selesai</span>
-                ${p.lokasi?`<span>${E(p.lokasi)}</span>`:''}
+          <div class="folder-card" style="--col:${c.col};--fg:${c.fg};--sub:${c.sub}" onclick="S.pid='${p.id}';S.view='project';S.tab='list';S.q='';render()">
+            <div class="folder-shell">
+              <div class="peeks">${peeks}</div>
+              <div class="folder-front">
+                <div class="folder-title">${E(p.name)}</div>
+                <div class="folder-bottom">
+                  <span class="folder-sub">${its.length} items · ${d} done</span>
+                  <span class="folder-badge" onclick="event.stopPropagation();openProjectMenu('${p.id}')">${I.more}</span>
+                </div>
               </div>
             </div>
           </div>`;
       }).join('')}
-      <button class="tile add" onclick="openProjectModal()">
-        <div>
-          <div class="tile-icon">${I.plus}</div>
-          <div class="tile-name" style="margin-top:0">Tambah Pekerjaan</div>
-          <div class="tile-sub" style="justify-content:center">Buat checklist baru</div>
-        </div>
+
+      <button class="folder-add" onclick="openProjectModal()">
+        <span class="plus-circle">${I.plus}</span>
+        <span>Tambah Folder</span>
       </button>
     </div>
 
-    <nav class="dock">
-      <button class="dock-btn on" onclick="render()">${I.home}<span>Home</span></button>
-      <button class="dock-btn" onclick="if(PRJ[0]){S.pid=PRJ[0].id;S.tab='list';render()}">${I.list}<span>Checklist</span></button>
-      <button class="dock-fab" onclick="openProjectModal()">${I.plus}</button>
-      <button class="dock-btn" onclick="if(PRJ[0]){S.pid=PRJ[0].id;S.tab='photos';render()}">${I.image}<span>Foto</span></button>
-      <button class="dock-btn" onclick="if(PRJ[0]){S.pid=PRJ[0].id;S.tab='progress';render()}">${I.chart}<span>Progres</span></button>
-    </nav>
+    ${!PRJ.length?empty(I.list,'Belum ada pekerjaan','Ketuk + untuk membuat pekerjaan baru atau import PDF volume.'):''}
+    ${dockHtml('home')}
+  `;
+  setTimeout(initLazyLoad,60);
+}
+
+/* ---------- ALL CHECKLIST ---------- */
+function renderAllChecklist(a){
+  const totalItems=ITM.length;
+  const doneItems=ITM.filter(x=>x.done).length;
+  const pct=totalItems?Math.round(doneItems/totalItems*100):0;
+
+  a.innerHTML=`
+    <header class="topbar">
+      <button class="glass-btn" onclick="S.view='home';render()">${I.back}</button>
+      <div class="hello">
+        <div class="sub">Semua Pekerjaan</div>
+        <h1>Checklist</h1>
+      </div>
+    </header>
+
+    <div class="bento-row" style="grid-template-columns:1fr 1fr">
+      <div class="bento glass">
+        <div class="bento-label">Total Selesai</div>
+        <div class="bento-val">${doneItems}/${totalItems}</div>
+        <div class="bento-sub">${pct}% progres</div>
+      </div>
+      <div class="bento yellow">
+        <div class="bento-label">Belum</div>
+        <div class="bento-val">${totalItems-doneItems}</div>
+        <div class="bento-sub">item tersisa</div>
+      </div>
+    </div>
+
+    ${PRJ.length?PRJ.map((p,idx)=>{
+      const c=FOLDER_COLORS[idx%FOLDER_COLORS.length];
+      const its=projItems(p.id);
+      const d=its.filter(x=>x.done).length;
+      const ppct=its.length?Math.round(d/its.length*100):0;
+      return `
+        <div class="item-card" style="cursor:pointer" onclick="S.pid='${p.id}';S.view='project';S.tab='list';render()">
+          <div style="width:10px;height:44px;border-radius:999px;background:${c.col};flex:0 0 auto;margin-top:2px"></div>
+          <div class="item-body">
+            <div class="item-title">${E(p.name)}</div>
+            <div class="item-meta">
+              <span class="badge">${d}/${its.length} item</span>
+              <span class="badge vol">${ppct}%</span>
+            </div>
+            <div class="progress"><div style="width:${ppct}%"></div></div>
+          </div>
+          <div class="item-more">${I.more}</div>
+        </div>`;
+    }).join(''):empty(I.list,'Belum ada checklist','Tambahkan pekerjaan terlebih dahulu.')}
+
+    ${dockHtml('checklist')}
+  `;
+}
+
+/* ---------- ALL PHOTOS ---------- */
+function renderAllPhotos(a){
+  a.innerHTML=`
+    <header class="topbar">
+      <button class="glass-btn" onclick="S.view='home';render()">${I.back}</button>
+      <div class="hello">
+        <div class="sub">Galeri</div>
+        <h1>Semua Foto (${PH.length})</h1>
+      </div>
+    </header>
+
+    ${PRJ.length?PRJ.map(p=>{
+      const its=projItems(p.id);
+      const tids=new Set(its.map(x=>x.id));
+      const fs=PH.filter(f=>tids.has(f.tid));
+      if(!fs.length) return '';
+      return `
+        <div class="sec-head"><h2>${E(p.name)} (${fs.length})</h2></div>
+        <div class="photo-grid">
+          ${fs.slice(0,18).map(f=>`
+            <button class="photo" onclick="viewPhoto('${f.id}')">
+              <img data-src="${url(f)}" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="lazy-img" loading="lazy">
+            </button>`).join('')}
+        </div>`;
+    }).join(''):empty(I.image,'Belum ada foto','Foto yang dilampirkan ke item checklist akan muncul di sini.')}
+
+    ${dockHtml('photos')}
+  `;
+  setTimeout(initLazyLoad,60);
+}
+
+/* ---------- ALL PROGRESS ---------- */
+function renderAllProgress(a){
+  const totalItems=ITM.length;
+  const doneItems=ITM.filter(x=>x.done).length;
+  const pct=totalItems?Math.round(doneItems/totalItems*100):0;
+  const totalVol=ITM.reduce((a,x)=>a+(x.vol||0),0);
+  const doneVol=ITM.filter(x=>x.done).reduce((a,x)=>a+(x.vol||0),0);
+
+  a.innerHTML=`
+    <header class="topbar">
+      <button class="glass-btn" onclick="S.view='home';render()">${I.back}</button>
+      <div class="hello">
+        <div class="sub">Ringkasan</div>
+        <h1>Progres</h1>
+      </div>
+    </header>
+
+    <div class="bento-row" style="grid-template-columns:1.2fr 1fr">
+      <div class="bento" style="background:var(--blue);color:#fff">
+        <div class="bento-label" style="opacity:.88">Progres Total</div>
+        <div class="bento-val">${pct}%</div>
+        <div class="bento-sub" style="opacity:.88">${doneItems}/${totalItems} selesai · ${doneVol.toFixed(2)}/${totalVol.toFixed(2)} M3</div>
+      </div>
+      <div class="bento lime">
+        <div class="bento-label">Selesai</div>
+        <div class="bento-val">${doneItems}</div>
+        <div class="bento-sub">item</div>
+      </div>
+    </div>
+
+    <div class="sec-head"><h2>Per Pekerjaan</h2></div>
+    ${PRJ.length?PRJ.map(p=>{
+      const its=projItems(p.id);
+      const d=its.filter(x=>x.done).length;
+      const ppct=its.length?Math.round(d/its.length*100):0;
+      const pvol=its.reduce((a,x)=>a+(x.vol||0),0);
+      const pdonevol=its.filter(x=>x.done).reduce((a,x)=>a+(x.vol||0),0);
+      return `
+        <div class="detail-box" style="margin-bottom:10px;cursor:pointer" onclick="S.pid='${p.id}';S.view='project';S.tab='progress';render()">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <div style="font-size:14px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${E(p.name)}</div>
+            <div style="font-size:13px;font-weight:700;margin-left:8px">${ppct}%</div>
+          </div>
+          <div class="item-meta" style="margin-bottom:6px">
+            <span class="badge">${d}/${its.length} item</span>
+            <span class="badge vol">${pdonevol.toFixed(2)}/${pvol.toFixed(2)} ${E(p.satuan||'M3')}</span>
+          </div>
+          <div class="progress"><div style="width:${ppct}%"></div></div>
+        </div>`;
+    }).join(''):empty(I.chart,'Belum ada progres','Tambahkan pekerjaan dan item terlebih dahulu.')}
+
+    ${dockHtml('progress')}
   `;
 }
 
@@ -660,36 +765,34 @@ function renderProject(a,p){
   const done=items.filter(x=>x.done).length;
   const pct=items.length?Math.round(done/items.length*100):0;
 
-  let actions='';
-  if(S.tab==='list'){
-    actions=`<button class="glass-btn" onclick="openExport()" title="Export">${I.download}</button>`;
-  } else if(S.tab==='photos'){
-    actions=`<button class="glass-btn" onclick="toggleSelect()" style="${S.selMode?'background:rgba(255,111,165,0.22);color:#F0478A':''}">${S.selMode?I.close:I.check}</button>`;
+  let actions=`<button class="glass-btn" title="Export" onclick="openExport()">${I.download}</button>`;
+  if(S.tab==='photos'){
+    actions=`<button class="glass-btn ${S.selMode?'dark':''}" onclick="toggleSelect()">${S.selMode?I.close:I.check}</button>`;
   }
 
   a.innerHTML=`
     <header class="topbar">
-      <button class="glass-btn" onclick="S.pid=null;S.selMode=false;S.selected.clear();S.flt=null;S.q='';render()">${I.back}</button>
+      <button class="glass-btn" onclick="S.view='home';S.pid=null;S.selMode=false;S.selected.clear();S.flt=null;S.q='';render()">${I.back}</button>
       <div class="hello">
-        <div class="sub">${S.tab==='list'?'Checklist':S.tab==='photos'?'Galeri Foto':'Progres'}</div>
+        <div class="sub">${done}/${items.length} selesai · ${pct}%</div>
         <h1>${E(p.name)}</h1>
       </div>
-      ${actions}
+      <div class="top-actions">${actions}</div>
     </header>
 
     <div id="c"></div>
 
     ${S.selMode ? `
-      <div style="position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:25;width:calc(100% - 32px);max-width:398px">
-        <button class="btn danger" onclick="deleteSelectedPhotos()" id="del-btn" style="background:linear-gradient(135deg,#FF6B62,#FF453A);color:#fff;border-color:rgba(255,255,255,0.5)">Hapus ${S.selected.size} Foto</button>
+      <div style="position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:25;width:calc(100% - 32px);max-width:398px">
+        <button class="btn danger" onclick="deleteSelectedPhotos()" id="del-btn">Hapus ${S.selected.size} Foto</button>
       </div>
     ` : `
     <nav class="dock">
-      <button class="dock-btn ${S.tab==='list'?'on':''}" onclick="S.tab='list';render()">${I.list}<span>Checklist</span></button>
-      <button class="dock-btn ${S.tab==='photos'?'on':''}" onclick="S.tab='photos';render()">${I.image}<span>Foto</span></button>
-      <button class="dock-fab" onclick="openItemModal()">${I.plus}</button>
-      <button class="dock-btn ${S.tab==='progress'?'on':''}" onclick="S.tab='progress';render()">${I.chart}<span>Progres</span></button>
-      <button class="dock-btn" onclick="openExport()">${I.download}<span>Export</span></button>
+      <button class="dock-btn ${S.tab==='list'?'on':''}" title="Checklist" onclick="S.tab='list';render()">${I.list}</button>
+      <button class="dock-btn ${S.tab==='photos'?'on':''}" title="Foto" onclick="S.tab='photos';render()">${I.image}</button>
+      <button class="dock-fab" title="Tambah Item" onclick="openItemModal()">${I.plus}</button>
+      <button class="dock-btn ${S.tab==='progress'?'on':''}" title="Progres" onclick="S.tab='progress';render()">${I.chart}</button>
+      <button class="dock-btn" title="Kembali ke Home" onclick="S.view='home';S.pid=null;render()">${I.home}</button>
     </nav>`}
   `;
 
@@ -710,7 +813,7 @@ function openProjectModal(id){
     <div class="stack">
       <div>
         <label class="field-label">Nama Pekerjaan *</label>
-        <input id="p-name" placeholder="Contoh: Galian Pipa" value="${E(p?.name||'')}">
+        <input id="p-name" placeholder="Contoh: Cor Ready Mix" value="${E(p?.name||'')}">
       </div>
       <div>
         <label class="field-label">Lokasi (opsional)</label>
@@ -727,39 +830,30 @@ function openProjectModal(id){
         </div>
       </div>
       <div>
-        <label class="field-label">Info / Uraian Proyek (opsional)</label>
+        <label class="field-label">Info Proyek (opsional)</label>
         <textarea id="p-info" placeholder="Nama proyek lengkap...">${E(p?.info||'')}</textarea>
       </div>
 
       ${!p?`
       <div class="detail-box">
         <div class="field-label">Import PDF Volume / BQ (opsional)</div>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.4">
-          Upload PDF backup volume, aplikasi akan membaca tabel segmen/volume otomatis. Jika PDF hasil scan, akan dibaca pakai OCR (butuh internet).
+        <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;line-height:1.4">
+          Upload PDF backup volume; segmen/volume akan diekstrak otomatis.
         </p>
-        <input type="file" id="p-pdf" accept="application/pdf" style="padding:10px" onchange="handlePDFUpload(this)">
-        <div id="pdf-status" class="pdf-status" style="margin-top:8px"></div>
-        <div id="pdf-preview" class="pdf-preview" style="margin-top:10px;display:none"></div>
+        <input type="file" id="p-pdf" accept="application/pdf" style="padding:8px" onchange="handlePDFUpload(this)">
+        <div id="pdf-status" class="pdf-status" style="margin-top:6px"></div>
+        <div id="pdf-preview" class="pdf-preview" style="margin-top:8px;display:none"></div>
       </div>`:''}
 
       <button class="btn primary" onclick="saveProject('${id||''}')">${p?'Simpan Perubahan':'Buat Pekerjaan'}</button>
-      <button class="btn ghost" onclick="closeModal()">Batal</button>
+      <button class="btn ghost" onclick="closeModal()">Cancel</button>
     </div>
   `;
   S.pdfPreviewItems=null;
   setTimeout(()=>$('#p-name')?.focus(),100);
 }
 
-function loadScript(src){
-  return new Promise((ok,no)=>{
-    if(document.querySelector(`script[src="${src}"]`)) return ok();
-    const s=document.createElement('script');
-    s.src=src; s.onload=ok; s.onerror=no;
-    document.head.appendChild(s);
-  });
-}
-
-/* ---------- PDF PARSER ---------- */
+/* ---------- PDF Parser ---------- */
 function num(v){
   if(v==null) return null;
   const s=String(v).replace(',','.').replace(/[^0-9.\-]/g,'');
@@ -774,213 +868,106 @@ function staNorm(s){
 function parseRowsFromText(text){
   const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
   const rows=[];
-  let lastSta='';
   const staRe=/\b(\d{1,2}[+]\d{2,3}[.,]\d{2})\b/;
-
   for(let i=0;i<lines.length;i++){
     const line=lines[i];
     const m=line.match(staRe);
     if(!m) continue;
-
-    // gabungkan beberapa baris jika STA terpisah dari angka dimensi
     let chunk=line;
-    if(/\d[.,]\d{2}/.test(line.replace(m[0],''))===false && lines[i+1]){
-      chunk=line+' '+lines[i+1];
-    }
-
+    if(/\d[.,]\d{2}/.test(line.replace(m[0],''))===false && lines[i+1]) chunk=line+' '+lines[i+1];
     const staAll=chunk.match(/\b\d{1,2}[+]\d{2,3}[.,]\d{2}\b/g)||[];
     const sta1=staNorm(staAll[0]);
     const sta2=staAll[1]?staNorm(staAll[1]):sta1;
-
-    // angka desimal setelah STA
-    const rest=chunk.replace(staAll[0],' ').replace(staAll[1]||'@@',' ');
-    const nums=[...rest.matchAll(/\b\d+[.,]\d{1,3}\b/g)].map(x=>num(x[0])).filter(x=>x!=null);
-
-    // cari volume: angka terakhir yang biasanya 0.20–5.00 dan diikuti M3
+    let before=chunk.slice(0, chunk.indexOf(staAll[0])).trim().replace(/^\d+[\.\)]?\s*/,'').trim();
+    const after=chunk.slice(chunk.indexOf(staAll[0])+staAll[0].length).replace(staAll[1]||'@@',' ');
+    const nums=[...after.matchAll(/\b\d+[.,]\d{1,3}\b/g)].map(x=>num(x[0])).filter(x=>x!=null);
     let vol=null;
-    const volM=rest.match(/(\d+[.,]\d{1,3})\s*(?:M3|m3|M³)/);
+    const volM=after.match(/(\d+[.,]\d{1,3})\s*(?:M3|m3|M³)/);
     if(volM) vol=num(volM[1]);
-    else if(nums.length>=5) vol=nums[nums.length-1];
-
-    // dimensi: panjang, la, lb, tinggi
-    let panjang=null, la=null, lb=null, tinggi=null;
+    else if(nums.length>=1) vol=nums[nums.length-1];
+    let panjang=null,la=null,lb=null,tinggi=null;
     const dims=nums.filter(n=>n!==vol);
-    if(dims.length>=4){
-      panjang=dims[0]; la=dims[1]; lb=dims[2]; tinggi=dims[3];
-    } else if(dims.length===3){
-      la=dims[0]; lb=dims[1]; tinggi=dims[2];
-    } else if(dims.length===2){
-      la=dims[0]; lb=dims[1];
-    }
-
+    if(dims.length>=4){ panjang=dims[0]; la=dims[1]; lb=dims[2]; tinggi=dims[3]; }
+    else if(dims.length===3){ panjang=dims[0]; la=dims[1]; tinggi=dims[2]; }
+    else if(dims.length===2){ panjang=dims[0]; tinggi=dims[1]; }
+    else if(dims.length===1){ panjang=dims[0]; }
     if(!vol && !panjang) continue;
-    if(vol!=null && vol>50) continue;
-
+    if(vol!=null && vol>100) continue;
     const key=sta1+'|'+sta2+'|'+(panjang||'')+'|'+(vol||'');
     if(rows.some(r=>r.key===key)) continue;
-
-    rows.push({
-      key, no:rows.length+1,
-      title: `Segmen ${rows.length+1}`,
-      sta1, sta2, panjang, la, lb, tinggi, vol
-    });
+    rows.push({ key, no:rows.length+1, title:before.length>=3?before:`Segmen ${rows.length+1}`, sta1, sta2, panjang, la, lb, tinggi, vol });
   }
   return rows;
 }
-
 async function extractPdfItems(file){
   await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
-  if(window.pdfjsLib){
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  }
+  if(window.pdfjsLib) window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const buf=await file.arrayBuffer();
   const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
-
   let fullText='';
   for(let p=1;p<=pdf.numPages;p++){
     const page=await pdf.getPage(p);
     const tc=await page.getTextContent();
-    // susun berdasarkan y lalu x agar baris tabel terbaca
     const items=tc.items.map(it=>({ str:it.str, x:it.transform[4], y:it.transform[5] }));
     items.sort((a,b)=> (b.y-a.y) || (a.x-b.x));
     let lastY=null, line='';
     const lines=[];
     for(const it of items){
-      if(lastY==null || Math.abs(it.y-lastY)<2.5){
-        line+=(line?' ':'')+it.str;
-      } else {
-        if(line.trim()) lines.push(line.trim());
-        line=it.str;
-      }
+      if(lastY==null || Math.abs(it.y-lastY)<3) line+=(line?' ':'')+it.str;
+      else { if(line.trim()) lines.push(line.trim()); line=it.str; }
       lastY=it.y;
     }
     if(line.trim()) lines.push(line.trim());
     fullText += lines.join('\n')+'\n';
   }
-
-  let rows=parseRowsFromText(fullText);
-
-  // Kalau tidak ketemu STA tapi ada angka tabel, coba parser baris generik
-  if(!rows.length){
-    const lines=fullText.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
-    let no=0;
-    for(const line of lines){
-      const m=line.match(/^(\d+)\s+(.+?)\s+(\d+[.,]\d{1,3})\s*(?:M3|m3|M³)?$/);
-      if(m){
-        no++;
-        rows.push({
-          key:'g'+no, no,
-          title:m[2].trim().slice(0,80),
-          sta1:'', sta2:'', panjang:null, la:null, lb:null, tinggi:null,
-          vol:num(m[3])
-        });
-      }
-    }
-  }
-
-  return rows;
+  return parseRowsFromText(fullText);
 }
-
 async function handlePDFUpload(inp){
-  const file=inp.files[0];
-  const st=$('#pdf-status'), pv=$('#pdf-preview');
+  const file=inp.files[0]; const st=$('#pdf-status'), pv=$('#pdf-preview');
   if(!file) return;
-  st.innerHTML=`<div class="spinner"></div>Membaca PDF...`;
-  pv.style.display='none';
+  st.innerHTML=`<div class="spinner"></div>Membaca PDF...`; pv.style.display='none';
   try{
     const rows=await extractPdfItems(file);
-    if(!rows.length){
-      st.textContent='Tidak menemukan baris volume/segmen. Pastikan PDF berisi tabel volume (bukan foto buram).';
-      S.pdfPreviewItems=null;
-      return;
-    }
+    if(!rows.length){ st.textContent='Tidak menemukan baris volume/segmen pada PDF.'; S.pdfPreviewItems=null; return; }
     S.pdfPreviewItems=rows;
-    st.textContent=`✓ ${rows.length} item terbaca dari PDF. Periksa dulu sebelum simpan.`;
+    st.textContent=`✓ ${rows.length} item terbaca dari PDF.`;
     pv.style.display='block';
-    pv.innerHTML=`
-      <table>
-        <thead><tr><th>No</th><th>STA</th><th>P</th><th>La/Lb/T</th><th>Vol</th></tr></thead>
-        <tbody>
-          ${rows.map(r=>`
-            <tr>
-              <td>${r.no}</td>
-              <td>${E(r.sta1)}${r.sta2&&r.sta2!==r.sta1?'–'+E(r.sta2):''}</td>
-              <td>${r.panjang??'-'}</td>
-              <td>${r.la??'-'}/${r.lb??'-'}/${r.tinggi??'-'}</td>
-              <td>${r.vol??'-'}</td>
-            </tr>`).join('')}
-        </tbody>
-      </table>`;
-  }catch(e){
-    console.error(e);
-    st.textContent='Gagal baca PDF: '+(e.message||e);
-  }
+    pv.innerHTML=`<table><thead><tr><th>No</th><th>Uraian / STA</th><th>P</th><th>La/Lb/T</th><th>Vol</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td>${r.no}</td><td>${E(r.title)} ${r.sta1?`(${E(r.sta1)}${r.sta2&&r.sta2!==r.sta1?'–'+E(r.sta2):''})`:''}</td><td>${r.panjang??'-'}</td><td>${r.la??'-'}/${r.lb??'-'}/${r.tinggi??'-'}</td><td>${r.vol??'-'}</td></tr>`).join('')}
+    </tbody></table>`;
+  }catch(e){ st.textContent='Gagal baca PDF: '+(e.message||e); }
 }
-
 async function saveProject(id){
   const name=$('#p-name').value.trim();
   if(!name){ alert('Nama pekerjaan wajib diisi'); return; }
-  const data={
-    name,
-    lokasi:$('#p-lokasi').value.trim(),
-    sub:$('#p-sub').value.trim(),
-    satuan:$('#p-satuan').value.trim()||'M3',
-    info:$('#p-info').value.trim(),
-    updatedAt:Date.now()
-  };
+  const data={ name, lokasi:$('#p-lokasi').value.trim(), sub:$('#p-sub').value.trim(), satuan:$('#p-satuan').value.trim()||'M3', info:$('#p-info').value.trim(), updatedAt:Date.now() };
   let pid;
-  if(id){
-    const p=PRJ.find(x=>x.id===id);
-    Object.assign(p,data); await put('projects',p);
-    pid=id;
-  } else {
-    const p={id:uid(), ...data, createdAt:Date.now()};
-    PRJ.push(p); await put('projects',p);
-    pid=p.id;
-  }
-
-  // Simpan item hasil PDF kalau ada
+  if(id){ const p=PRJ.find(x=>x.id===id); Object.assign(p,data); await put('projects',p); pid=id; }
+  else { const p={id:uid(), ...data, createdAt:Date.now()}; PRJ.push(p); await put('projects',p); pid=p.id; }
   if(S.pdfPreviewItems && S.pdfPreviewItems.length){
     for(const r of S.pdfPreviewItems){
-      const it={
-        id:uid(), pid, no:r.no,
-        title:r.title||`Segmen ${r.no}`,
-        sta1:r.sta1||'', sta2:r.sta2||'',
-        panjang:r.panjang, la:r.la, lb:r.lb, tinggi:r.tinggi, vol:r.vol,
-        done:false, note:'', updatedAt:Date.now()
-      };
+      const it={ id:uid(), pid, no:r.no, title:r.title||`Segmen ${r.no}`, sta1:r.sta1||'', sta2:r.sta2||'', panjang:r.panjang, la:r.la, lb:r.lb, tinggi:r.tinggi, vol:r.vol, done:false, note:'', updatedAt:Date.now() };
       ITM.push(it); await put('items',it);
     }
     S.pdfPreviewItems=null;
   }
-
   closeModal(); render();
 }
-
 function openProjectMenu(id){
-  const p=PRJ.find(x=>x.id===id);
-  const items=projItems(id);
-  const bg=$('#modal-bg'), mc=$('#modal-content');
-  bg.classList.add('show');
-  mc.innerHTML=`
-    <div class="modal-title">${E(p.name)}</div>
-    <div class="stack">
-      <button class="btn" onclick="closeModal();openProjectModal('${id}')">${I.edit} Edit Info Pekerjaan</button>
-      <button class="btn" onclick="duplicateProject('${id}')">Duplikat Pekerjaan (${items.length} item)</button>
-      <button class="btn danger" onclick="deleteProject('${id}')">${I.trash} Hapus Pekerjaan</button>
-      <button class="btn ghost" onclick="closeModal()">Batal</button>
-    </div>
-  `;
+  const p=PRJ.find(x=>x.id===id); const items=projItems(id);
+  const bg=$('#modal-bg'), mc=$('#modal-content'); bg.classList.add('show');
+  mc.innerHTML=`<div class="modal-title">${E(p.name)}</div><div class="stack">
+    <button class="btn" onclick="closeModal();openProjectModal('${id}')">${I.edit} Edit Info</button>
+    <button class="btn" onclick="duplicateProject('${id}')">Duplikat (${items.length} item)</button>
+    <button class="btn danger" onclick="deleteProject('${id}')">${I.trash} Hapus Pekerjaan</button>
+    <button class="btn ghost" onclick="closeModal()">Cancel</button></div>`;
 }
 async function duplicateProject(id){
   const p=PRJ.find(x=>x.id===id); const items=projItems(id);
-  if(!confirm(`Duplikat "${p.name}" beserta ${items.length} item? (foto tidak ikut disalin)`)) return;
+  if(!confirm(`Duplikat "${p.name}"?`)) return;
   const np={...p, id:uid(), name:p.name+' (Copy)', createdAt:Date.now()};
   PRJ.push(np); await put('projects',np);
-  for(const it of items){
-    const ni={...it, id:uid(), pid:np.id};
-    ITM.push(ni); await put('items',ni);
-  }
+  for(const it of items){ const ni={...it, id:uid(), pid:np.id}; ITM.push(ni); await put('items',ni); }
   closeModal(); render();
 }
 async function deleteProject(id){
@@ -997,28 +984,24 @@ async function deleteProject(id){
 
 /* ---------- ITEM MODAL ---------- */
 function openItemModal(id){
-  const it=id?ITM.find(x=>x.id===id):null;
-  const p=curProj();
-  S.editId=id||null;
-  S.editPhotos=it?itemPhotos(it.id).slice():[];
+  const it=id?ITM.find(x=>x.id===id):null; const p=curProj();
+  S.editId=id||null; S.editPhotos=it?itemPhotos(it.id).slice():[];
   const nextNo=it?it.no:(projItems(S.pid).reduce((m,x)=>Math.max(m,x.no||0),0)+1);
-  const bg=$('#modal-bg'), mc=$('#modal-content');
-  bg.classList.add('show');
+  const bg=$('#modal-bg'), mc=$('#modal-content'); bg.classList.add('show');
   mc.innerHTML=`
-    <div class="modal-title">${it?'Edit Item':'Tambah Item Checklist'}</div>
+    <div class="modal-title">${it?'Edit Item':'Tambah Item'}</div>
     <div class="stack">
       <div class="grid2">
         <div><label class="field-label">No. Urut</label><input type="number" id="i-no" value="${nextNo}" min="1"></div>
         <div><label class="field-label">Volume (${E(p?.satuan||'M3')})</label><input type="number" step="0.01" id="i-vol" value="${it?.vol??''}" placeholder="0.00"></div>
       </div>
-      <div><label class="field-label">Uraian / Judul *</label><input id="i-title" placeholder="Contoh: Segmen 1 / Galian Tanah" value="${E(it?.title||'')}"></div>
-
-      <details style="background:rgba(255,255,255,0.5);border-radius:18px;padding:12px 14px;border:1px solid rgba(255,255,255,0.85)">
-        <summary style="font-weight:700;font-size:13px;color:var(--muted);cursor:pointer">Detail Segmen / Dimensi (opsional)</summary>
-        <div class="stack" style="margin-top:12px">
+      <div><label class="field-label">Uraian / Judul *</label><input id="i-title" placeholder="Contoh: Crossing Jl. Gunung Kapur" value="${E(it?.title||'')}"></div>
+      <details style="background:rgba(255,255,255,0.55);border-radius:15px;padding:10px 12px;border:1px solid var(--glass-border)">
+        <summary style="font-weight:700;font-size:12.5px;color:var(--muted);cursor:pointer">Detail Segmen / Dimensi (opsional)</summary>
+        <div class="stack" style="margin-top:10px">
           <div class="grid2">
-            <div><label class="field-label">STA Awal</label><input id="i-sta1" placeholder="0+157.60" value="${E(it?.sta1||'')}"></div>
-            <div><label class="field-label">STA Akhir</label><input id="i-sta2" placeholder="0+165.40" value="${E(it?.sta2||'')}"></div>
+            <div><label class="field-label">STA Awal</label><input id="i-sta1" value="${E(it?.sta1||'')}"></div>
+            <div><label class="field-label">STA Akhir</label><input id="i-sta2" value="${E(it?.sta2||'')}"></div>
           </div>
           <div class="grid2">
             <div><label class="field-label">Panjang (m)</label><input type="number" step="0.01" id="i-panjang" value="${it?.panjang??''}"></div>
@@ -1030,106 +1013,74 @@ function openItemModal(id){
           </div>
         </div>
       </details>
-
-      <div><label class="field-label">Catatan (opsional)</label><textarea id="i-note" placeholder="Kondisi lapangan, kendala, dsb...">${E(it?.note||'')}</textarea></div>
-
+      <div><label class="field-label">Catatan</label><textarea id="i-note">${E(it?.note||'')}</textarea></div>
       <div>
         <label class="field-label">Lampiran Foto (${S.editPhotos.length})</label>
-        <div class="segmented" style="margin-bottom:10px">
-          ${Object.entries(QUALITY_PRESETS).map(([k,v])=>`
-            <button type="button" class="${S.upQ===k?'on':''}" onclick="S.upQ='${k}';$('#edit-photos').innerHTML=renderEditPhotos()">${v.label}</button>
-          `).join('')}
+        <div class="segmented" style="margin-bottom:8px">
+          ${Object.entries(QUALITY_PRESETS).map(([k,v])=>`<button type="button" class="${S.upQ===k?'on':''}" onclick="S.upQ='${k}';$('#edit-photos').innerHTML=renderEditPhotos()">${v.label}</button>`).join('')}
         </div>
         <div class="upload-grid">
           <button type="button" class="upload-btn" onclick="pickEditPhotos('galeri')">${I.image}<span>Galeri</span></button>
           <button type="button" class="upload-btn" onclick="pickEditPhotos('kamera')">${I.camera}<span>Kamera</span></button>
         </div>
-        <div id="edit-photos" style="margin-top:10px">${renderEditPhotos()}</div>
+        <div id="edit-photos" style="margin-top:8px">${renderEditPhotos()}</div>
       </div>
-
-      <button class="btn primary" onclick="saveItem()">${it?'Simpan Perubahan':'Tambah Item'}</button>
+      <button class="btn primary" onclick="saveItem()">${it?'Simpan':'Tambah'}</button>
       ${it?`<button class="btn danger" onclick="deleteItem('${it.id}')">Hapus Item</button>`:''}
-      <button class="btn ghost" onclick="closeModal()">Batal</button>
-    </div>
-  `;
+      <button class="btn ghost" onclick="closeModal()">Cancel</button>
+    </div>`;
   setTimeout(()=>$('#i-title')?.focus(),100);
 }
-
 function renderEditPhotos(){
-  if(!S.editPhotos.length) return `<p style="font-size:12px;color:var(--muted);text-align:center;padding:8px">Belum ada foto.</p>`;
-  return `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
-    ${S.editPhotos.map(f=>`
-      <div style="position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.9);background:rgba(0,0,0,0.05)">
-        <img src="${url(f)}" style="width:100%;height:100%;object-fit:cover;display:block">
-        <button type="button" onclick="removeEditPhoto('${f.id}')" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,0.6);color:#FFF;display:grid;place-items:center;font-size:12px">✕</button>
-      </div>`).join('')}
+  if(!S.editPhotos.length) return `<p style="font-size:11.5px;color:var(--muted);text-align:center;padding:6px">Belum ada foto.</p>`;
+  return `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">
+    ${S.editPhotos.map(f=>`<div style="position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1.5px solid #fff"><img src="${url(f)}" style="width:100%;height:100%;object-fit:cover"><button type="button" onclick="removeEditPhoto('${f.id}')" style="position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,0.65);color:#FFF;font-size:11px">✕</button></div>`).join('')}
   </div>`;
 }
 function pickEditPhotos(mode){
   const inp=document.createElement('input');
   inp.type='file'; inp.accept='image/*'; inp.multiple=true;
   if(mode==='kamera') inp.capture='environment';
-  inp.onchange=async ()=>{
+  inp.onchange=async()=>{
     const files=[...inp.files]; if(!files.length) return;
     const preset=QUALITY_PRESETS[S.upQ]||QUALITY_PRESETS.balanced;
     for(const f of files){
       try{
-        const blob=await shrink(f,preset);
-        const hash=await sha256Blob(blob);
+        const blob=await shrink(f,preset); const hash=await sha256Blob(blob);
         if(S.editPhotos.find(x=>x.hash===hash)) continue;
         S.editPhotos.push({ id:uid(), tid:S.editId||'tmp', blob, hash, ts:Date.now(), _new:true });
-      }catch(e){ console.warn(e); }
+      }catch(e){}
     }
     $('#edit-photos').innerHTML=renderEditPhotos();
   };
   inp.click();
 }
-function removeEditPhoto(id){
-  S.editPhotos=S.editPhotos.filter(f=>f.id!==id);
-  $('#edit-photos').innerHTML=renderEditPhotos();
-}
+function removeEditPhoto(id){ S.editPhotos=S.editPhotos.filter(f=>f.id!==id); $('#edit-photos').innerHTML=renderEditPhotos(); }
 function numOrNull(v){ if(v===''||v==null) return null; const n=parseFloat(v); return isNaN(n)?null:n; }
-
 async function saveItem(){
-  const title=$('#i-title').value.trim();
-  if(!title){ alert('Uraian / judul wajib diisi'); return; }
-  const data={
-    pid:S.pid, no:parseInt($('#i-no').value)||1, title,
-    vol:numOrNull($('#i-vol').value),
-    sta1:$('#i-sta1').value.trim(), sta2:$('#i-sta2').value.trim(),
-    panjang:numOrNull($('#i-panjang').value), tinggi:numOrNull($('#i-tinggi').value),
-    la:numOrNull($('#i-la').value), lb:numOrNull($('#i-lb').value),
-    note:$('#i-note').value.trim(), updatedAt:Date.now()
-  };
+  const title=$('#i-title').value.trim(); if(!title){ alert('Judul wajib diisi'); return; }
+  const data={ pid:S.pid, no:parseInt($('#i-no').value)||1, title, vol:numOrNull($('#i-vol').value), sta1:$('#i-sta1').value.trim(), sta2:$('#i-sta2').value.trim(), panjang:numOrNull($('#i-panjang').value), tinggi:numOrNull($('#i-tinggi').value), la:numOrNull($('#i-la').value), lb:numOrNull($('#i-lb').value), note:$('#i-note').value.trim(), updatedAt:Date.now() };
   let it;
   if(S.editId){ it=ITM.find(x=>x.id===S.editId); Object.assign(it,data); }
   else { it={id:uid(), ...data, done:false}; ITM.push(it); }
   await put('items',it);
-
-  for(const f of S.editPhotos){
-    if(f._new){ delete f._new; f.tid=it.id; PH.push(f); await put('photos',f); }
-  }
+  for(const f of S.editPhotos){ if(f._new){ delete f._new; f.tid=it.id; PH.push(f); await put('photos',f); } }
   const keepIds=new Set(S.editPhotos.map(f=>f.id));
   const oldPhotos=PH.filter(f=>f.tid===it.id && !keepIds.has(f.id));
   for(const f of oldPhotos){ try{ await del('photos',f.id); }catch(e){} }
   PH=PH.filter(f=>!oldPhotos.some(o=>o.id===f.id));
   closeModal(); render();
 }
-
 async function deleteItem(id){
   if(!confirm('Hapus item ini beserta fotonya?')) return;
   const fs=itemPhotos(id);
   for(const f of fs){ try{ await del('photos',f.id); }catch(e){} }
-  PH=PH.filter(f=>f.tid!==id);
-  ITM=ITM.filter(x=>x.id!==id);
-  try{ await del('items',id); }catch(e){}
+  PH=PH.filter(f=>f.tid!==id); ITM=ITM.filter(x=>x.id!==id); try{ await del('items',id); }catch(e){}
   closeModal(); render();
 }
 async function toggleItem(id){
   const it=ITM.find(x=>x.id===id); if(!it) return;
-  it.done=!it.done; it.updatedAt=Date.now();
-  await put('items',it);
-  render();
+  it.done=!it.done; it.updatedAt=Date.now(); await put('items',it); render();
 }
 
 /* ---------- LIST TAB ---------- */
@@ -1137,47 +1088,30 @@ function renderList(c){
   let items=projItems(S.pid);
   if(S.flt==='done') items=items.filter(x=>x.done);
   if(S.flt==='todo') items=items.filter(x=>!x.done);
-  if(S.q){
-    const q=S.q.toLowerCase();
-    items=items.filter(x=>(x.title||'').toLowerCase().includes(q)||(x.sta1||'').toLowerCase().includes(q)||(x.sta2||'').toLowerCase().includes(q)||String(x.no).includes(q));
-  }
-  const allItems=projItems(S.pid);
-  const doneCount=allItems.filter(x=>x.done).length;
-
+  if(S.q){ const q=S.q.toLowerCase(); items=items.filter(x=>(x.title||'').toLowerCase().includes(q)||(x.sta1||'').toLowerCase().includes(q)||String(x.no).includes(q)); }
+  const allItems=projItems(S.pid); const doneCount=allItems.filter(x=>x.done).length;
   c.innerHTML=`
-    <div class="search-row">
-      <div class="search-pill">${I.search}<input id="q" placeholder="Cari item / STA..." value="${E(S.q)}" oninput="S.q=this.value;renderList(document.getElementById('c'))" autocomplete="off"></div>
-    </div>
+    <div class="search-pill">${I.search}<input id="q" placeholder="Cari item / STA..." value="${E(S.q)}" oninput="S.q=this.value;renderList(document.getElementById('c'))"></div>
     <div class="segmented">
       <button class="${!S.flt?'on':''}" onclick="S.flt=null;render()">Semua (${allItems.length})</button>
       <button class="${S.flt==='todo'?'on':''}" onclick="S.flt='todo';render()">Belum (${allItems.length-doneCount})</button>
       <button class="${S.flt==='done'?'on':''}" onclick="S.flt='done';render()">Selesai (${doneCount})</button>
     </div>
-    ${items.length?items.map(it=>renderItemCard(it)).join(''):empty(I.list,'Belum ada item','Ketuk tombol + di bawah untuk menambah item checklist.')}
+    ${items.length?items.map(it=>renderItemCard(it)).join(''):empty(I.list,'Belum ada item','Ketuk + di bawah untuk menambah item checklist.')}
   `;
 }
-
 function renderItemCard(it){
   const fs=itemPhotos(it.id);
   const sta=it.sta1?(it.sta2&&it.sta2!==it.sta1?`${it.sta1} – ${it.sta2}`:it.sta1):'';
-  const dims=[];
-  if(it.panjang!=null) dims.push(`P ${it.panjang}m`);
-  if(it.la!=null||it.lb!=null) dims.push(`L ${it.la??'-'}/${it.lb??'-'}`);
-  if(it.tinggi!=null) dims.push(`T ${it.tinggi}m`);
-  const thumb=fs.length?`
-    <div class="item-photos">
-      ${fs.slice(0,4).map(f=>`<div class="mini"><img data-src="${url(f)}" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="lazy-img" loading="lazy"></div>`).join('')}
-      ${fs.length>4?`<div class="mini" style="display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)">+${fs.length-4}</div>`:''}
-    </div>`:'';
-
+  const thumb=fs.length?`<div class="item-photos">${fs.slice(0,4).map(f=>`<div class="mini"><img data-src="${url(f)}" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="lazy-img"></div>`).join('')}${fs.length>4?`<div class="mini" style="display:grid;place-items:center;font-size:10.5px;color:var(--muted)">+${fs.length-4}</div>`:''}</div>`:'';
   return `
     <div class="item-card ${it.done?'done':''}">
-      <button class="item-check" onclick="toggleItem('${it.id}')" title="Toggle selesai">${I.check}</button>
+      <button class="item-check" onclick="toggleItem('${it.id}')">${I.check}</button>
       <div class="item-body" onclick="openItemDetail('${it.id}')">
         <div class="item-title">${it.no?`#${it.no} · `:''}${E(it.title)}${sta?` <span style="color:var(--muted);font-weight:600">(${E(sta)})</span>`:''}</div>
         <div class="item-meta">
           ${it.vol!=null?`<span class="badge vol">${it.vol} ${E(curProj()?.satuan||'M3')}</span>`:''}
-          ${dims.length?`<span class="badge">${E(dims.join(' · '))}</span>`:''}
+          ${it.panjang!=null?`<span class="badge">P ${it.panjang}m</span>`:''}
         </div>
         ${it.note?`<p class="item-note">${E(it.note)}</p>`:''}
         ${thumb}
@@ -1186,103 +1120,66 @@ function renderItemCard(it){
     </div>`;
 }
 
+/* ---------- POPUP DETAIL ---------- */
 function openItemDetail(id){
   const it=ITM.find(x=>x.id===id); if(!it) return;
   const fs=itemPhotos(id);
   const sta=it.sta1?(it.sta2&&it.sta2!==it.sta1?`${it.sta1} – ${it.sta2}`:it.sta1):'';
-  const bg=$('#modal-bg'), mc=$('#modal-content');
-  bg.classList.add('show');
+  const bg=$('#modal-bg'), mc=$('#modal-content'); bg.classList.add('show');
   mc.innerHTML=`
-    <div class="modal-title">${E(it.title)}</div>
+    <div class="modal-title">${it.no?`#${it.no} · `:''}${E(it.title)}</div>
     <div class="stack">
       <div class="detail-box">
-        ${sta?`<div style="font-size:12px;color:var(--muted);font-weight:700">STA</div><div style="font-size:18px;font-weight:800;margin-bottom:8px">${E(sta)}</div>`:''}
-        <div class="item-meta">
-          ${it.vol!=null?`<span class="badge vol">Vol ${it.vol} ${E(curProj()?.satuan||'M3')}</span>`:''}
-          ${it.panjang!=null?`<span class="badge">Panjang ${it.panjang} m</span>`:''}
-          ${it.la!=null?`<span class="badge">L atas ${it.la} m</span>`:''}
-          ${it.lb!=null?`<span class="badge">L bawah ${it.lb} m</span>`:''}
-          ${it.tinggi!=null?`<span class="badge">Tinggi ${it.tinggi} m</span>`:''}
-        </div>
-        ${it.note?`<p style="font-size:13px;color:var(--muted);margin-top:10px">${E(it.note)}</p>`:''}
+        <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:6px">Informasi Segmen</div>
+        ${sta?`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(20,25,35,0.07)"><span style="font-size:12px;color:var(--muted)">STA</span><span style="font-size:12.5px;font-weight:700">${E(sta)}</span></div>`:''}
+        ${it.panjang!=null?`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(20,25,35,0.07)"><span style="font-size:12px;color:var(--muted)">Panjang</span><span style="font-size:12.5px;font-weight:700">${it.panjang} m</span></div>`:''}
+        ${it.la!=null||it.lb!=null?`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(20,25,35,0.07)"><span style="font-size:12px;color:var(--muted)">Lebar (atas/bawah)</span><span style="font-size:12.5px;font-weight:700">${it.la??'-'} / ${it.lb??'-'} m</span></div>`:''}
+        ${it.tinggi!=null?`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(20,25,35,0.07)"><span style="font-size:12px;color:var(--muted)">Tinggi</span><span style="font-size:12.5px;font-weight:700">${it.tinggi} m</span></div>`:''}
+        ${it.vol!=null?`<div style="display:flex;justify-content:space-between;padding:5px 0"><span style="font-size:12px;color:var(--muted)">Volume</span><span style="font-size:12.5px;font-weight:700">${it.vol} ${E(curProj()?.satuan||'M3')}</span></div>`:''}
+        ${it.note?`<div style="margin-top:7px;padding-top:7px;border-top:1px solid rgba(20,25,35,0.07)"><div style="font-size:11px;color:var(--muted);font-weight:700">Catatan</div><div style="font-size:12.5px">${E(it.note)}</div></div>`:''}
       </div>
-      ${fs.length?`
-        <div>
-          <label class="field-label">Foto (${fs.length})</label>
-          <div class="photo-grid" style="padding:0">
-            ${fs.map(f=>`<button class="photo" onclick="viewPhoto('${f.id}')"><img data-src="${url(f)}" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="lazy-img" loading="lazy"></button>`).join('')}
-          </div>
-        </div>`:''}
+      ${fs.length?`<div><div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:6px">Foto (${fs.length})</div><div style="display:flex;gap:6px;flex-wrap:wrap">${fs.map(f=>`<button class="photo" style="width:64px;height:64px;border-radius:14px;flex:0 0 auto" onclick="viewPhoto('${f.id}')"><img data-src="${url(f)}" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="lazy-img"></button>`).join('')}</div></div>`:''}
       <button class="btn primary" onclick="closeModal();openItemModal('${id}')">${I.edit} Edit Item & Foto</button>
       <button class="btn ghost" onclick="closeModal()">Tutup</button>
-    </div>
-  `;
+    </div>`;
   setTimeout(initLazyLoad,60);
 }
 
-/* ---------- FOTO TAB ---------- */
+/* ---------- PHOTOS TAB ---------- */
 function renderPhotos(c){
-  const items=projItems(S.pid);
-  const tids=new Set(items.map(x=>x.id));
+  const items=projItems(S.pid); const tids=new Set(items.map(x=>x.id));
   const pfs=PH.filter(f=>tids.has(f.tid));
-  const byItem={};
-  pfs.forEach(f=>{ (byItem[f.tid]=byItem[f.tid]||[]).push(f); });
-  const ids=Object.keys(byItem).sort((a,b)=>{
-    const ia=ITM.find(x=>x.id===a), ib=ITM.find(x=>x.id===b);
-    return (ia?.no||0)-(ib?.no||0);
-  });
+  const byItem={}; pfs.forEach(f=>{ (byItem[f.tid]=byItem[f.tid]||[]).push(f); });
+  const ids=Object.keys(byItem).sort((a,b)=>(ITM.find(x=>x.id===a)?.no||0)-(ITM.find(x=>x.id===b)?.no||0));
   c.innerHTML=`
-    ${ids.map(tid=>{
-      const it=ITM.find(x=>x.id===tid);
-      return `
-        <div class="sec-head"><h2>#${it.no} ${E(it.title)}</h2></div>
-        <div class="photo-grid">
-          ${byItem[tid].map(f=>`
-            <button class="photo ${S.selMode?'sel-mode':''} ${S.selected.has(f.id)?'selected':''}" data-id="${f.id}" onclick="handlePhotoClick('${f.id}')">
-              <img data-src="${url(f)}" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="lazy-img" loading="lazy">
-              ${S.selMode?`<div class="check"></div>`:''}
-            </button>`).join('')}
-        </div>`;
-    }).join('')}
-    ${!pfs.length?empty(I.image,'Belum ada foto','Tambahkan foto lewat menu Edit pada tiap item checklist.'):''}
+    ${ids.map(tid=>{ const it=ITM.find(x=>x.id===tid); return `<div class="sec-head"><h2>#${it.no} ${E(it.title)}</h2></div><div class="photo-grid">${byItem[tid].map(f=>`<button class="photo ${S.selMode?'sel-mode':''} ${S.selected.has(f.id)?'selected':''}" data-id="${f.id}" onclick="handlePhotoClick('${f.id}')"><img data-src="${url(f)}" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class="lazy-img">${S.selMode?`<div class="check"></div>`:''}</button>`).join('')}</div>`; }).join('')}
+    ${!pfs.length?empty(I.image,'Belum ada foto','Tambahkan foto lewat menu Edit pada item.'):''}
   `;
 }
-
 function toggleSelect(){ S.selMode=!S.selMode; S.selected.clear(); render(); }
 function handlePhotoClick(id){
   if(S.selMode){
     const btn=document.querySelector(`.photo[data-id="${id}"]`);
     if(S.selected.has(id)){ S.selected.delete(id); btn?.classList.remove('selected'); }
     else { S.selected.add(id); btn?.classList.add('selected'); }
-    const delBtn=document.getElementById('del-btn');
-    if(delBtn) delBtn.textContent=`Hapus ${S.selected.size} Foto`;
+    const delBtn=document.getElementById('del-btn'); if(delBtn) delBtn.textContent=`Hapus ${S.selected.size} Foto`;
   } else viewPhoto(id);
 }
 function viewPhoto(id){
   const f=PH.find(x=>x.id===id); if(!f) return;
   const it=ITM.find(x=>x.id===f.tid);
   const v=$('#vw'); v.style.display='flex';
-  v.innerHTML=`
-    <div class="viewer-bar">
-      <div style="flex:1"><b>#${it?.no||''} ${E(it?.title||'Foto')}</b><span>${E(curProj()?.name||'')}</span></div>
-      <button class="glass-btn" onclick="deletePhoto('${id}')" style="background:rgba(255,255,255,0.2);color:#FFF">${I.trash}</button>
-      <button class="glass-btn" onclick="$('#vw').style.display='none'" style="background:rgba(255,255,255,0.2);color:#FFF">${I.close}</button>
-    </div>
-    <img src="${url(f)}">`;
+  v.innerHTML=`<div class="viewer-bar"><div style="flex:1"><b>#${it?.no||''} ${E(it?.title||'Foto')}</b><span>${E(curProj()?.name||'')}</span></div><button class="glass-btn" onclick="deletePhoto('${id}')" style="background:rgba(255,255,255,0.2);color:#FFF">${I.trash}</button><button class="glass-btn" onclick="$('#vw').style.display='none'" style="background:rgba(255,255,255,0.2);color:#FFF">${I.close}</button></div><img src="${url(f)}">`;
 }
 async function deletePhoto(id){
   if(!confirm('Hapus foto ini?')) return;
-  PH=PH.filter(f=>f.id!==id);
-  try{ await del('photos',id); }catch(e){}
+  PH=PH.filter(f=>f.id!==id); try{ await del('photos',id); }catch(e){}
   $('#vw').style.display='none'; render();
 }
 async function deleteSelectedPhotos(){
   if(!S.selected.size) return;
   if(!confirm(`Hapus ${S.selected.size} foto?`)) return;
-  for(const id of S.selected){
-    PH=PH.filter(f=>f.id!==id);
-    try{ await del('photos',id); }catch(e){}
-  }
+  for(const id of S.selected){ PH=PH.filter(f=>f.id!==id); try{ await del('photos',id); }catch(e){} }
   S.selMode=false; S.selected.clear(); render();
 }
 
@@ -1291,256 +1188,167 @@ function renderProgress(c,p,pct,done,items){
   const totalVol=items.reduce((a,x)=>a+(x.vol||0),0);
   const doneVol=items.filter(x=>x.done).reduce((a,x)=>a+(x.vol||0),0);
   c.innerHTML=`
-    <div class="hero" style="min-height:136px">
-      <div class="hero-left">
-        <div class="hero-eyebrow">Progres pekerjaan</div>
-        <div class="hero-title">${done}/${items.length} Item Selesai</div>
-        <div style="font-size:12px;font-weight:700;opacity:.92">${doneVol.toFixed(2)} / ${totalVol.toFixed(2)} ${E(p.satuan||'M3')}</div>
+    <div class="bento-row" style="grid-template-columns:1.2fr 1fr">
+      <div class="bento" style="background:var(--blue);color:#fff">
+        <div class="bento-label" style="opacity:.88">Progres</div>
+        <div class="bento-val">${pct}%</div>
+        <div class="bento-sub" style="opacity:.88">${done}/${items.length} item</div>
       </div>
-      ${ringSvg(pct)}
+      <div class="bento lime">
+        <div class="bento-label">Volume</div>
+        <div class="bento-val" style="font-size:18px">${doneVol.toFixed(1)}/${totalVol.toFixed(1)}</div>
+        <div class="bento-sub">${E(p.satuan||'M3')}</div>
+      </div>
     </div>
     <div class="card">
       <div class="field-label">Info Pekerjaan</div>
-      <div style="font-size:13.5px;font-weight:700;line-height:1.7">
+      <div style="font-size:12.5px;font-weight:600;line-height:1.7">
         <b>Nama:</b> ${E(p.name)}<br>
         ${p.lokasi?`<b>Lokasi:</b> ${E(p.lokasi)}<br>`:''}
         ${p.sub?`<b>Sub:</b> ${E(p.sub)}<br>`:''}
         <b>Satuan:</b> ${E(p.satuan||'M3')}
       </div>
-      <div class="progress"><div style="width:${pct}%"></div></div>
     </div>
     <div class="sec-head"><h2>Rincian Item</h2></div>
-    <div class="card" style="padding:14px">
+    <div class="card" style="padding:12px">
       ${items.length?items.map(it=>{
         const sta=it.sta1?(it.sta2&&it.sta2!==it.sta1?`${it.sta1} – ${it.sta2}`:it.sta1):'';
-        return `
-          <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(120,130,170,0.1)">
-            <span style="width:24px;height:24px;border-radius:50%;background:${it.done?'var(--success)':'rgba(255,255,255,0.75)'};color:${it.done?'#fff':'var(--muted)'};display:grid;place-items:center;font-size:11px;font-weight:800;box-shadow:0 2px 6px rgba(100,110,150,0.12)">${it.done?'✓':it.no}</span>
-            <span style="flex:1;font-size:13px;font-weight:700">${E(it.title)}${sta?` · ${E(sta)}`:''}</span>
-            ${it.vol!=null?`<span style="font-size:12px;color:var(--muted);font-weight:700">${it.vol} ${E(p.satuan||'M3')}</span>`:''}
-          </div>`;
-      }).join(''):'<p style="text-align:center;color:var(--muted);font-size:13px">Belum ada item.</p>'}
-    </div>
-  `;
+        return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(20,25,35,0.06)">
+          <span style="width:22px;height:22px;border-radius:50%;background:${it.done?'#18181B':'rgba(20,25,35,0.07)'};color:${it.done?'#fff':'var(--muted)'};display:grid;place-items:center;font-size:10.5px;font-weight:700">${it.done?'✓':it.no}</span>
+          <span style="flex:1;font-size:12.5px;font-weight:600">${E(it.title)}${sta?` · ${E(sta)}`:''}</span>
+          ${it.vol!=null?`<span style="font-size:11.5px;color:var(--muted);font-weight:700">${it.vol} ${E(p.satuan||'M3')}</span>`:''}
+        </div>`;
+      }).join(''):'<p style="text-align:center;color:var(--muted);font-size:12.5px">Belum ada item.</p>'}
+    </div>`;
 }
 
-/* ---------- EXPORT ---------- */
+/* ---------- EXPORT MODAL ---------- */
 function openExport(){
-  const p=curProj();
-  const items=projItems(S.pid);
-  const done=items.filter(x=>x.done).length;
-  const bg=$('#modal-bg'), mc=$('#modal-content');
-  bg.classList.add('show');
-  mc.innerHTML=`
-    <div class="modal-title">Export Pekerjaan</div>
-    <div class="stack">
-      <p style="text-align:center;font-size:13px;color:var(--muted);font-weight:600">${E(p.name)} · ${done}/${items.length} item selesai</p>
-      <button class="btn primary" onclick="exportPDF()">${I.download} Export PDF Laporan Foto</button>
-      <button class="btn blue" onclick="exportZIP()">Export ZIP (Foto + Data)</button>
-      <button class="btn ghost" onclick="closeModal()">Batal</button>
-    </div>
-  `;
+  const p=curProj(); const items=projItems(S.pid); const done=items.filter(x=>x.done).length;
+  const bg=$('#modal-bg'), mc=$('#modal-content'); bg.classList.add('show');
+  mc.innerHTML=`<div class="modal-title">Export Pekerjaan</div><div class="stack">
+    <p style="text-align:center;font-size:12.5px;color:var(--muted);font-weight:600">${E(p.name)} · ${done}/${items.length} selesai</p>
+    <button class="btn primary" onclick="exportPDF()">${I.download} Export PDF Laporan Foto</button>
+    <button class="btn blue" onclick="exportZIP()">Export ZIP (Foto + Data)</button>
+    <button class="btn ghost" onclick="closeModal()">Cancel</button></div>`;
 }
 
-/* ---------- EXPORT PDF: FOTO + KETERANGAN ---------- */
+/* ---------- EXPORT PDF NETRAL + FIT CONTAIN ---------- */
 async function exportPDF(){
-  const p=curProj();
-  const items=projItems(S.pid);
+  const p=curProj(); const items=projItems(S.pid);
   const mc=$('#modal-content');
-  mc.innerHTML=`<div class="modal-title">Menyiapkan PDF Laporan Foto...</div><div class="spinner"></div><p style="text-align:center;color:var(--muted)">Menyusun foto & keterangan. Mohon tunggu.</p>`;
+  mc.innerHTML=`<div class="modal-title">Menyiapkan PDF...</div><div class="spinner"></div><p style="text-align:center;color:var(--muted);font-size:12.5px">Menyusun foto & keterangan.</p>`;
   await new Promise(r=>setTimeout(r,80));
-
   try{
-    if(!window.jspdf){
-      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-    }
+    if(!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit:'mm', format:'a4' });
-    const pageW=210, pageH=297, margin=12;
-
-    // Ambil daftar foto per item (kalau item tanpa foto, tetap tampil keterangan saja)
+    const pageW=210, pageH=297, margin=11;
     const blocks=[];
     for(const it of items){
       const fs=itemPhotos(it.id);
-      if(fs.length){
-        for(const f of fs) blocks.push({ it, photo:f });
-      } else {
-        blocks.push({ it, photo:null });
-      }
+      if(fs.length){ for(const f of fs) blocks.push({ it, photo:f }); }
+      else blocks.push({ it, photo:null });
     }
-
-    // Helper: gambar header laporan di halaman
     let page=1;
     function drawHeader(){
-      doc.setFillColor(255,111,165);
-      doc.rect(0,0,pageW,22,'F');
-      doc.setTextColor(255,255,255);
-      doc.setFontSize(13); doc.setFont(undefined,'bold');
-      doc.text('LAPORAN CHECKLIST PEKERJAAN', margin, 9.5);
-      doc.setFontSize(9); doc.setFont(undefined,'normal');
-      doc.text(`${p.name}${p.lokasi?' · '+p.lokasi:''}`, margin, 15);
-      doc.text(`Hal. ${page}`, pageW-margin, 15, { align:'right' });
+      doc.setFillColor(44,52,66); doc.rect(0,0,pageW,19,'F');
+      doc.setTextColor(255,255,255); doc.setFontSize(11.5); doc.setFont(undefined,'bold');
+      doc.text('LAPORAN CHECKLIST PEKERJAAN', margin, 8);
+      doc.setFontSize(8); doc.setFont(undefined,'normal');
+      doc.text(`${p.name}${p.lokasi?' · '+p.lokasi:''}`, margin, 13.5);
+      doc.text(`Hal. ${page}`, pageW-margin, 13.5, { align:'right' });
       doc.setTextColor(35,37,46);
     }
-
-    // Ringkasan kecil di atas halaman pertama
     const totalDone=items.filter(x=>x.done).length;
     const pct=items.length?Math.round(totalDone/items.length*100):0;
     const totalVol=items.reduce((a,x)=>a+(x.vol||0),0);
     const doneVol=items.filter(x=>x.done).reduce((a,x)=>a+(x.vol||0),0);
-
     drawHeader();
-    let y=28;
-    doc.setFontSize(9); doc.setFont(undefined,'normal');
+    let y=24;
+    doc.setFontSize(8.5); doc.setFont(undefined,'normal'); doc.setTextColor(70,74,86);
     doc.text(`Total: ${totalDone}/${items.length} item selesai (${pct}%) · Volume ${doneVol.toFixed(2)}/${totalVol.toFixed(2)} ${p.satuan||'M3'}`, margin, y);
-    y+=7;
-    doc.setDrawColor(230,230,238);
-    doc.line(margin,y,pageW-margin,y);
-    y+=6;
-
-    const gap=6;
-    const colW=(pageW-margin*2-gap)/2;
-    const imgH=48; // tinggi gambar per kartu (mm)
-    const capH=28; // tinggi area keterangan di bawah foto
-    const cardH=imgH+capH;
-
+    y+=3.5; doc.setDrawColor(205,210,220); doc.line(margin,y,pageW-margin,y); y+=5;
+    doc.setTextColor(35,37,46);
+    const gap=5, colW=(pageW-margin*2-gap)/2, imgBoxH=44, capH=29, cardH=imgBoxH+capH;
     let col=0;
-    function newPageIfNeeded(needed){
-      if(y+needed > pageH-margin){
-        doc.addPage();
-        page++;
-        drawHeader();
-        y=28;
-      }
-    }
-
+    function newPageIfNeeded(needed){ if(y+needed > pageH-margin){ doc.addPage(); page++; drawHeader(); y=24; } }
     for(const b of blocks){
-      const it=b.it;
-      const f=b.photo;
+      const it=b.it, f=b.photo;
       const sta=it.sta1?(it.sta2&&it.sta2!==it.sta1?`${it.sta1} – ${it.sta2}`:it.sta1):'';
       newPageIfNeeded(cardH+gap);
-
       const x=margin + col*(colW+gap);
-
-      // Kartu background lembut
-      doc.setFillColor(250,246,250);
-      doc.setDrawColor(236,232,242);
-      doc.roundedRect(x,y,colW,cardH,4,4,'FD');
-
-      // Gambar foto
+      doc.setFillColor(247,249,252); doc.setDrawColor(220,225,234); doc.roundedRect(x,y,colW,cardH,3,3,'FD');
+      const boxX=x+2.5, boxY=y+2.5, boxW=colW-5, boxH=imgBoxH-1;
       if(f && f.blob){
         try{
           const dataUrl=await blobToDataURL(f.blob);
-          doc.addImage(dataUrl,'JPEG',x+3,y+3,colW-6,imgH-2,undefined,'FAST');
+          const imgInfo=await new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res({w:im.width,h:im.height}); im.onerror=rej; im.src=dataUrl; });
+          const ratio=imgInfo.w/imgInfo.h, boxRatio=boxW/boxH;
+          let drawW, drawH;
+          if(ratio > boxRatio){ drawW=boxW; drawH=boxW/ratio; } else { drawH=boxH; drawW=boxH*ratio; }
+          const drawX=boxX+(boxW-drawW)/2, drawY=boxY+(boxH-drawH)/2;
+          doc.setFillColor(235,238,243); doc.rect(boxX,boxY,boxW,boxH,'F');
+          doc.addImage(dataUrl,'JPEG',drawX,drawY,drawW,drawH,undefined,'FAST');
         }catch(e){
-          doc.setFontSize(8); doc.setTextColor(160,160,170);
-          doc.text('(foto gagal dimuat)', x+colW/2, y+imgH/2, { align:'center' });
-          doc.setTextColor(35,37,46);
+          doc.setFillColor(235,238,243); doc.rect(boxX,boxY,boxW,boxH,'F');
+          doc.setFontSize(7.5); doc.setTextColor(140,146,158); doc.text('(foto gagal dimuat)', boxX+boxW/2, boxY+boxH/2, { align:'center' }); doc.setTextColor(35,37,46);
         }
       } else {
-        doc.setFillColor(240,242,248);
-        doc.roundedRect(x+3,y+3,colW-6,imgH-2,3,3,'F');
-        doc.setFontSize(8); doc.setTextColor(150,155,170);
-        doc.text('Tanpa foto', x+colW/2, y+imgH/2, { align:'center' });
-        doc.setTextColor(35,37,46);
+        doc.setFillColor(235,238,243); doc.rect(boxX,boxY,boxW,boxH,'F');
+        doc.setFontSize(7.5); doc.setTextColor(140,146,158); doc.text('Tanpa foto', boxX+boxW/2, boxY+boxH/2, { align:'center' }); doc.setTextColor(35,37,46);
       }
-
-      // Keterangan di bawah foto
-      let cy=y+imgH+2;
-      doc.setFontSize(8.5); doc.setFont(undefined,'bold');
+      let cy=y+imgBoxH+1.5;
+      doc.setFontSize(8); doc.setFont(undefined,'bold');
       const title=`${it.no?it.no+'. ':''}${it.title}`;
-      doc.text(title, x+3, cy, { maxWidth:colW-6 });
-      cy+=4.2;
-
-      doc.setFontSize(7.5); doc.setFont(undefined,'normal');
-      if(sta) doc.text(`STA ${sta}`, x+3, cy);
-      cy+=3.6;
-
-      const volTxt = it.vol!=null?`Vol ${it.vol} ${p.satuan||'M3'}`:'';
-      const dimTxt = (it.panjang!=null?`P:${it.panjang}m `:'')+(it.la!=null||it.lb!=null?`L:${it.la??'-'}/${it.lb??'-'} `:'')+(it.tinggi!=null?`T:${it.tinggi}m`:'');
-      if(volTxt||dimTxt) doc.text([volTxt,dimTxt].filter(Boolean).join(' · '), x+3, cy);
-      cy+=3.6;
-
-      // Status selesai / belum
+      const titleLines=doc.splitTextToSize(title, colW-5);
+      doc.text(titleLines.slice(0,2), x+2.5, cy);
+      cy+=titleLines.length>1?7:3.8;
+      doc.setFontSize(7); doc.setFont(undefined,'normal'); doc.setTextColor(80,84,96);
+      if(sta){ doc.text(`STA ${sta}`, x+2.5, cy); cy+=3.2; }
+      const volTxt=it.vol!=null?`Vol ${it.vol} ${p.satuan||'M3'}`:'';
+      const dimTxt=(it.panjang!=null?`P:${it.panjang}m `:'')+(it.la!=null||it.lb!=null?`L:${it.la??'-'}/${it.lb??'-'} `:'')+(it.tinggi!=null?`T:${it.tinggi}m`:'');
+      if(volTxt||dimTxt){ doc.text([volTxt,dimTxt].filter(Boolean).join(' · '), x+2.5, cy); cy+=3.4; }
       if(it.done){
-        doc.setTextColor(42,199,105);
-        doc.setFont(undefined,'bold');
-        doc.text('● SELESAI', x+3, cy);
+        doc.setFillColor(220,252,231); doc.roundedRect(x+2.5, cy-2.6, 22, 4.6, 1.2, 1.2, 'F');
+        doc.setTextColor(21,128,61); doc.setFont(undefined,'bold'); doc.text('SELESAI', x+4, cy+0.8);
       } else {
-        doc.setTextColor(255,69,58);
-        doc.setFont(undefined,'bold');
-        doc.text('● BELUM DIKERJAKAN', x+3, cy);
+        doc.setFillColor(254,226,226); doc.roundedRect(x+2.5, cy-2.6, 31, 4.6, 1.2, 1.2, 'F');
+        doc.setTextColor(185,28,28); doc.setFont(undefined,'bold'); doc.text('BELUM DIKERJAKAN', x+4, cy+0.8);
       }
-      doc.setTextColor(35,37,46);
-      doc.setFont(undefined,'normal');
-      cy+=3.6;
-
+      doc.setTextColor(35,37,46); doc.setFont(undefined,'normal');
       if(it.note){
-        doc.setFontSize(7);
-        doc.setTextColor(110,115,130);
-        doc.text('Catatan: '+it.note, x+3, cy, { maxWidth:colW-6 });
-        doc.setTextColor(35,37,46);
+        cy+=5; doc.setFontSize(6.5); doc.setTextColor(105,110,124);
+        const noteLines=doc.splitTextToSize('Catatan: '+it.note, colW-5);
+        doc.text(noteLines.slice(0,2), x+2.5, cy); doc.setTextColor(35,37,46);
       }
-
-      col++;
-      if(col>=2){ col=0; y+=cardH+gap; }
+      col++; if(col>=2){ col=0; y+=cardH+gap; }
     }
     if(col===1){ col=0; y+=cardH+gap; }
-
-    // Tanda tangan
-    newPageIfNeeded(40);
-    y+=4;
-    doc.setDrawColor(230,230,238);
-    doc.line(margin,y,pageW-margin,y);
-    y+=10;
-    doc.setFontSize(9); doc.setFont(undefined,'normal');
-    doc.text('Dibuat oleh,', margin, y);
-    doc.text('______________________', margin, y+22);
-    doc.text('Petugas Lapangan', margin, y+28);
-    doc.text('Diperiksa oleh,', pageW-margin, y, { align:'right' });
-    doc.text('______________________', pageW-margin, y+22, { align:'right' });
-    doc.text('Site Engineer', pageW-margin, y+28, { align:'right' });
-
+    newPageIfNeeded(36); y+=3; doc.setDrawColor(205,210,220); doc.line(margin,y,pageW-margin,y); y+=9;
+    doc.setFontSize(8.5); doc.setFont(undefined,'normal'); doc.setTextColor(35,37,46);
+    doc.text('Dibuat oleh,', margin, y); doc.text('______________________', margin, y+20); doc.text('Petugas Lapangan', margin, y+26);
+    doc.text('Diperiksa oleh,', pageW-margin, y, { align:'right' }); doc.text('______________________', pageW-margin, y+20, { align:'right' }); doc.text('Site Engineer', pageW-margin, y+26, { align:'right' });
     const nm=`Laporan_${p.name.replace(/[^a-z0-9]/gi,'_')}_${iso(new Date())}.pdf`;
-    const blob=doc.output('blob');
-    const file=new File([blob],nm,{type:'application/pdf'});
-
+    const blob=doc.output('blob'); const file=new File([blob],nm,{type:'application/pdf'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file], title:'Laporan Checklist Foto'}); closeModal(); return; }
-      catch(e){ if(e.name==='AbortError') return; }
+      try{ await navigator.share({files:[file], title:'Laporan Checklist Foto'}); closeModal(); return; }catch(e){ if(e.name==='AbortError') return; }
     }
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob); a.download=nm;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-    closeModal();
-  }catch(e){
-    alert('Gagal membuat PDF: '+e.message);
-    closeModal();
-  }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nm; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500); closeModal();
+  }catch(e){ alert('Gagal membuat PDF: '+e.message); closeModal(); }
 }
+function blobToDataURL(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(blob); }); }
 
-function blobToDataURL(blob){
-  return new Promise((res,rej)=>{
-    const r=new FileReader();
-    r.onload=()=>res(r.result);
-    r.onerror=rej;
-    r.readAsDataURL(blob);
-  });
-}
-
-/* ---------- EXPORT ZIP ---------- */
+/* ---------- EXPORT / IMPORT ZIP ---------- */
 async function exportZIP(){
-  const p=curProj();
-  const items=projItems(S.pid);
-  const mc=$('#modal-content');
-  mc.innerHTML=`<div class="modal-title">Menyiapkan ZIP...</div><div class="spinner"></div><p style="text-align:center;color:var(--muted)">Mohon tunggu.</p>`;
+  const p=curProj(); const items=projItems(S.pid); const mc=$('#modal-content');
+  mc.innerHTML=`<div class="modal-title">Menyiapkan ZIP...</div><div class="spinner"></div>`;
   await new Promise(r=>setTimeout(r,60));
   try{
     if(!window.JSZip) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
     const zip=new JSZip();
-    const data={ project:p, exportedAt:new Date().toISOString(),
-      items:items.map(it=>({ ...it, photos:itemPhotos(it.id).map(f=>({ id:f.id, hash:f.hash })) })) };
+    const data={ project:p, exportedAt:new Date().toISOString(), items:items.map(it=>({ ...it, photos:itemPhotos(it.id).map(f=>({ id:f.id, hash:f.hash })) })) };
     zip.file('data.json', JSON.stringify(data,null,2));
     const fotoFolder=zip.folder('foto');
     for(const it of items){
@@ -1552,86 +1360,50 @@ async function exportZIP(){
     const nm=`Checklist_${p.name.replace(/[^a-z0-9]/gi,'_')}_${iso(new Date())}.zip`;
     const file=new File([blob],nm,{type:'application/zip'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file], title:'Checklist ZIP'}); closeModal(); return; }
-      catch(e){ if(e.name==='AbortError') return; }
+      try{ await navigator.share({files:[file], title:'Checklist ZIP'}); closeModal(); return; }catch(e){ if(e.name==='AbortError') return; }
     }
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob); a.download=nm;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-    closeModal();
-  }catch(e){
-    alert('Gagal membuat ZIP: '+e.message);
-    closeModal();
-  }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nm; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500); closeModal();
+  }catch(e){ alert('Gagal membuat ZIP: '+e.message); closeModal(); }
 }
-
 async function importZIP(input){
-  const file=input.files[0]; input.value='';
-  if(!file) return;
+  const file=input.files[0]; input.value=''; if(!file) return;
   try{
     if(!window.JSZip) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
     const zip=await JSZip.loadAsync(file);
-    const dataFile=zip.file('data.json');
-    if(!dataFile) throw new Error('data.json tidak ditemukan di ZIP');
+    const dataFile=zip.file('data.json'); if(!dataFile) throw new Error('data.json tidak ditemukan');
     const data=JSON.parse(await dataFile.async('string'));
     const oldP=data.project||{};
-    const newP={ id:uid(), name:(oldP.name||'Import')+' (Import)', lokasi:oldP.lokasi||'',
-      sub:oldP.sub||'', info:oldP.info||'', satuan:oldP.satuan||'M3', createdAt:Date.now() };
+    const newP={ id:uid(), name:(oldP.name||'Import')+' (Import)', lokasi:oldP.lokasi||'', sub:oldP.sub||'', info:oldP.info||'', satuan:oldP.satuan||'M3', createdAt:Date.now() };
     PRJ.push(newP); await put('projects',newP);
     for(const it of (data.items||[])){
-      const newId=uid();
-      const ni={ ...it, id:newId, pid:newP.id }; delete ni.photos;
+      const newId=uid(); const ni={ ...it, id:newId, pid:newP.id }; delete ni.photos;
       ITM.push(ni); await put('items',ni);
       for(const phMeta of (it.photos||[])){
         let found=zip.file(`foto/item_${String(it.no||0).padStart(2,'0')}_${(it.title||'item').replace(/[^a-z0-9]/gi,'_')}/${phMeta.id}.jpg`);
-        if(!found){
-          zip.forEach((rel,entry)=>{ if(rel.endsWith(`/${phMeta.id}.jpg`)) found=entry; });
-        }
-        if(found){
-          const blob=await found.async('blob');
-          const rec={ id:uid(), tid:newId, blob, hash:phMeta.hash||'', ts:Date.now() };
-          PH.push(rec); await put('photos',rec);
-        }
+        if(!found) zip.forEach((rel,entry)=>{ if(rel.endsWith(`/${phMeta.id}.jpg`)) found=entry; });
+        if(found){ const blob=await found.async('blob'); const rec={ id:uid(), tid:newId, blob, hash:phMeta.hash||'', ts:Date.now() }; PH.push(rec); await put('photos',rec); }
       }
     }
-    alert(`Berhasil import: ${newP.name}`);
-    render();
-  }catch(e){
-    alert('Gagal import ZIP: '+e.message);
-  }
+    alert(`Berhasil import: ${newP.name}`); render();
+  }catch(e){ alert('Gagal import ZIP: '+e.message); }
 }
 
 /* ---------- Lazy & modal ---------- */
 function initLazyLoad(){
   const imgs=document.querySelectorAll('.lazy-img');
-  const obs=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        const img=e.target;
-        img.src=img.getAttribute('data-src');
-        obs.unobserve(img);
-      }
-    });
-  },{rootMargin:'200px'});
+  const obs=new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ const img=e.target; img.src=img.getAttribute('data-src'); obs.unobserve(img); } }); },{rootMargin:'200px'});
   imgs.forEach(i=>obs.observe(i));
 }
 function closeModal(e){ if(e && e.target.id!=='modal-bg') return; $('#modal-bg').classList.remove('show'); }
 
-/* ---------- Init ---------- */
+/* ---------- Init kosong ---------- */
 (async()=>{
   try{
-    await openDB();
-    PRJ=await all('projects');
-    ITM=await all('items');
-    PH=await all('photos');
-    await seedIfEmpty();
+    await openDB(); PRJ=await all('projects'); ITM=await all('items'); PH=await all('photos');
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
   }catch(e){
-    db=null;
-    const w=$('#warn');
-    w.style.display='block';
-    w.textContent='Penyimpanan gagal dimuat. Gunakan browser modern.';
+    db=null; const w=$('#warn'); w.style.display='block'; w.textContent='Penyimpanan gagal dimuat.';
   }
   render();
 })();
