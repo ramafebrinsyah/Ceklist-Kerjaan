@@ -1,4 +1,4 @@
-const CACHE = 'checklist-glass-v11';
+const CACHE = 'checklist-glass-v12';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
