@@ -476,14 +476,26 @@ const itemPhotos=id=>PH.filter(f=>f.tid===id);
 function empty(icon,title,text){
   return `<div class="empty"><div class="empty-icon">${icon}</div><b>${title}</b><p>${text}</p></div>`;
 }
+
+/* ---------- loadScript robust + tracking ---------- */
 function loadScript(src){
   return new Promise((ok,no)=>{
-    if(document.querySelector(`script[src="${src}"]`)) return ok();
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if(existing){
+      if(existing.dataset.loaded === '1') return ok();
+      existing.addEventListener('load', ()=>ok());
+      existing.addEventListener('error', ()=>no(new Error('Script gagal dimuat')));
+      return;
+    }
     const s=document.createElement('script');
-    s.src=src; s.onload=ok; s.onerror=no;
+    s.src=src;
+    s.onload=()=>{ s.dataset.loaded='1'; ok(); };
+    s.onerror=()=>no(new Error('Script gagal dimuat: '+src));
     document.head.appendChild(s);
   });
 }
+
+/* ---------- Hash & kompres ---------- */
 async function sha256Blob(blob){
   try{
     const buf=await blob.arrayBuffer();
@@ -1257,9 +1269,24 @@ async function exportPDF(){
   await new Promise(r=>setTimeout(r,80));
 
   try{
-    if(!window.jspdf){
-      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    /* --- pastikan jsPDF tersedia (dengan fallback CDN) --- */
+    if(!window.jspdf || !window.jspdf.jsPDF){
+      try{
+        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      }catch(e){
+        try{
+          await loadScript('https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js');
+        }catch(e2){
+          alert('Gagal memuat library PDF (jsPDF). Periksa koneksi internet lalu coba lagi.');
+          closeModal(); return;
+        }
+      }
     }
+    if(!window.jspdf || !window.jspdf.jsPDF){
+      alert('Gagal memuat library PDF (jsPDF). Periksa koneksi internet lalu coba lagi.');
+      closeModal(); return;
+    }
+
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit:'mm', format:'a4' });
 
@@ -1302,7 +1329,7 @@ async function exportPDF(){
       return it.sta2 || it.sta1 || '-';
     }
 
-    // --- 1 SEGMEN = 1 KARTU, kumpulkan semua fotonya ---
+    /* --- 1 SEGMEN = 1 KARTU, kumpulkan semua fotonya --- */
     const blocks = items.map(it=>({
       it,
       photos: itemPhotos(it.id)
@@ -1338,7 +1365,7 @@ async function exportPDF(){
       );
     }
 
-    // Helper: gambar 1 foto cover crop ke kotak
+    /* --- helper gambar 1 foto cover crop ke kotak --- */
     async function drawPhotoCover(blob, bx, by, bw, bh){
       if(!blob){
         doc.setFillColor(229,231,235);
@@ -1397,11 +1424,10 @@ async function exportPDF(){
 
         const pBoxX=x+2.5, pBoxY=y+2.5, pBoxW=colW-5, pBoxH=photoBoxH-2;
 
-        // --- Area foto: kalau 1 foto -> 1 kotak penuh; kalau >1 -> grid kecil 2 kolom ---
+        /* --- area foto: 1 foto -> 1 kotak penuh; >1 -> grid 2x2 --- */
         if(photos.length<=1){
           await drawPhotoCover(photos[0]?.blob||null, pBoxX,pBoxY,pBoxW,pBoxH);
         } else {
-          // Bagi area pBoxW×pBoxH jadi grid 2 kolom; foto >4 ditumpuk di baris berikut sampai 4, sisanya "+N"
           const maxShow=4;
           const show=photos.slice(0,maxShow);
           const subGap=1.5;
@@ -1415,14 +1441,12 @@ async function exportPDF(){
             const by=pBoxY + r*(subH+subGap);
             if(k<show.length){
               await drawPhotoCover(show[k].blob, bx,by,subW,subH);
-              // badge nomor foto
               doc.setFillColor(30,41,59);
               doc.circle(bx+3.4, by+3.4, 2.2, 'F');
               doc.setTextColor(255,255,255);
               doc.setFontSize(6.5); doc.setFont(undefined,'bold');
               doc.text(String(k+1), bx+3.4, by+4.4, { align:'center' });
             } else {
-              // slot kosong
               doc.setFillColor(243,244,247);
               doc.roundedRect(bx,by,subW,subH,1.2,1.2,'F');
               if(k===show.length && photos.length>maxShow){
@@ -1434,7 +1458,7 @@ async function exportPDF(){
           }
         }
 
-        // Baris 1: Judul + badge
+        /* --- Baris 1: Judul + badge --- */
         let iy = pBoxY + pBoxH + 4.5;
         doc.setFontSize(12); doc.setFont(undefined,'bold');
         doc.setTextColor(15,23,42);
@@ -1460,7 +1484,7 @@ async function exportPDF(){
           doc.text('BELUM', badgeX+badgeW/2, badgeY+3.2, { align:'center' });
         }
 
-        // Baris 2: STA Awal s/d STA Akhir · Panjang
+        /* --- Baris 2: STA Awal s/d STA Akhir · Panjang --- */
         iy += 4.6;
         const staA=it.sta1||'-';
         const staB=staAkhir(it);
@@ -1486,7 +1510,7 @@ async function exportPDF(){
       }
     }
 
-    // Tanda tangan di akhir
+    /* --- Tanda tangan di akhir --- */
     const lastPageBlocksCount = blocks.length - Math.floor((blocks.length-1)/perPage)*perPage;
     const usedRows = Math.ceil(lastPageBlocksCount/2);
     let sigY = gridTop + usedRows*(cardH+rowGap) + 6;
@@ -1531,12 +1555,26 @@ async function exportPDF(){
 function blobToDataURL(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(blob); }); }
 
 /* ---------- EXPORT / IMPORT ZIP ---------- */
+async function ensureJSZip(){
+  if(window.JSZip) return true;
+  try{
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  }catch(e){
+    try{
+      await loadScript('https://unpkg.com/jszip@3.10.1/dist/jszip.min.js');
+    }catch(e2){
+      return false;
+    }
+  }
+  return !!window.JSZip;
+}
 async function exportZIP(){
   const p=curProj(); const items=projItems(S.pid); const mc=$('#modal-content');
   mc.innerHTML=`<div class="modal-title">Menyiapkan ZIP...</div><div class="spinner"></div>`;
   await new Promise(r=>setTimeout(r,60));
   try{
-    if(!window.JSZip) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+    const okZip = await ensureJSZip();
+    if(!okZip){ alert('Gagal memuat library ZIP. Periksa koneksi internet lalu coba lagi.'); closeModal(); return; }
     const zip=new JSZip();
     const data={ project:p, exportedAt:new Date().toISOString(), items:items.map(it=>({ ...it, photos:itemPhotos(it.id).map(f=>({ id:f.id, hash:f.hash })) })) };
     zip.file('data.json', JSON.stringify(data,null,2));
@@ -1559,7 +1597,8 @@ async function exportZIP(){
 async function importZIP(input){
   const file=input.files[0]; input.value=''; if(!file) return;
   try{
-    if(!window.JSZip) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+    const okZip = await ensureJSZip();
+    if(!okZip){ alert('Gagal memuat library ZIP.'); return; }
     const zip=await JSZip.loadAsync(file);
     const dataFile=zip.file('data.json'); if(!dataFile) throw new Error('data.json tidak ditemukan');
     const data=JSON.parse(await dataFile.async('string'));
