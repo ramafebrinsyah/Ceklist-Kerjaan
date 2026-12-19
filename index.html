@@ -97,7 +97,7 @@ h1,h2,h3,p{margin:0}
 }
 .search-pill input::placeholder{color:#8E939E}
 
-/* Bento row */
+/* Bento */
 .bento-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;margin-bottom:18px}
 .bento{
   border-radius:22px;padding:12px 13px;min-height:84px;
@@ -113,12 +113,11 @@ h1,h2,h3,p{margin:0}
 .bento-val{font-size:24px;font-weight:700;letter-spacing:-0.03em;line-height:1}
 .bento-sub{font-size:10.5px;font-weight:600;opacity:.65}
 
-/* Section title */
 .sec-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
 .sec-head h2{font-size:16px;font-weight:700;letter-spacing:-0.02em}
 .sec-head .mini-link{font-size:12px;font-weight:700;color:var(--muted)}
 
-/* Folder Cards Grid (Saved style) */
+/* Folder cards */
 .folders-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
 .folder-card{
   position:relative;height:156px;border-radius:24px;padding:0;text-align:left;
@@ -167,7 +166,7 @@ h1,h2,h3,p{margin:0}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
   color:var(--muted);font-size:12.5px;font-weight:700;
 }
-.folder-add .plus-circle{
+.plus-circle{
   width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.85);
   display:grid;place-items:center;color:#141518;box-shadow:0 4px 12px rgba(0,0,0,0.08);
 }
@@ -197,7 +196,9 @@ textarea{resize:vertical;min-height:60px}
 
 /* Buttons */
 .btn{
-  width:100%;padding:11px 14px;border-radius:999px;font-weight:700;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;min-height:36px;padding:9px 13px;border-radius:999px;
+  font-weight:700;font-size:12.5px;
   background:rgba(255,255,255,0.75);border:1px solid var(--glass-border);
   box-shadow:var(--glass-shadow);color:var(--text);
   transition:transform .14s ease,filter .2s;
@@ -209,8 +210,13 @@ textarea{resize:vertical;min-height:60px}
 .btn.danger{background:rgba(229,72,77,0.14);color:var(--danger);border-color:rgba(229,72,77,0.25)}
 .btn.ghost{background:rgba(255,255,255,0.55)}
 .btn:disabled{opacity:.55}
+.btn svg{width:15px;height:15px;flex:0 0 auto}
+svg{max-width:100%;max-height:100%}
+.folder-badge svg{width:12px;height:12px}
+.plus-circle svg{width:18px;height:18px}
+.empty-icon svg{width:26px;height:26px}
 
-/* Segmented minimal */
+/* Segmented */
 .segmented{
   display:flex;gap:4px;padding:4px;background:rgba(255,255,255,0.55);
   border:1px solid var(--glass-border);border-radius:999px;margin-bottom:12px;
@@ -278,7 +284,7 @@ textarea{resize:vertical;min-height:60px}
 .photo.selected .check::after{content:'✓';color:#fff;font-size:11px;font-weight:700}
 .photo.selected img{opacity:.72}
 
-/* Floating Liquid Glass Icon Dock (Alternatif menu bawah) */
+/* Floating Liquid Glass Icon Dock */
 .dock{
   position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(16px + env(safe-area-inset-bottom));
@@ -381,22 +387,6 @@ textarea{resize:vertical;min-height:60px}
   margin:0 auto 8px;animation:spin .8s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-
-  /* Kunci ukuran semua ikon di dalam tombol & badge */
-svg{max-width:100%;max-height:100%}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  min-height:36px;
-  padding:9px 13px;
-  font-size:12.5px;
-}
-.btn svg{width:15px;height:15px;flex:0 0 auto}
-.folder-badge svg{width:12px;height:12px}
-.plus-circle svg{width:18px;height:18px}
-.empty-icon svg{width:26px;height:26px}
 </style>
 </head>
 <body>
@@ -1258,143 +1248,242 @@ function openExport(){
     <button class="btn ghost" onclick="closeModal()">Cancel</button></div>`;
 }
 
-/* ---------- EXPORT PDF NETRAL + FIT CONTAIN ---------- */
+/* ---------- EXPORT PDF SESUAI SPESIFIKASI 2x2 ---------- */
 async function exportPDF(){
-  const p=curProj(); const items=projItems(S.pid);
+  const p=curProj();
+  const items=projItems(S.pid);
   const mc=$('#modal-content');
-  mc.innerHTML=`<div class="modal-title">Menyiapkan PDF...</div><div class="spinner"></div><p style="text-align:center;color:var(--muted);font-size:12.5px">Menyusun foto & keterangan.</p>`;
+  mc.innerHTML=`<div class="modal-title">Menyiapkan PDF...</div><div class="spinner"></div><p style="text-align:center;color:var(--muted);font-size:12.5px">Menyusun 4 kartu per halaman.</p>`;
   await new Promise(r=>setTimeout(r,80));
+
   try{
-    if(!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    if(!window.jspdf){
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    }
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit:'mm', format:'a4' });
-    const pageW=210, pageH=297, margin=11;
+
+    const pageW=210, pageH=297;
+    const marginL=12, marginR=12, marginB=12;
+    const contentW=pageW-marginL-marginR;
+
+    const headerH=18;
+    const summaryH=10;
+
+    const gap=5;
+    const colW=(contentW-gap)/2;
+    const gridTop=headerH+summaryH+5;
+    const gridBottom=pageH-marginB;
+    const availH=gridBottom-gridTop;
+    const rowGap=gap;
+    const cardH=(availH-rowGap)/2;
+    const photoBoxH=colW*0.72;
+
+    const totalDone=items.filter(x=>x.done).length;
+    const pct=items.length?Math.round(totalDone/items.length*100):0;
+    const totalVol=items.reduce((a,x)=>a+(x.vol||0),0);
+    const doneVol=items.filter(x=>x.done).reduce((a,x)=>a+(x.vol||0),0);
+
+    function parseSta(s){
+      if(!s) return null;
+      const m=String(s).replace(/\s+/g,'').match(/^(\d+)\+(\d+(?:[.,]\d+)?)$/);
+      if(!m) return null;
+      return parseInt(m[1],10)*1000 + parseFloat(m[2].replace(',','.'));
+    }
+    function fmtSta(meters){
+      if(meters==null || isNaN(meters)) return '-';
+      const km=Math.floor(meters/1000);
+      const rest=meters-km*1000;
+      return `${km}+${rest.toFixed(2).padStart(6,'0')}`;
+    }
+    function staAkhir(it){
+      const a=parseSta(it.sta1);
+      if(a!=null && it.panjang!=null) return fmtSta(a + Number(it.panjang));
+      return it.sta2 || it.sta1 || '-';
+    }
+
     const blocks=[];
     for(const it of items){
       const fs=itemPhotos(it.id);
       if(fs.length){ for(const f of fs) blocks.push({ it, photo:f }); }
       else blocks.push({ it, photo:null });
     }
-    let page=1;
-    function drawHeader(){
-      doc.setFillColor(44,52,66); doc.rect(0,0,pageW,19,'F');
-      doc.setTextColor(255,255,255); doc.setFontSize(11.5); doc.setFont(undefined,'bold');
-      doc.text('LAPORAN CHECKLIST PEKERJAAN', margin, 8);
-      doc.setFontSize(8); doc.setFont(undefined,'normal');
-      doc.text(`${p.name}${p.lokasi?' · '+p.lokasi:''}`, margin, 13.5);
-      doc.text(`Hal. ${page}`, pageW-margin, 13.5, { align:'right' });
-      doc.setTextColor(35,37,46);
-    }
-    const totalDone=items.filter(x=>x.done).length;
-    const pct=items.length?Math.round(totalDone/items.length*100):0;
-    const totalVol=items.reduce((a,x)=>a+(x.vol||0),0);
-    const doneVol=items.filter(x=>x.done).reduce((a,x)=>a+(x.vol||0),0);
-    drawHeader();
-    let y=24;
-    doc.setFontSize(8.5); doc.setFont(undefined,'normal'); doc.setTextColor(70,74,86);
-    doc.text(`Total: ${totalDone}/${items.length} item selesai (${pct}%) · Volume ${doneVol.toFixed(2)}/${totalVol.toFixed(2)} ${p.satuan||'M3'}`, margin, y);
-    y+=3.5; doc.setDrawColor(205,210,220); doc.line(margin,y,pageW-margin,y); y+=5;
-    doc.setTextColor(35,37,46);
-    const gap=5, colW=(pageW-margin*2-gap)/2, imgBoxH=42, capH=40, cardH=imgBoxH+capH;
-    let col=0;
-    function newPageIfNeeded(needed){ if(y+needed > pageH-margin){ doc.addPage(); page++; drawHeader(); y=24; } }
-    for(const b of blocks){
-      const it=b.it, f=b.photo;
-      const sta=it.sta1?(it.sta2&&it.sta2!==it.sta1?`${it.sta1} – ${it.sta2}`:it.sta1):'';
-      newPageIfNeeded(cardH+gap);
-      const x=margin + col*(colW+gap);
-      doc.setFillColor(247,249,252); doc.setDrawColor(220,225,234); doc.roundedRect(x,y,colW,cardH,3,3,'FD');
-      const boxX=x+2.5, boxY=y+2.5, boxW=colW-5, boxH=imgBoxH-1;
-      if(f && f.blob){
-        try{
-          const dataUrl=await blobToDataURL(f.blob);
-          const imgInfo=await new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res({w:im.width,h:im.height}); im.onerror=rej; im.src=dataUrl; });
-          const ratio=imgInfo.w/imgInfo.h, boxRatio=boxW/boxH;
-          let drawW, drawH;
-          if(ratio > boxRatio){ drawW=boxW; drawH=boxW/ratio; } else { drawH=boxH; drawW=boxH*ratio; }
-          const drawX=boxX+(boxW-drawW)/2, drawY=boxY+(boxH-drawH)/2;
-          doc.setFillColor(235,238,243); doc.rect(boxX,boxY,boxW,boxH,'F');
-          doc.addImage(dataUrl,'JPEG',drawX,drawY,drawW,drawH,undefined,'FAST');
-        }catch(e){
-          doc.setFillColor(235,238,243); doc.rect(boxX,boxY,boxW,boxH,'F');
-          doc.setFontSize(7.5); doc.setTextColor(140,146,158); doc.text('(foto gagal dimuat)', boxX+boxW/2, boxY+boxH/2, { align:'center' }); doc.setTextColor(35,37,46);
+
+    const perPage=4;
+    const pages=[];
+    for(let i=0;i<blocks.length;i+=perPage) pages.push(blocks.slice(i,i+perPage));
+
+    let pageNo=0;
+
+    for(const pageBlocks of pages){
+      pageNo++;
+
+      // Header full-bleed
+      doc.setFillColor(30,41,59);
+      doc.rect(0,0,pageW,headerH,'F');
+      doc.setTextColor(255,255,255);
+      doc.setFontSize(15); doc.setFont(undefined,'bold');
+      doc.text('LAPORAN CHECKLIST PEKERJAAN', marginL, 7.5);
+      doc.setFontSize(10); doc.setFont(undefined,'normal');
+      doc.setTextColor(203,213,225);
+      doc.text(`${p.name}${p.lokasi?' · '+p.lokasi:''}`, marginL, 13.5);
+      doc.setFontSize(10); doc.setTextColor(226,232,240);
+      doc.text(`Hal. ${pageNo}`, pageW-marginR, 13.5, { align:'right' });
+
+      // Summary bar
+      doc.setDrawColor(226,232,240);
+      doc.line(marginL, headerH+summaryH, pageW-marginR, headerH+summaryH);
+      doc.setTextColor(51,65,85);
+      doc.setFontSize(10); doc.setFont(undefined,'normal');
+      doc.text(
+        `Total: ${totalDone}/${items.length} item selesai (${pct}%) · Volume ${doneVol.toFixed(2)}/${totalVol.toFixed(2)} ${p.satuan||'M3'}`,
+        marginL, headerH+7
+      );
+
+      for(let idx=0; idx<pageBlocks.length; idx++){
+        const b=pageBlocks[idx];
+        const it=b.it, f=b.photo;
+
+        const col=idx%2;
+        const row=Math.floor(idx/2);
+        const x=marginL + col*(colW+gap);
+        const y=gridTop + row*(cardH+rowGap);
+
+        doc.setFillColor(255,255,255);
+        doc.setDrawColor(226,232,240);
+        doc.roundedRect(x,y,colW,cardH,2.5,2.5,'FD');
+
+        const pBoxX=x+2.5, pBoxY=y+2.5, pBoxW=colW-5, pBoxH=photoBoxH-2;
+
+        if(f && f.blob){
+          try{
+            const dataUrl=await blobToDataURL(f.blob);
+            const im=new Image();
+            await new Promise((res,rej)=>{ im.onload=res; im.onerror=rej; im.src=dataUrl; });
+            const imgRatio=im.width/im.height;
+            const boxRatio=pBoxW/pBoxH;
+
+            const cv=document.createElement('canvas');
+            cv.width=Math.round(pBoxW*8);
+            cv.height=Math.round(pBoxH*8);
+            const ctx=cv.getContext('2d');
+            const drawW = imgRatio > boxRatio ? cv.height*imgRatio : cv.width;
+            const drawH = imgRatio > boxRatio ? cv.height : cv.width/imgRatio;
+            const dx = (cv.width-drawW)/2;
+            const dy = (cv.height-drawH)/2;
+            ctx.drawImage(im, dx, dy, drawW, drawH);
+
+            doc.setFillColor(229,231,235);
+            doc.roundedRect(pBoxX,pBoxY,pBoxW,pBoxH,1.5,1.5,'F');
+            doc.addImage(cv.toDataURL('image/jpeg',0.82),'JPEG',pBoxX,pBoxY,pBoxW,pBoxH,undefined,'FAST');
+          }catch(e){
+            doc.setFillColor(229,231,235);
+            doc.roundedRect(pBoxX,pBoxY,pBoxW,pBoxH,1.5,1.5,'F');
+            doc.setFontSize(9); doc.setTextColor(148,163,184);
+            doc.text('Foto gagal dimuat', pBoxX+pBoxW/2, pBoxY+pBoxH/2, { align:'center' });
+          }
+        } else {
+          doc.setFillColor(229,231,235);
+          doc.roundedRect(pBoxX,pBoxY,pBoxW,pBoxH,1.5,1.5,'F');
+          doc.setFontSize(9); doc.setTextColor(148,163,184);
+          doc.text('Tanpa Foto', pBoxX+pBoxW/2, pBoxY+pBoxH/2, { align:'center' });
         }
-      } else {
-        doc.setFillColor(235,238,243); doc.rect(boxX,boxY,boxW,boxH,'F');
-        doc.setFontSize(7.5); doc.setTextColor(140,146,158); doc.text('Tanpa foto', boxX+boxW/2, boxY+boxH/2, { align:'center' }); doc.setTextColor(35,37,46);
+
+        // Baris 1: Judul + badge
+        let iy = pBoxY + pBoxH + 4.5;
+        doc.setFontSize(12); doc.setFont(undefined,'bold');
+        doc.setTextColor(15,23,42);
+        const title=`${it.no?it.no+'. ':''}${it.title}`;
+        const titleLines=doc.splitTextToSize(title, pBoxW-16);
+        doc.text(titleLines.slice(0,1), pBoxX, iy);
+
+        const badgeW = it.done ? 18 : 15;
+        const badgeH = 4.6;
+        const badgeX = pBoxX + pBoxW - badgeW;
+        const badgeY = iy - 3.4;
+        if(it.done){
+          doc.setFillColor(220,252,231);
+          doc.roundedRect(badgeX, badgeY, badgeW, badgeH, 1, 1, 'F');
+          doc.setTextColor(21,128,61);
+          doc.setFontSize(7); doc.setFont(undefined,'bold');
+          doc.text('SELESAI', badgeX+badgeW/2, badgeY+3.2, { align:'center' });
+        } else {
+          doc.setFillColor(254,226,226);
+          doc.roundedRect(badgeX, badgeY, badgeW, badgeH, 1, 1, 'F');
+          doc.setTextColor(185,28,28);
+          doc.setFontSize(7); doc.setFont(undefined,'bold');
+          doc.text('BELUM', badgeX+badgeW/2, badgeY+3.2, { align:'center' });
+        }
+
+        // Baris 2: STA Awal s/d STA Akhir (kiri) · Panjang (kanan)
+        iy += 4.6;
+        const staA=it.sta1||'-';
+        const staB=staAkhir(it);
+        const panVal=`${it.panjang!=null?it.panjang:'-'} m`;
+
+        doc.setFontSize(8); doc.setFont(undefined,'normal');
+
+        let lx = pBoxX;
+        doc.setTextColor(100,116,139);
+        doc.text('STA:', lx, iy);
+        lx += doc.getTextWidth('STA: ') + 0.4;
+        doc.setTextColor(15,23,42); doc.setFont(undefined,'bold');
+        doc.text(`${staA} s/d STA ${staB}`, lx, iy);
+
+        const panLabel='Panjang: ';
+        const panFull=panLabel+panVal;
+        const panX=pBoxX + pBoxW - doc.getTextWidth(panFull);
+        doc.setFont(undefined,'normal');
+        doc.setTextColor(100,116,139);
+        doc.text(panLabel, panX, iy);
+        doc.setTextColor(15,23,42); doc.setFont(undefined,'bold');
+        doc.text(panVal, panX + doc.getTextWidth(panLabel), iy);
       }
-            /* ---- KETERANGAN GAYA TABEL BQ ---- */
-      let cy=y+imgBoxH+1.8;
-      const padL=x+2.5;
-      const valX=x+colW*0.48;      // kolom nilai sejajar
-      const rowH=3.3;
-
-      // Judul: 1. Segmen 1 (1 baris, potong kalau kepanjangan)
-      doc.setFontSize(7.8); doc.setFont(undefined,'bold');
-      doc.setTextColor(30,33,40);
-      let titleStr=`${it.no?it.no+'. ':''}${it.title}`;
-      titleStr=doc.splitTextToSize(titleStr, colW-5)[0];
-      doc.text(titleStr, padL, cy);
-      cy+=4.2;
-
-      // Helper baris label : nilai
-      doc.setFontSize(6.6);
-      doc.setTextColor(95,100,112); doc.setFont(undefined,'normal');
-      function row(label, val){
-        if(val==null || val==='') return;
-        doc.setTextColor(95,100,112); doc.setFont(undefined,'normal');
-        doc.text(label, padL, cy);
-        doc.setTextColor(30,33,40); doc.setFont(undefined,'bold');
-        doc.text(String(val), valX, cy);
-        cy+=rowH;
-      }
-
-      row('STA', sta || '-');
-      row('Panjang', it.panjang!=null ? `${it.panjang} m` : null);
-      row('Lebar Atas', it.la!=null ? `${it.la} m` : null);
-      row('Lebar Bawah', it.lb!=null ? `${it.lb} m` : null);
-      row('Tinggi', it.tinggi!=null ? `${it.tinggi} m` : null);
-      row('Volume', it.vol!=null ? `${it.vol} ${p.satuan||'M3'}` : null);
-
-      // Status badge
-      cy+=0.8;
-      if(it.done){
-        doc.setFillColor(220,252,231);
-        doc.roundedRect(padL, cy-2.4, 19, 4.4, 1.1, 1.1, 'F');
-        doc.setTextColor(21,128,61); doc.setFont(undefined,'bold'); doc.setFontSize(6.5);
-        doc.text('SELESAI', padL+2, cy+0.7);
-      } else {
-        doc.setFillColor(254,226,226);
-        doc.roundedRect(padL, cy-2.4, 27, 4.4, 1.1, 1.1, 'F');
-        doc.setTextColor(185,28,28); doc.setFont(undefined,'bold'); doc.setFontSize(6.5);
-        doc.text('BELUM', padL+2, cy+0.7);
-      }
-      doc.setTextColor(30,33,40); doc.setFont(undefined,'normal');
-      cy+=4.2;
-
-      // Catatan (kalau ada)
-      if(it.note){
-        doc.setFontSize(6.2);
-        doc.setTextColor(105,110,124);
-        const noteLines=doc.splitTextToSize('Catatan: '+it.note, colW-5);
-        doc.text(noteLines.slice(0,2), padL, cy);
-        doc.setTextColor(30,33,40);
-      }
-      col++; if(col>=2){ col=0; y+=cardH+gap; }
     }
-    if(col===1){ col=0; y+=cardH+gap; }
-    newPageIfNeeded(36); y+=3; doc.setDrawColor(205,210,220); doc.line(margin,y,pageW-margin,y); y+=9;
-    doc.setFontSize(8.5); doc.setFont(undefined,'normal'); doc.setTextColor(35,37,46);
-    doc.text('Dibuat oleh,', margin, y); doc.text('______________________', margin, y+20); doc.text('Petugas Lapangan', margin, y+26);
-    doc.text('Diperiksa oleh,', pageW-margin, y, { align:'right' }); doc.text('______________________', pageW-margin, y+20, { align:'right' }); doc.text('Site Engineer', pageW-margin, y+26, { align:'right' });
+
+    // Tanda tangan di akhir
+    if(pages.length){
+      const lastBlocks=pages[pages.length-1];
+      const usedRows = Math.ceil(lastBlocks.length/2);
+      let sigY = gridTop + usedRows*(cardH+rowGap) + 6;
+      if(sigY > pageH-marginB-30){
+        doc.addPage(); pageNo++;
+        doc.setFillColor(30,41,59); doc.rect(0,0,pageW,headerH,'F');
+        doc.setTextColor(255,255,255); doc.setFontSize(15); doc.setFont(undefined,'bold');
+        doc.text('LAPORAN CHECKLIST PEKERJAAN', marginL, 7.5);
+        doc.setFontSize(10); doc.setFont(undefined,'normal'); doc.setTextColor(203,213,225);
+        doc.text(`${p.name}${p.lokasi?' · '+p.lokasi:''}`, marginL, 13.5);
+        doc.setFontSize(10); doc.setTextColor(226,232,240);
+        doc.text(`Hal. ${pageNo}`, pageW-marginR, 13.5, { align:'right' });
+        sigY=30;
+      }
+      doc.setDrawColor(226,232,240); doc.line(marginL,sigY,pageW-marginR,sigY);
+      sigY+=9;
+      doc.setFontSize(9); doc.setTextColor(51,65,85); doc.setFont(undefined,'normal');
+      doc.text('Dibuat oleh,', marginL, sigY);
+      doc.text('______________________', marginL, sigY+18);
+      doc.text('Petugas Lapangan', marginL, sigY+23);
+      doc.text('Diperiksa oleh,', pageW-marginR, sigY, { align:'right' });
+      doc.text('______________________', pageW-marginR, sigY+18, { align:'right' });
+      doc.text('Site Engineer', pageW-marginR, sigY+23, { align:'right' });
+    }
+
     const nm=`Laporan_${p.name.replace(/[^a-z0-9]/gi,'_')}_${iso(new Date())}.pdf`;
-    const blob=doc.output('blob'); const file=new File([blob],nm,{type:'application/pdf'});
+    const blob=doc.output('blob');
+    const file=new File([blob],nm,{type:'application/pdf'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file], title:'Laporan Checklist Foto'}); closeModal(); return; }catch(e){ if(e.name==='AbortError') return; }
+      try{ await navigator.share({files:[file], title:'Laporan Checklist'}); closeModal(); return; }
+      catch(e){ if(e.name==='AbortError') return; }
     }
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nm; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1500); closeModal();
-  }catch(e){ alert('Gagal membuat PDF: '+e.message); closeModal(); }
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=nm;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    closeModal();
+  }catch(e){
+    alert('Gagal membuat PDF: '+e.message);
+    closeModal();
+  }
 }
 function blobToDataURL(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(blob); }); }
 
